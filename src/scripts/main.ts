@@ -15,7 +15,7 @@ function initNav() {
   burger.dataset.t = $('span', burger).textContent!; burger.addEventListener('click', () => toggle(!nav.classList.contains('open'))); addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { toggle(false); burger.focus(); } }); $$('.menu a[href^="#"]').forEach((a) => a.addEventListener('click', () => toggle(false)));
   let y = scrollY; addEventListener('scroll', () => { const n = scrollY; if (Math.abs(n - y) > 8) { nav.classList.toggle('up', n > y && n > 300 && !nav.classList.contains('open')); y = n; } }, { passive: true });
   // Changer de langue sans perdre sa place
-  $$<HTMLAnchorElement>('[data-lang]').forEach((a) => a.addEventListener('click', () => { const h = document.body.dataset.place; const b = a.getAttribute('href')!; if (h && h !== 'home') a.href = b.split('#')[0] + '#' + h; store.set('ajaa-intro', '1', sessionStorage); }));
+  $$<HTMLAnchorElement>('[data-lang]').forEach((a) => a.addEventListener('click', () => { const h = document.body.dataset.place; const b = a.getAttribute('href')!; if (h && h !== 'home') a.href = b.split('#')[0] + '#' + h; store.set('ajaa-intro', '1', 'session'); }));
   const calm = $('.calm-btn'); const show = () => calm.setAttribute('aria-pressed', String(isCalm())); show();
   calm.addEventListener('click', () => { const o = !isCalm(), at = document.body.dataset.place; root.classList.toggle('calm', o); store.set('ajaa-calm', o ? '1' : '0'); show(); say(o ? UI.calmOn : UI.calmOff); o ? motionOff() : motionOn(); ScrollTrigger.refresh(); if (at && at !== 'home') $('#' + at).scrollIntoView({ behavior: 'instant' as ScrollBehavior }); });
 }

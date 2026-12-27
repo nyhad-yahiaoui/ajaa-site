@@ -59,7 +59,7 @@ export function initHero() {
       .to([$('.hero-text'), $('.nav')], { opacity: 1, duration: 0.6 }, 'click+=.45').from('.tag-l', { yPercent: 50, stagger: 0.14, duration: 0.8, ease: 'power3.out' }, 'click+=.45').to(['.keys', '.hint'], { opacity: 1, duration: 0.5 }, 'click+=.9');
   }
   function end() {
-    root.classList.remove('intro'); store.set('ajaa-intro', '1', sessionStorage); $('.skip-intro').style.display = 'none';
+    root.classList.remove('intro'); store.set('ajaa-intro', '1', 'session'); $('.skip-intro').style.display = 'none';
     gsap.set($$('.pc-eyes,.pc-pupil', house), { clearProps: 'all' }); gsap.set(['.hero-text', '.keys', '.hint', '.nav', dari, '.tag-l', '.sun', house], { clearProps: 'all' }); gsap.set(all, { x: 0, y: 0, rotation: 0, scale: 1 });
   }
   $('.skip-intro').addEventListener('click', () => { tl?.progress(1); $<HTMLElement>('.hero-act .btn').focus({ preventScroll: true }); });

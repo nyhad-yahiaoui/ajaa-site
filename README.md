@@ -11,6 +11,7 @@ Node 22 ou plus récent.
 - `npm run build` : version finale dans `dist/`
 - `npm test` : 18 tests dans un vrai navigateur (la première fois : `npx playwright install chromium`)
 - `npm run check` : vérification des types
+- `npm run apercu` : trois pages autonomes dans `apercu/`, à ouvrir d’un double-clic ou à envoyer
 
 ## Modifier le contenu
 
