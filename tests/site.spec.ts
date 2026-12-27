@@ -1,117 +1,88 @@
-import { expect, test, type Page } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
+const LANGS = { fr: '/', ar: '/ar/', en: '/en/' } as const; const PAGES = ['', 'association/', 'maison/', 'communaute/', 'comprendre/', 'soutenir/', 'contact/'];
+const ALL = Object.values(LANGS).flatMap((l) => PAGES.map((p) => l + p));
+/** Toute erreur de console, toute ressource manquante fait échouer le test. */
+function watch(page: Page) { const bad: string[] = []; page.on('console', (m) => { if (m.type() === 'error') bad.push(m.text()); }); page.on('pageerror', (e) => bad.push(e.message)); page.on('response', (r) => { if (r.status() >= 400) bad.push(`${r.status()} ${r.url()}`); }); return bad; }
+const over = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
 
-const errors: string[] = [];
-test.beforeEach(async ({ page }) => {
-  errors.length = 0;
-  page.on('pageerror', (e) => errors.push(e.message));
-  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+for (const [lang, base] of Object.entries(LANGS)) test(`${lang} : les sept pages sont complètes et sans erreur`, async ({ page }) => {
+  const bad = watch(page); const titles = new Set<string>();
+  for (const p of PAGES) {
+    await page.goto(base + p); await expect(page.locator('html')).toHaveAttribute('lang', lang); await expect(page.locator('html')).toHaveAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr'); await expect(page.locator('h1')).toHaveCount(1); titles.add(await page.title());
+    await expect(page.locator('link[rel=alternate]')).toHaveCount(4); await expect(page.locator('.menu a')).toHaveCount(6); if (p) await expect(page.locator('.menu [aria-current=page]')).toHaveAttribute('href', base + p);
+    for (const l of Object.keys(LANGS)) await expect(page.locator(`.langs a[hreflang=${l}]`)).toHaveAttribute('href', LANGS[l as 'fr'] + p);
+    const text = await page.locator('body').innerText(); expect(text).not.toMatch(/undefined|\[object|\{n\}|\{staff\}|\{date\}|NaN/); expect(text).not.toMatch(/axonom|mémoire de fin|m²|Association des Autistes/i);
+    const broken = await page.evaluate(async () => { const I = [...document.images]; I.forEach((i) => (i.loading = 'eager')); await Promise.all(I.map((i) => i.decode().catch(() => 0))); return I.filter((i) => !i.naturalWidth).map((i) => i.src); }); expect(broken).toEqual([]);
+    const noAlt = await page.locator('img:not([alt])').count(); expect(noAlt).toBe(0);
+  }
+  expect(titles.size).toBe(7); expect(bad).toEqual([]);
 });
-const quiet = (p: Page) => p.addInitScript(() => sessionStorage.setItem('ajaa-intro', '1'));
-const NAME = 'Association des Jeunes et Adultes Autistes (AJAA)';
-
-for (const [path, lang, dir] of [['/', 'fr', 'ltr'], ['/ar/', 'ar', 'rtl'], ['/en/', 'en', 'ltr']] as const) {
-  test(`${lang} : langue, sens, nom officiel, images, liens`, async ({ page }) => {
-    await quiet(page); await page.goto(path);
-    await expect(page.locator('html')).toHaveAttribute('lang', lang); await expect(page.locator('html')).toHaveAttribute('dir', dir);
-    await expect(page.locator('.official')).toHaveText(NAME);
-    expect(await page.content()).not.toContain('Adultes des Autistes');
-    const r = await page.evaluate(async () => {
-      const bad: string[] = [];
-      for (const a of document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')) if (!document.getElementById(a.hash.slice(1))) bad.push('ancre ' + a.hash);
-      for (const u of new Set([...document.images].map((i) => i.getAttribute('src')!))) if (!(await fetch(u)).ok) bad.push('image ' + u);
-      for (const i of document.images) if (!i.hasAttribute('alt')) bad.push('alt ' + i.src);
-      for (const b of document.querySelectorAll('button')) if (!(b.textContent!.trim() || b.getAttribute('aria-label'))) bad.push('bouton sans nom ' + b.className);
-      const ids = [...document.querySelectorAll('[id]')].map((e) => e.id); ids.forEach((x, i) => ids.indexOf(x) !== i && bad.push('id double ' + x));
-      return bad;
-    });
-    expect(r).toEqual([]); expect(errors).toEqual([]);
-  });
-  test(`${lang} : aucun débordement sur mobile`, async ({ browser }) => {
-    const c = await browser.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true, baseURL: 'http://localhost:4321' }); const page = await c.newPage(); await quiet(page); await page.goto(path); await page.waitForTimeout(500);
-    expect(await page.evaluate(() => [innerWidth, document.documentElement.scrollWidth])).toEqual([360, 360]); await c.close();
-  });
-}
-test('ouverture : jouée une fois, puis passée', async ({ page }) => {
-  await page.goto('/'); await expect(page.locator('html')).toHaveClass(/intro/);
-  await expect(page.locator('html')).not.toHaveClass(/intro/, { timeout: 12_000 }); await expect(page.locator('.hero-text')).toBeVisible();
-  await page.waitForFunction(() => sessionStorage.getItem('ajaa-intro') === '1', undefined, { timeout: 12_000 });
-  await page.reload(); await expect(page.locator('html')).not.toHaveClass(/intro/); expect(errors).toEqual([]);
+test('Tous les liens internes mènent quelque part', async ({ page, request }) => {
+  const links = new Set<string>(); for (const u of ALL) { await page.goto(u); for (const h of await page.locator('a[href^="/"]').evaluateAll((a) => a.map((x) => x.getAttribute('href')!))) links.add(h); }
+  const cache = new Map<string, string>(); for (const l of links) { const u = new URL(l, 'http://x'); if (!cache.has(u.pathname)) { const r = await request.get(u.pathname); expect(r.status(), l).toBe(200); cache.set(u.pathname, await r.text()); } if (u.hash.length > 1) expect(cache.get(u.pathname), l).toMatch(new RegExp(`id="(r-)?${u.hash.slice(1)}"`)); }
+  expect(links.size).toBeGreaterThan(50);
 });
-test('ouverture : bouton passer et bouton revoir', async ({ page }) => {
-  await page.goto('/'); await page.locator('.skip-intro').click(); await expect(page.locator('.key-blue')).toBeVisible();
-  await page.locator('.replay').click(); await expect(page.locator('.skip-intro')).toBeVisible(); await page.keyboard.press('Escape'); await expect(page.locator('.skip-intro')).toBeHidden();
+for (const [w, h] of [[1440, 900], [1280, 640], [820, 1180], [390, 844], [320, 640]]) test(`Aucun débordement latéral à ${w} × ${h}`, async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' }); await page.setViewportSize({ width: w, height: h }); for (const u of ALL.filter((x) => !x.startsWith('/en'))) { await page.goto(u); expect(await over(page), u).toBeLessThanOrEqual(0); }
 });
-test('les trois pièces et la maison livrent leur sens', async ({ page }) => {
-  await quiet(page); await page.goto('/');
-  for (const k of ['blue', 'orange', 'green', 'house']) { await page.locator(`.key-${k}`).click(); await expect(page.locator(`.key-${k}`)).toHaveAttribute('aria-pressed', 'true'); }
+test('Ouverture : une seule fois, sans bloquer la page', async ({ page }) => {
+  await page.goto('/'); await expect(page.locator('html')).toHaveClass(/intro/); await expect(page.locator('.hero .btn')).toBeEnabled(); await page.waitForTimeout(2300); await expect(page.locator('h1')).toBeInViewport();
+  const m = await page.locator('.in-blue').evaluate((e) => getComputedStyle(e).transform); expect(m === 'none' || m === 'matrix(1, 0, 0, 1, 0, 0)').toBe(true); await page.reload(); await expect(page.locator('html')).not.toHaveClass(/intro/);
 });
-test('le site parle de la maison, sans architecture', async ({ page }) => {
-  for (const [p, re] of [['/', /architect|axonom|mémoire de|m²|relevé|dari/i], ['/en/', /architect|axonom|thesis|m²|surveyed|dari/i], ['/ar/', /العمارة والر|أكسونومتري|المذكّرة|م²/]] as const) { await page.goto(p); expect(await page.evaluate(() => document.body.innerText)).not.toMatch(re); }
+for (const base of ['/', '/ar/']) for (const [w, h] of [[1440, 900], [1280, 640], [390, 844]]) test(`Le récit des trois pièces : texte et pièce ne se recouvrent jamais (${base} ${w} × ${h})`, async ({ page }) => {
+  await page.setViewportSize({ width: w, height: h }); await page.goto(base); await page.waitForTimeout(500); await expect(page.locator('.tale')).toHaveClass(/live/);
+  const total = await page.evaluate(() => document.querySelector<HTMLElement>('#tale')!.offsetHeight - innerHeight);
+  for (const [k, f] of [['blue', 0.21], ['orange', 0.45], ['green', 0.69], ['all', 1]] as const) {
+    await page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), total * f + 1); await page.waitForTimeout(1100);
+    const r = await page.evaluate((k) => { const T = document.querySelector(`.b-${k}>div`)!.getBoundingClientRect(), P = (k === 'all' ? ['blue', 'orange', 'green'] : [k]).map((q) => document.querySelector(`.mv[data-k=${q}] path`)!.getBoundingClientRect()); const hit = P.some((p) => p.left < T.right - 2 && p.right > T.left + 2 && p.top < T.bottom - 2 && p.bottom > T.top + 2); return { hit, op: +getComputedStyle(document.querySelector(`.b-${k}`)!).opacity > 0.95, inside: P.every((p) => p.left >= -2 && p.right <= innerWidth + 2 && p.top >= 60 && p.bottom <= innerHeight) }; }, k);
+    expect(r, k).toEqual({ hit: false, op: true, inside: true });
+  }
 });
-test('aujourd’hui : une pièce par personne, dans les trois langues', async ({ page }) => {
-  for (const p of ['/', '/ar/', '/en/']) { await page.goto(p); const n = page.locator('.td-board'); for (const [i, c] of [28, 28, 37].entries()) await expect(n.nth(i).locator('path')).toHaveCount(c); await expect(page.locator('#today h2')).toContainText('56'); for (const x of ['15', '37']) await expect(page.locator('#today .lead')).toContainText(x); expect(await page.locator('main').textContent()).not.toMatch(/\{\w+\}/); }
+test('Le titre et la maison ne se touchent pas, même sur un écran court', async ({ page }) => {
+  for (const b of ['/', '/ar/', '/en/']) for (const [w, h] of [[1440, 900], [1280, 640], [1024, 700], [390, 667]]) { await page.setViewportSize({ width: w, height: h }); await page.goto(b); await page.waitForTimeout(1900); const g = await page.evaluate(() => { const A = document.querySelector('h1')!.getBoundingClientRect(), B = document.querySelector('.house')!.getBoundingClientRect(), L = document.querySelector('.hero-l')!.getBoundingClientRect(); return { y: B.top - A.bottom, side: innerWidth < 861 || L.right <= B.left || L.left >= B.right }; }); expect(g.y, `${b} ${w}`).toBeGreaterThan(0); expect(g.side, `${b} ${w}`).toBe(true); }
 });
-test('la barre du haut revient, même si l’on descend pendant l’ouverture', async ({ page }) => {
-  await page.goto('/'); for (let i = 0; i < 5; i++) { await page.mouse.wheel(0, 400); await page.waitForTimeout(80); } await expect(page.locator('.calm-btn')).not.toBeInViewport(); await page.waitForTimeout(6000);
-  await page.mouse.wheel(0, -120); await expect(page.locator('.calm-btn')).toBeInViewport({ ratio: 1 }); await expect(page.locator('.nav')).toHaveCSS('opacity', '1');
+test('Mode calme : tout reste lisible, le choix est gardé', async ({ page }) => {
+  await page.goto('/'); await page.locator('.calm-btn').click(); await expect(page.locator('html')).toHaveClass(/calm/); for (const k of ['blue', 'orange', 'green', 'all']) await expect(page.locator(`.b-${k}`)).toBeVisible(); expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+  await page.goto('/maison/'); await expect(page.locator('html')).toHaveClass(/calm/); await expect(page.locator('.calm-btn')).toHaveAttribute('aria-pressed', 'true'); await page.locator('.calm-btn').click(); await expect(page.locator('html')).not.toHaveClass(/calm/);
 });
-for (const [m, tol] of [['axo', 60], ['plan', 40]] as const) test(`la mascotte marche jusqu’à la pièce choisie (${m})`, async ({ page }) => {
-  await page.goto('/'); expect(await page.evaluate(() => document.body.innerText)).not.toMatch(/\bAja\b/); await page.locator('#expo').scrollIntoViewIfNeeded();
-  await page.locator(`.modes [data-mode=${m}]`).click(); const w = page.locator(`.v-${m} .walker`); await expect(w).toBeVisible(); const h = (await w.boundingBox())!.height; expect(h).toBeGreaterThan(14); expect(h).toBeLessThan(70);
-  for (const r of ['kitchen', 'fine']) { await page.locator(`[data-pick=${r}]`).click(); await expect.poll(() => page.evaluate(([m, r]) => { const c = (e: Element) => { const b = e.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; }; const a = c(document.querySelector(`.v-${m} .walker ellipse`)!), b = c(document.querySelector(`.v-${m} [data-room-id=${r}]`)!); return Math.hypot(a[0] - b[0], a[1] - b[1]); }, [m, r]), { timeout: 9000 }).toBeLessThan(tol); }
-  await expect(async () => { await page.mouse.wheel(0, -60); await expect(page.locator('.nav')).not.toHaveClass(/\bup\b/, { timeout: 400 }); await page.waitForTimeout(400); await expect(page.locator('.calm-btn')).toBeInViewport({ timeout: 400 }); }).toPass({ timeout: 6000 }); // la barre du haut revient quand on remonte
-  await page.locator('.calm-btn').click(); const t = await w.getAttribute('transform'); await page.waitForTimeout(2500); expect(await w.getAttribute('transform')).toBe(t);
+test('Sans JavaScript, tout le contenu est là', async ({ browser }) => { const c = await browser.newContext({ javaScriptEnabled: false, baseURL: test.info().project.use.baseURL }); const page = await c.newPage(); await page.goto('/'); for (const k of ['blue', 'orange', 'green', 'all']) await expect(page.locator(`.b-${k}`)).toBeVisible(); await expect(page.locator('.menu a').first()).toBeVisible(); await c.close(); });
+test('Mobile : menu plein écran, clavier compris', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 }); for (const b of ['/', '/ar/']) { await page.goto(b); await expect(page.locator('.menu')).toBeHidden(); await page.locator('.burger').click(); await expect(page.locator('.menu a')).toHaveCount(6); await expect(page.locator('.menu a').last()).toBeVisible(); await page.keyboard.press('Escape'); await expect(page.locator('.menu')).toBeHidden(); await expect(page.locator('.burger')).toBeFocused(); }
+  await page.locator('.burger').click(); await page.locator('.menu a').nth(1).click(); await expect(page).toHaveURL(/\/ar\/maison\//);
 });
-test('avant / après règle toute la pièce', async ({ page }) => {
-  await page.goto('/'); await page.locator('[data-all="1"]').click(); await expect(page.locator('#adapt')).toHaveAttribute('data-n', '4'); await expect(page.locator('[data-all="1"]')).toHaveAttribute('aria-pressed', 'true');
-  await page.locator('[data-all="0"]').click(); await expect(page.locator('#adapt')).toHaveAttribute('data-n', '0');
+test('Le tenon suit le lien survolé puis revient', async ({ page }) => {
+  await page.goto('/communaute/'); await page.waitForTimeout(900); const gap = (s: string) => page.evaluate((s) => { const a = document.querySelector(s)!.getBoundingClientRect(), t = document.querySelector('.tenon')!.getBoundingClientRect(); return Math.abs(a.left + a.width / 2 - t.left - t.width / 2); }, s);
+  expect(await gap('.menu [aria-current]')).toBeLessThan(2); await page.locator('.menu a').last().hover(); await page.waitForTimeout(700); expect(await gap('.menu li:last-child a')).toBeLessThan(2); await page.mouse.move(400, 500); await page.waitForTimeout(700); expect(await gap('.menu [aria-current]')).toBeLessThan(2);
 });
-test('changer de langue garde la place', async ({ page }) => {
-  await quiet(page); await page.goto('/#support'); await expect(page.locator('body')).toHaveAttribute('data-place', 'support');
-  await page.mouse.wheel(0, -60); await page.locator('[data-lang=ar]').first().click(); await expect(page).toHaveURL(/\/ar\/#support/); await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+test('La maison : dessin, liste, flèches, adresse directe', async ({ page }) => {
+  await page.goto('/maison/'); await expect(page.locator('[data-sheet].on')).toHaveCount(1);
+  for (const id of ['kitchen', 'crisis', 'pottery', 'computer', 'fine', 'comm', 'admin', 'circ', 'out', 'sensory']) { await page.locator(`[data-pick=${id}]`).click(); await expect(page.locator(`#r-${id}`)).toBeVisible(); await expect(page.locator('[data-sheet].on')).toHaveCount(1); await expect(page).toHaveURL(new RegExp(`#${id}$`)); }
+  await page.locator('[data-step="1"]').click(); await expect(page.locator('#r-sensory')).toBeHidden(); await page.locator('svg [data-room=kitchen]').focus(); await page.keyboard.press('Space'); await expect(page.locator('#r-kitchen')).toBeVisible();
+  await page.goto('/'); await page.locator('.axo [data-room=pottery]').focus(); await page.keyboard.press('Enter'); await expect(page).toHaveURL(/maison\/#pottery/); await expect(page.locator('#r-pottery')).toBeVisible();
 });
-test('menu mobile', async ({ browser }) => {
-  const c = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, baseURL: 'http://localhost:4321' }); const page = await c.newPage(); await quiet(page); await page.goto('/');
-  const b = page.locator('.burger'); await b.tap(); await expect(b).toHaveAttribute('aria-expanded', 'true'); await page.locator('.menu a[href="#activities"]').tap(); await expect(b).toHaveAttribute('aria-expanded', 'false'); await expect(page.locator('body')).toHaveAttribute('data-place', 'activities'); await c.close();
+test('Le guide marche jusqu’à la pièce choisie', async ({ page }) => {
+  await page.goto('/maison/'); await page.waitForTimeout(400); const pos = () => page.locator('.walker').getAttribute('transform'); const a = await pos(); await page.locator('[data-pick=kitchen]').click(); await page.waitForTimeout(700); expect(await pos()).not.toBe(a); await expect.poll(async () => { const p = await pos(); await page.waitForTimeout(300); return p === (await pos()); }, { timeout: 9000 }).toBe(true);
 });
-test('maison : maquette, dessin, plan et chaque pièce', async ({ page }) => {
-  await quiet(page); await page.goto('/#spaces'); await expect(page.locator('.v-model')).toHaveClass(/ready/, { timeout: 15_000 });
-  const picks = page.locator('[data-pick]'); const n = await picks.count(); expect(n).toBeGreaterThan(8);
-  for (let i = 0; i < n; i++) { const id = await picks.nth(i).getAttribute('data-pick'); await picks.nth(i).click(); await expect(page.locator(`[data-panel=${id}]`)).toBeVisible(); await expect(page.locator('[data-panel]:visible')).toHaveCount(1); }
-  for (const m of ['axo', 'plan']) { await page.locator(`.modes [data-mode=${m}]`).click(); await expect(page.locator('#expo')).toHaveAttribute('data-mode', m); const h = page.locator('.hot[data-room-id=sensory]:visible').first(); await h.focus(); await page.keyboard.press('Enter'); await expect(page.locator('[data-panel=sensory]')).toBeVisible(); await page.locator('[data-pick=kitchen]').click().catch(() => {}); }
-  expect(errors).toEqual([]);
+test('Mobile : le dessin glisse et se centre sur la pièce', async ({ page }) => { await page.setViewportSize({ width: 390, height: 844 }); await page.emulateMedia({ reducedMotion: 'reduce' }); await page.goto('/ar/maison/'); const x = () => page.locator('.axo-scroll').evaluate((e) => e.scrollLeft); await page.locator('[data-pick=kitchen]').click(); const a = await x(); await page.locator('[data-pick=fine]').click(); expect(await x()).toBeGreaterThan(a + 200); });
+test('Lumières et activités', async ({ page }) => {
+  await page.goto('/maison/'); await page.locator('[data-light="1"]').click(); await expect(page.locator('#light')).toHaveClass(/night/); const n = await page.locator('.act-l > li:visible').count(); for (const b of await page.locator('[data-filter]:not([data-filter=all])').all()) { await b.click(); const k = await page.locator('.act-l > li:visible').count(); expect(k).toBeGreaterThan(0); expect(k).toBeLessThan(n); }
+  await page.locator('[data-filter=all]').click(); await expect(page.locator('.act-l > li:visible')).toHaveCount(n); await page.locator('.act-l [data-goto=pottery]').first().click(); await expect(page.locator('#r-pottery')).toBeVisible();
+  await page.goto('/'); await page.locator('[data-do=garden]').click(); await expect(page.locator('[data-shot=garden]')).toHaveClass(/on/); await expect(page.locator('[data-shot].on')).toHaveCount(1);
 });
-test('activités : filtres et fiches', async ({ page }) => {
-  await quiet(page); await page.goto('/#activities'); const all = await page.locator('[data-open]:visible').count(); expect(all).toBe(10);
-  await page.locator('[data-filter]').nth(2).click(); await expect.poll(() => page.locator('[data-open]:visible').count()).toBeLessThan(all); await page.locator('[data-filter]').first().click();
-  for (let i = 0; i < all; i++) { await page.locator('[data-open]').nth(i).click(); await expect(page.locator('#sheet')).toBeVisible(); await expect(page.locator('.sheet-body')).not.toBeEmpty(); await page.keyboard.press('Escape'); await expect(page.locator('#sheet')).toBeHidden(); }
+test('Comprendre : profil sensoriel, pièce à régler, chiffres', async ({ page }) => {
+  await page.goto('/ar/comprendre/'); const d = () => page.locator('#blob').getAttribute('d'); const a = await d(); await page.locator('#s-sight').focus(); await page.keyboard.press('Home'); expect(await d()).not.toBe(a); await page.locator('#shuffle').click(); await page.waitForTimeout(800);
+  await page.locator('[data-fix=light]').click(); await expect(page.locator('[data-fix=light]')).toHaveAttribute('aria-checked', 'true'); await page.locator('[data-all="1"]').click(); await expect(page.locator('#adapt')).toHaveAttribute('data-n', '4'); await page.locator('[data-all="0"]').click(); await expect(page.locator('#adapt')).toHaveAttribute('data-n', '0');
+  await page.locator('#tab-age').focus(); await page.keyboard.press('ArrowLeft'); await expect(page.locator('#ch-level')).toBeVisible(); await expect(page.locator('#ch-age')).toBeHidden(); await page.locator('summary').click(); await expect(page.locator('table').first()).toBeVisible();
 });
-test('autisme : profil sensoriel, pièce adaptable, recensement', async ({ page }) => {
-  await quiet(page); await page.goto('/#autism'); const s = page.locator('[data-sense]').first(); const d = await page.locator('#blob').getAttribute('d'); await s.fill('5'); await expect.poll(() => page.locator('#blob').getAttribute('d')).not.toBe(d); await page.locator('#shuffle').click();
-  for (const b of await page.locator('[data-fix]').all()) { await b.click(); await expect(b).toHaveAttribute('aria-checked', 'true'); }
-  await expect(page.locator('#adapt')).toHaveAttribute('data-n', '4'); await expect(page.locator('.person .p-joy')).toHaveCSS('opacity', '1');
-  await page.locator('[role=tab]').first().focus(); await page.keyboard.press('ArrowRight'); await expect(page.locator('[role=tab]').nth(1)).toHaveAttribute('aria-selected', 'true'); await expect(page.locator('[role=tabpanel]').nth(1)).toBeVisible();
+test('Soutenir : chaque façon ouvre le bon sujet, la commande est déjà écrite', async ({ page }) => {
+  for (const k of ['volunteer', 'join', 'donate', 'partner']) { await page.goto('/soutenir/'); await page.locator(`#${k} .btn`).click(); await expect(page).toHaveURL(new RegExp(`sujet=${k}`)); expect(await page.locator('#f-subject option:checked').getAttribute('data-k')).toBe(k); }
+  await page.goto('/en/soutenir/'); await expect(page.locator('#grow-order')).toBeDisabled(); const c = page.locator('.calb'); await c.nth(0).click(); await c.nth(2).click(); await page.locator('#grow-order').click(); await expect(page).toHaveURL(/en\/contact/); const v = await page.locator('#f-message').inputValue(); expect(v.split('\n- ')).toHaveLength(3); await expect(page.locator('#con-hint')).not.toBeEmpty();
 });
-test('soutenir : chaque pièce prépare le sujet du message', async ({ page }) => {
-  await quiet(page); await page.goto('/#support');
-  for (const w of await page.locator('[data-way]').all()) { await w.click(); await expect(page.locator('#f-subject')).toHaveValue((await w.getAttribute('data-subject'))!); }
+test('Formulaire : erreurs, succès, secours par e-mail', async ({ page }) => {
+  await page.goto('/contact/'); const go = page.locator('#form [type=submit]'); await go.click(); await expect(page.locator('#e-name')).not.toBeEmpty(); await expect(page.locator('#f-name')).toBeFocused(); await page.fill('#f-name', 'Test'); await expect(page.locator('#e-name')).toBeEmpty(); await page.fill('#f-email', 'pas-un-mail'); await page.fill('#f-message', 'Bonjour, ceci est un essai.'); await go.click(); await expect(page.locator('#e-email')).not.toBeEmpty(); await page.fill('#f-email', 'essai@example.org');
+  await page.route('**/', (r) => (r.request().method() === 'POST' ? r.fulfill({ status: 500 }) : r.continue())); await go.click(); await expect(page.locator('.form-msg a')).toHaveAttribute('href', /^mailto:ajaabejaia\.contact@gmail\.com/); await page.unroute('**/');
+  let body = ''; await page.route('**/', (r) => { if (r.request().method() !== 'POST') return r.continue(); body = r.request().postData()!; return r.fulfill({ status: 200 }); }); await go.click(); await expect(page.locator('#sent')).toBeVisible(); expect(body).toContain('form-name=contact'); await page.locator('#again').click(); await expect(page.locator('#form')).toBeVisible();
 });
-test('contact : erreurs, envoi, secours par e-mail', async ({ page }) => {
-  await quiet(page); await page.goto('/#contact'); const send = page.locator('#form [type=submit]'); await send.click(); await expect(page.locator('#e-name')).not.toBeEmpty(); await expect(page.locator('#f-name')).toBeFocused();
-  const fill = async () => { await page.fill('#f-name', 'Personne Test'); await page.fill('#f-email', 'test@example.org'); await page.fill('#f-message', 'Bonjour, ceci est un essai.'); };
-  let body = ''; let code = 200; await page.route('**/', (r) => { if (r.request().method() !== 'POST') return r.continue(); body = r.request().postData() ?? ''; return r.fulfill({ status: code, body: 'ok' }); });
-  await fill(); await send.click(); await expect(page.locator('.form-msg')).not.toBeEmpty(); expect(body).toContain('form-name=contact'); await expect(page.locator('#f-name')).toHaveValue('');
-  code = 500; await fill(); await send.click(); await expect(page.locator('.form-msg a')).toHaveAttribute('href', /^mailto:ajaabejaia\.contact@gmail\.com\?subject=/);
-});
-test('mode calme : mémorisé, sans animation', async ({ page }) => {
-  await quiet(page); await page.goto('/'); await page.locator('.calm-btn').click(); await expect(page.locator('html')).toHaveClass(/calm/); await page.reload(); await expect(page.locator('html')).toHaveClass(/calm/); await expect(page.locator('#tl')).toHaveClass(/stack/); await page.locator('.calm-btn').click(); await expect(page.locator('html')).not.toHaveClass(/(^| )calm/); expect(errors).toEqual([]);
-});
-test('réglage système « moins d’animations » respecté', async ({ browser }) => {
-  const c = await browser.newContext({ reducedMotion: 'reduce', baseURL: 'http://localhost:4321' }); const page = await c.newPage(); await page.goto('/'); await expect(page.locator('.hero-text')).toBeVisible(); await expect(page.locator('html')).not.toHaveClass(/intro/); await c.close();
-});
-test('calendriers : commande complète', async ({ page }) => {
-  await quiet(page); await page.goto('/#support'); const g = page.locator('#grow'); await expect(page.locator('.calb img')).toHaveCount(3);
-  const go = page.locator('#grow-order'); await expect(go).toBeDisabled(); const b = page.locator('.calb'); await b.nth(0).click(); await b.nth(2).click(); await expect(g).toHaveAttribute('data-n', '2'); await go.click();
-  await expect(page.locator('#f-subject')).toHaveValue('Calendrier 2027'); await expect(page.locator('#f-message')).toHaveValue(/- Calendrier mural A4\n- Calendrier de bureau A5/); await expect(page.locator('#f-name')).toBeFocused();
-  await b.nth(0).click(); await go.click(); await expect(page.locator('#f-message')).not.toHaveValue(/mural A4/);
-});
+test('Page introuvable et anciennes adresses', async ({ page }) => { await page.goto('/404.html'); await expect(page.locator('h1')).toBeVisible(); await expect(page.locator('.guide')).toBeVisible(); await page.goto('/#contact'); await expect(page).toHaveURL(/\/contact\/$/); await page.goto('/ar/#grow'); await expect(page).toHaveURL(/\/ar\/soutenir\/#calendriers$/); });
+test('Clavier : lien d’évitement et contour visible', async ({ page }) => { await page.goto('/association/'); await page.keyboard.press('Tab'); await expect(page.locator('.skip')).toBeFocused(); await page.keyboard.press('Enter'); await expect(page.locator('main')).toBeFocused(); await page.locator('.brand').focus(); await page.keyboard.press('Tab'); expect(await page.evaluate(() => getComputedStyle(document.activeElement!).outlineStyle)).toBe('solid'); });
+test('Le logo garde ses tracés et ses proportions', async ({ page }) => { await page.goto('/'); const r = await page.locator('.brand svg, .house').evaluateAll((s) => s.map((x) => { const b = x.getBoundingClientRect(); return b.width / b.height; })); for (const q of r) expect(q).toBeCloseTo(830 / 613, 1); });

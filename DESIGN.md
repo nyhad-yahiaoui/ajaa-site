@@ -1,0 +1,28 @@
+# AJAA : direction artistique et UX (refonte 2027)
+
+## Audit de la version précédente
+**À garder** : le contenu et sa voix, les vraies photos, la maison pièce par pièce, le logo en trois calques, le mode calme, les trois langues.
+**À corriger** : une seule page de 24 000 px ; un aplat pastel par section ; des rectangles arrondis partout ; des titres tous de même force ; des dessins vectoriels génériques devant des photos cachées ; quatre façons concurrentes de montrer la maison.
+
+## Concept : « la ligne qui s'emboîte »
+Une maison, trois pièces, une même famille. Le logo donne une règle plutôt qu'un décor : **un bord qui porte un tenon, un autre qui l'attend**. On la retrouve dans la barre de navigation, les boutons (deux pièces qui se joignent au survol) et le passage entre les trois groupes. Ailleurs, rien.
+
+## Système
+- **Couleurs** : encre `#16244F` (texte, actions), papier `#F9F6EF`. Bleu, orange et vert officiels : **uniquement** pour les trois groupes et le logo. Champs : bleu doux, pêche, sauge, lilas, sable, un seul à la fois à l'écran.
+- **Caractères** : Young Serif (titres), Atkinson Hyperlegible Next (texte, dessinée pour la lisibilité), El Messiri et IBM Plex Sans Arabic pour l'arabe. Échelle : 16, 18, 22, 28, 40, 60, 84 px. Lignes de 65 caractères au plus.
+- **Grille** : 12 colonnes, 1320 px, gouttière de 16 à 32 px. Espaces : 8, 12, 20, 32, 52, 84, 136.
+- **Rayons** : les photos rectangulaires ont des coins presque droits (3 px) ; seules les pièces, et ce qui se touche, sont rondes.
+- **Dessin** : trait d'encre et aplats, sans dégradé ni ombre portée. L'axonométrie, la pièce à régler et le guide partagent cette langue.
+- **Mouvement** : il répond à un geste ou raconte (ouverture, défilement de l'accueil). Une seule chose bouge à la fois. Le mode calme et le réglage du système arrêtent tout.
+- **Guide** (petite maison au trait) : il accompagne dans la maison, remercie après un envoi, apparaît sur une page introuvable. Nulle part ailleurs.
+
+## Parcours
+| Visiteur | Chemin |
+|---|---|
+| Famille | Accueil, La maison, Contact (sujet « Accompagnement ») |
+| Personne autiste | La maison (voir avant de venir), horaires, mode calme |
+| Professionnel | Comprendre l'autisme, L'association |
+| Bénévole, donateur, partenaire | Nous soutenir, Contact déjà rempli |
+| Curieux | Accueil, qui raconte tout en cinq temps |
+
+Sept pages : Accueil, L'association, La maison, La communauté, Comprendre l'autisme, Nous soutenir, Contact.

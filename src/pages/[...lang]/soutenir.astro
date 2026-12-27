@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import Pic from '../../components/Pic.astro'; import Btn from '../../components/Btn.astro'; import Next from '../../components/Next.astro';
+import { DICT, langPaths, pathFor, type Lang } from '../../i18n'; import { CALENDRIERS, VENTE_OUVERTE } from '../../data/calendars';
+export const getStaticPaths = langPaths; const { lang } = Astro.props as { lang: Lang }; const t = DICT[lang]; const s = t.support, g = s.grow, x = t.x; const contact = pathFor(lang, 'contact');
+---
+<Base lang={lang} page="soutenir">
+  <Head title={s.title} lead={s.lead} />
+  <section class="wrap ways">
+    <div class="ways-ph"><Pic name="fleurs" alt={t.photos.fleurs} eager /><Pic name="mandala" alt={t.photos.mandala} /></div>
+    <div class="ways-l">{Object.entries(s.ways).filter(([k]) => k !== 'calendar').map(([k, w]) => <article id={k}><h2>{w.name}</h2><p class="big">{w.text}</p>{k === 'donate' && <p class="todo">{x.donP}</p>}<Btn href={`${contact}?sujet=${k}`} kind="soft">{x.write}</Btn></article>)}</div>
+  </section>
+  {VENTE_OUVERTE && <section class="field f-sage" id="calendriers"><div class="wrap cals" id="grow"><div class="cals-hd"><h2>{g.title}</h2><p class="big">{g.lead}</p></div>
+    <ul role="group" aria-label={g.pick}>{CALENDRIERS.map((c) => <li><button type="button" class="calb" data-cal={c.nom[lang]} data-id={c.id} aria-pressed="false"><span class:list={['cov', c.paysage && 'ls']}>{c.couverture ? <Pic name={c.couverture} alt="" /> : g.noCover}</span><strong>{c.nom[lang]}</strong><span>{c.prix ? `${c.prix} ${g.currency}` : g.noPrice}</span><em>{g.chosen}</em></button></li>)}</ul>
+    <div class="cals-go"><Btn id="grow-order" disabled data-href={`${contact}?sujet=calendar&choix=`}>{g.order}</Btn><p class="grow-state" aria-live="polite">{g.none}</p></div><ol>{g.steps.map((q) => <li>{q}</li>)}</ol>
+    <script type="application/json" id="ui-grow" set:html={JSON.stringify([g.none, g.one, g.two, g.three])} /></div></section>}
+  <Next t={t} to="contact" />
+</Base>

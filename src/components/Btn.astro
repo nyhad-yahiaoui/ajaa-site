@@ -1,0 +1,7 @@
+---
+/** Bouton principal : deux pièces, le libellé porte le tenon, l'icône porte l'encoche. Elles se joignent au survol. */
+interface Props { href?: string; kind?: 'main' | 'soft'; icon?: 'go' | 'send' | 'mix'; [k: string]: unknown }
+const { href, kind = 'main', icon = 'go', class: c, ...rest } = Astro.props as Props & { class?: string }; const Tag = (href ? 'a' : 'button') as 'a';
+const more = href ? { href } : { type: 'button', ...rest };
+---
+<Tag class:list={['btn', kind, c]} {...rest} {...(more as object)}><span class="btn-a"><slot /></span><span class="btn-b" aria-hidden="true"><svg viewBox="0 0 24 24" class:list={[icon !== 'mix' && 'flip']}>{icon === 'mix' ? <path d="M4 7h4l8 10h4M4 17h4l2-2.500M14 9.500L16 7h4M17.500 4.500L20 7l-2.500 2.500M17.500 14.500L20 17l-2.500 2.500" /> : icon === 'send' ? <path d="M4 12l16-7-6 16-3-7z" /> : <path d="M5 12h14M13 6l6 6-6 6" />}</svg></span></Tag>

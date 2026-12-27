@@ -1,44 +1,26 @@
-import gsap from 'gsap';
-import { START, place, route, toAxo, type Pt } from '../data/walk';
+import { START, place, route, type Pt } from '../data/walk';
 import { ROOMS, ROOM_ORDER, type RoomId } from '../data/plan';
-import { $$, isCalm } from './util';
+import { iso } from '../lib/iso';
+import { isCalm } from './util';
 
-/** Position partagée par le dessin, le plan et la maquette : la mascotte est au même endroit dans les trois vues. */
-export const walker = { x: START[0], y: START[1], dir: 1, step: 0, moving: false };
-const watch = new Set<() => void>(); export const onWalk = (f: () => void) => { watch.add(f); f(); };
-let room: RoomId = 'sensory', chosen = false, visible = false, tw: gsap.core.Tween | null = null, timer = 0, at = 'sensory', heading = '';
-const G = $$<SVGGElement>('.walker');
-function draw() {
-  for (const g of G) { const [x, y] = g.dataset.view === 'axo' ? toAxo([walker.x, walker.y]) : [walker.x, walker.y]; g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`); g.classList.toggle('moving', walker.moving); (g.querySelector('.walker-in') as SVGGElement).setAttribute('transform', `translate(0 ${(-Math.abs(Math.sin(walker.step)) * 5).toFixed(1)}) rotate(${(Math.sin(walker.step) * 4).toFixed(1)})`); }
-  watch.forEach((f) => f());
-}
-/** Suit une ligne brisée à vitesse constante. */
-function follow(P: Pt[], speed: number, done: () => void, names: string[] = []) {
-  tw?.kill(); const L = P.slice(1).map((p, i) => Math.hypot(p[0] - P[i][0], p[1] - P[i][1])), total = L.reduce((a, b) => a + b, 0), o = { d: 0 };
-  if (total < 1) return done(); walker.moving = true;
-  tw = gsap.to(o, { d: total, duration: total / speed, ease: 'sine.inOut', onUpdate() { let i = 0, r = o.d; while (i < L.length - 1 && r > L[i]) r -= L[i++]; if (i > 0 && names[i - 1]) at = names[i - 1]; heading = names[i] ?? ''; const k = L[i] ? Math.min(1, r / L[i]) : 1, a = P[i], b = P[i + 1]; walker.x = a[0] + (b[0] - a[0]) * k; walker.y = a[1] + (b[1] - a[1]) * k; if (Math.abs(b[0] - a[0]) > 2) walker.dir = b[0] > a[0] ? 1 : -1; walker.step = o.d / 6; draw(); }, onComplete() { walker.moving = false; walker.step = 0; draw(); done(); } });
-}
-const rest = (ms: number) => { clearTimeout(timer); timer = window.setTimeout(next, ms); };
-/** Elle visite la maison toute seule ; dès qu'une pièce est choisie, elle s'y rend et y flâne. */
-function next() {
-  if (isCalm() || !visible || document.hidden) return;
-  if (!chosen) { const near = ROOM_ORDER.filter((r) => r !== room); go(near[Math.floor(Math.random() * near.length)], 105); return; }
-  const [x, y] = ROOMS[room].anchor, a = Math.random() * Math.PI * 2; follow([[walker.x, walker.y], [x + Math.cos(a) * 20, y + Math.sin(a) * 14]], 26, () => rest(1600 + Math.random() * 2200));
-}
-function go(r: RoomId, speed: number) {
-  // On repart de la dernière étape franchie, même en cours de route : jamais à travers un mur
-  const way = route(at, r); room = r; clearTimeout(timer);
-  if (tw?.isActive() && way.length > 1 && way[1] === heading) way.shift(); heading = '';
-  follow([[walker.x, walker.y], ...way.map(place)], speed, () => { at = r; rest(chosen ? 1500 : 2400); }, way);
-}
-export function walkTo(r: RoomId, now = false) {
-  if (!now) chosen = true;
-  if (now || isCalm()) { tw?.kill(); clearTimeout(timer); room = at = r; [walker.x, walker.y] = ROOMS[r].anchor; walker.moving = false; walker.step = 0; draw(); return; }
-  if (r === room && !walker.moving) return; if (r === room) return; go(r, 230);
-}
-export function initWalker(stage: HTMLElement) {
-  draw(); new IntersectionObserver((e) => { visible = e[0].isIntersecting; if (visible) { if (tw?.paused()) tw.resume(); else if (!walker.moving) rest(1200); } else tw?.pause(); }, { threshold: 0.15 }).observe(stage);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && !walker.moving) rest(1200); });
-  // Mode calme : elle s'arrête sur-le-champ, dans la pièce où elle allait
-  new MutationObserver(() => { if (isCalm()) walkTo(room, true); else if (!walker.moving) rest(1200); }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+/** Le guide marche dans le dessin, en passant par les portes. Sans choix du visiteur, il visite tranquillement ; dès qu'une pièce est choisie, il s'y rend et y reste. */
+export function initWalker(svg: SVGSVGElement, onMove?: (u: number) => void) {
+  const G = svg.querySelector<SVGGElement>('.walker')!, I = G.querySelector<SVGGElement>('.walker-in')!;
+  let pos: Pt = [...START], from = 'sensory', next = '', room: RoomId = 'sensory', chosen = false, seen = false, raf = 0, timer = 0;
+  const draw = (step = 0) => { const [u, v] = iso(pos[0], pos[1]); G.setAttribute('transform', `translate(${u.toFixed(1)} ${v.toFixed(1)})`); I.setAttribute('transform', step ? `translate(0 ${(-Math.abs(Math.sin(step)) * 6).toFixed(1)}) rotate(${(Math.sin(step) * 4).toFixed(1)})` : ''); G.classList.toggle('moving', !!step); };
+  function follow(names: string[], speed: number, done: () => void) {
+    cancelAnimationFrame(raf); const P = [pos, ...names.map(place)], L = P.slice(1).map((p, i) => Math.hypot(p[0] - P[i][0], p[1] - P[i][1])), T = L.reduce((a, b) => a + b, 0); let d = 0, last = performance.now();
+    if (T < 1) return done();
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now; const edge = Math.min(1, 0.35 + d / 30, 0.25 + (T - d) / 30); if (seen) d += speed * edge * dt; let r = d, i = 0; while (i < L.length - 1 && r > L[i]) r -= L[i++];
+      if (i > 0) from = names[i - 1]; next = names[i]; const k = L[i] ? Math.min(1, r / L[i]) : 1; pos = [P[i][0] + (P[i + 1][0] - P[i][0]) * k, P[i][1] + (P[i + 1][1] - P[i][1]) * k];
+      if (d >= T) { pos = [...P[P.length - 1]] as Pt; next = ''; draw(); done(); return; } draw(d / 7 + 0.01); if (chosen) onMove?.(iso(...pos)[0]); raf = requestAnimationFrame(tick);
+    }; raf = requestAnimationFrame(tick);
+  }
+  const stroll = (ms: number) => { clearTimeout(timer); timer = window.setTimeout(() => { if (isCalm() || !seen || chosen) return; const o = ROOM_ORDER.filter((r) => r !== room && r !== 'circ'); go(o[Math.floor(Math.random() * o.length)], 62); }, ms); };
+  function go(r: RoomId, speed: number) { clearTimeout(timer); const way = route(from, r); if (next && way[1] === next) way.shift(); room = r; follow(way, speed, () => { from = r; stroll(3200); }); }
+  const jump = (r: RoomId) => { cancelAnimationFrame(raf); clearTimeout(timer); room = r; from = r; next = ''; pos = [...ROOMS[r].anchor]; draw(); onMove?.(iso(...pos)[0]); };
+  draw(); new IntersectionObserver((e) => { seen = e[0].isIntersecting; if (seen && from === room) stroll(1800); }, { threshold: 0.2 }).observe(svg);
+  document.addEventListener('ajaa:calm', () => { if (isCalm()) jump(room); else stroll(1500); });
+  return { to(r: RoomId, now = false) { if (!now) chosen = true; if (now || isCalm()) return jump(r); if (r !== room || from !== r) go(r, 250); } };
 }

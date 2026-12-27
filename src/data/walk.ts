@@ -18,6 +18,3 @@ export function route(from: string, to: RoomId): string[] {
   const a = up(from), b = up(to), meet = a.find((n) => b.includes(n))!;
   return [...a.slice(0, a.indexOf(meet) + 1), ...b.slice(0, b.indexOf(meet)).reverse()];
 }
-/** Du plan au dessin en axonométrie (public/img/axo.webp) : perspective calée sur les angles des pièces. */
-const H = [1.394844, 0.2101052, -2.150749, -0.08342572, 1.268483, 65.4377, -3.724105e-05, 0.0001070454];
-export const toAxo = ([x, y]: Pt): Pt => { const k = H[6] * x + H[7] * y + 1; return [(H[0] * x + H[1] * y + H[2]) / k, (H[3] * x + H[4] * y + H[5]) / k]; };

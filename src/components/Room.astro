@@ -1,0 +1,31 @@
+---
+/** Une pièce à régler, dans la même axonométrie que la maison. Quatre gestes : lumière, bruit, rangement, coin calme. */
+import { iso } from '../lib/iso';
+type P = [number, number]; const K = 2.35; const q = (x: number, y: number, z = 0): P => { const [u, v] = iso(x, y, z); return [(u - 40) * K + 40, (v - 236) * K + 330]; };
+const d = (...p: P[]) => 'M' + p.map((a) => a.map((n) => n.toFixed(1)).join(' ')).join('L') + 'Z';
+const W = 170, H = 130, Z = 74;
+/** Un volume : face sud, face ouest, dessus. */
+const box = (x: number, y: number, z: number, w: number, h: number, t: number) => ({ s: d(q(x, y + h, z), q(x + w, y + h, z), q(x + w, y + h, z + t), q(x, y + h, z + t)), w: d(q(x, y, z), q(x, y + h, z), q(x, y + h, z + t), q(x, y, z + t)), t: d(q(x, y, z + t), q(x + w, y, z + t), q(x + w, y + h, z + t), q(x, y + h, z + t)) });
+const nw = (x0: number, x1: number, z0: number, z1: number) => d(q(x0, 0, z0), q(x1, 0, z0), q(x1, 0, z1), q(x0, 0, z1)); // sur le mur du fond
+const ew = (y0: number, y1: number, z0: number, z1: number) => d(q(W, y0, z0), q(W, y1, z0), q(W, y1, z1), q(W, y0, z1)); // sur le mur de droite
+const table = [box(62, 58, 20, 46, 30, 3)]; const legs = [box(64, 60, 0, 3, 3, 20), box(103, 60, 0, 3, 3, 20), box(64, 83, 0, 3, 3, 20), box(103, 83, 0, 3, 3, 20)];
+const mess = [[12, 96, 0, 18, 14, 10, '#E9A9A0'], [16, 98, 10, 12, 10, 8, '#F2DA98'], [40, 108, 0, 16, 12, 7, '#A9C8EE'], [126, 100, 0, 20, 15, 12, '#BFA9E4'], [130, 102, 12, 12, 10, 7, '#F6C7A2'], [70, 64, 23, 11, 9, 5, '#F2DA98'], [84, 68, 23, 9, 8, 8, '#E9A9A0'], [96, 74, 23, 8, 7, 4, '#A9C8EE'], [8, 60, 0, 13, 11, 14, '#C9E2CB']] as const;
+const post = [[14, 28, 40, 60, '#E9A9A0'], [32, 44, 46, 62, '#F2DA98'], [16, 30, 20, 36, '#A9C8EE'], [34, 50, 24, 42, '#BFA9E4'], [128, 142, 44, 62, '#F6C7A2'], [146, 160, 38, 54, '#A9C8EE'], [130, 146, 20, 38, '#C9E2CB']] as const;
+const rad = box(136, 14, 24, 20, 9, 13), shelf = box(130, 10, 0, 32, 16, 24);
+const [bx, by] = q(146, 22, 34), [lx, ly] = q(85, 62, 72); const cush = box(12, 14, 0, 44, 32, 7), roof = [q(8, 8, 46), q(62, 8, 46), q(62, 50, 46), q(8, 50, 46)];
+---
+<svg class="roomy" viewBox="0 20 750 640" aria-hidden="true">
+  <path d={d(q(0, 0), q(W, 0), q(W, H), q(0, H))} class="ry-floor" /><path d={nw(0, W, 0, Z)} class="ry-n" /><path d={ew(0, H, 0, Z)} class="ry-e" />
+  <path d={d(q(-6, -6, Z), q(W + 6, -6, Z), q(W + 6, H, Z), q(W, H, Z), q(W, 0, Z), q(0, 0, Z), q(-6, 0, Z))} class="ry-top" /><path d={d(q(0, H, 0), q(W, H, 0), q(W, H, -6), q(0, H, -6))} class="ry-edge" /><path d={d(q(0, 0, 0), q(0, H, 0), q(0, H, -6), q(0, 0, -6))} class="ry-edge2" />
+  <path d={nw(62, 114, 22, 60)} class="ry-win" /><path d={`M${q(88, 0, 22)}L${q(88, 0, 60)}M${q(62, 0, 41)}L${q(114, 0, 41)}`} class="ry-bar" />
+  <path d={d(q(62, 0, 0), q(114, 0, 0), q(134, 96, 0), q(82, 96, 0))} class="ry-sun" />
+  <g class="ry-cur"><path d={nw(58, 80, 18, 64)} /><path d={nw(96, 118, 18, 64)} /></g>
+  <g class="ry-mess">{post.map(([a, b, c, e, f]) => <path d={nw(a, b, c, e)} fill={f} />)}{[[30, 48, 40, 62, '#F2DA98'], [54, 70, 34, 54, '#E9A9A0'], [78, 98, 42, 60, '#C9E2CB']].map(([a, b, c, e, f]) => <path d={ew(a as number, b as number, c as number, e as number)} fill={f as string} />)}</g>
+  <g class="ry-pan">{[0, 1, 2].map((i) => <path d={ew(26 + i * 30, 50 + i * 30, 24, 56)} />)}</g>
+  <g class="bx" style="--b:#D9C6A8">{[shelf, ...legs, ...table].map((b) => <><path class="w" d={b.w} /><path class="s" d={b.s} /><path class="t" d={b.t} /></>)}</g>
+  <g class="bx" style="--b:#8FA3C4">{[rad].map((b) => <><path class="w" d={b.w} /><path class="s" d={b.s} /><path class="t" d={b.t} /></>)}</g>
+  <g class="ry-mess bx">{mess.map((m) => { const b = box(m[0], m[1], m[2], m[3], m[4], m[5]); return <g style={`--b:${m[6]}`}><path class="w" d={b.w} /><path class="s" d={b.s} /><path class="t" d={b.t} /></g>; })}</g>
+  <g class="ry-ref"><g class="bx" style="--b:#7F6BB5"><path class="w" d={cush.w} /><path class="s" d={cush.s} /><path class="t" d={cush.t} /></g><path class="ry-tent" d={d(q(8, 8, 0), q(8, 8, 46), q(35, 8, 62), q(62, 8, 46), q(62, 8, 0))} /><path class="ry-tent2" d={d(q(8, 8, 46), q(35, 8, 62), q(35, 50, 62), q(8, 50, 46))} /><path class="ry-tent3" d={d(q(62, 8, 46), q(35, 8, 62), q(35, 50, 62), roof[2])} /><path class="ry-pole" d={`M${q(8, 50, 0)}L${q(8, 50, 46)}M${q(62, 50, 0)}L${q(62, 50, 46)}`} /></g>
+  <g class="ry-noise" transform={`translate(${bx} ${by})`}>{[34, 62, 90].map((r) => <path d={`M${-r * 0.8} ${-r * 0.6}A${r} ${r} 0 0 0 ${-r * 0.8} ${r * 0.6}M${r * 0.8} ${-r * 0.6}A${r} ${r} 0 0 1 ${r * 0.8} ${r * 0.6}`} />)}</g>
+  <g class="ry-lamp"><path class="cone" d={`M${lx - 46} ${ly + 8}L${lx + 46} ${ly - 5}L${lx + 175} ${ly + 235}L${lx - 130} ${ly + 278}Z`} /><path class="tube" d={`M${lx - 52} ${ly + 8}L${lx + 52} ${ly - 7}`} /><path class="wire" d={`M${lx - 30} ${ly + 4}V20M${lx + 30} ${ly - 4}V20`} /></g>
+</svg>

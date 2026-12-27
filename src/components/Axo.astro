@@ -1,0 +1,16 @@
+---
+/** La maison en axonométrie. mode « links » : chaque pièce mène à la page La maison ; mode « pick » : chaque pièce ouvre sa fiche. */
+import { floors, wet, base, walls, at, VIEW } from '../lib/axo'; import { ROOM_ORDER, type RoomId } from '../data/plan'; import { FLOORS } from '../data/rooms'; import Mascot from './Mascot.astro'; import { pathFor, type Dict, type Lang } from '../i18n';
+interface Props { t: Dict; mode: 'links' | 'pick' } const { t, mode } = Astro.props; const R = t.spaces.rooms, N = t.x.rooms; const lang = t.meta.lang as Lang;
+const M = 'matrix(1.4 -.2 .3 1.22 0 0)'; const small: RoomId[] = ['crisis', 'out'];
+const [sx, sy] = at('sensory');
+---
+<div class="axo-scroll" tabindex="-1"><svg class="axo" viewBox={VIEW} role="group" aria-label={t.x.drawing}>
+  <path class="ax-cast" d={base.cast} /><path class="ax-shade" d={base.shade} /><path class="ax-top" d={base.top} />
+  <path class="ax-wet" d={wet} />
+  {floors.map((f) => <path class="ax-f" data-floor={f.id} d={f.d} style={`--f:${FLOORS[f.id]}`} />)}
+  <g class="ax-names" aria-hidden="true">{ROOM_ORDER.filter((id) => id !== 'out').map((id) => { const [u, v] = at(id); const w = N[id].split(' '); return <g transform={`translate(${u - (id === 'circ' ? 28 : 0)} ${v + (id === 'circ' ? -30 : id === 'fine' ? 8 : id === 'sensory' ? 28 : 14)})`} data-name={id}><text transform={M} class:list={[small.includes(id) && 'sm', id === 'admin' && 'dk']}>{w.length > 1 ? w.map((q, i) => <tspan x="0" dy={i ? '1.05em' : '-.4em'}>{q}</tspan>) : N[id]}</text></g>; })}</g>
+  {walls.map((w) => <><path class="ax-w" d={w.west} /><path class:list={['ax-s', w.t === 'p' && 'low']} d={w.south} />{w.pane && <path class="ax-g" d={w.pane} />}<path class="ax-t" d={w.top} /></>)}
+  {floors.map((f) => mode === 'links' ? <a href={`${pathFor(lang, 'maison')}#${f.id}`} aria-label={`${R[f.id].name}. ${R[f.id].purpose}`} data-room={f.id}><path class="ax-hit" d={f.d} /></a> : <a href={`#${f.id}`} role="button" aria-label={R[f.id].name} aria-pressed="false" data-room={f.id}><path class="ax-hit" d={f.d} /></a>)}
+  <g class="walker" transform={`translate(${sx} ${sy})`} aria-hidden="true"><ellipse rx="19" ry="6" /><g class="walker-in"><Mascot box={[-35, -78, 70, 82]} /></g></g>
+</svg></div>

@@ -1,28 +1,48 @@
 ---
-import Base from '../../layouts/Base.astro';
-import Nav from '../../components/Nav.astro';
-import Hero from '../../components/Hero.astro';
-import Story from '../../components/Story.astro';
-import Spaces from '../../components/Spaces.astro';
-import Activities from '../../components/Activities.astro';
-import Community from '../../components/Community.astro';
-import Autism from '../../components/Autism.astro';
-import Census from '../../components/Census.astro';
-import Support from '../../components/Support.astro';
-import Contact from '../../components/Contact.astro';
-import { DICT, type Lang } from '../../i18n';
-import { SITE } from '../../data/site';
-export const getStaticPaths = () => [{ params: { lang: undefined }, props: { lang: 'fr' } }, { params: { lang: 'ar' }, props: { lang: 'ar' } }, { params: { lang: 'en' }, props: { lang: 'en' } }];
-const { lang } = Astro.props as { lang: Lang }; const t = DICT[lang];
-const ui = { found: t.hero.found, calmOn: t.nav.calmOn, calmOff: t.nav.calmOff, meanings: t.hero.pieces, senses: t.autism.senses, roomStates: t.autism.roomStates, form: t.contact.form, placed: t.support.placed, grow: t.support.grow, empty: t.support.empty, close: t.nav.close, email: SITE.formEmail };
+import Base from '../../layouts/Base.astro'; import Btn from '../../components/Btn.astro'; import Axo from '../../components/Axo.astro'; import Pic from '../../components/Pic.astro'; import Units from '../../components/Units.astro';
+import { DICT, langPaths, pathFor, type Lang } from '../../i18n'; import { LOGO_PATHS, LOGO_COLORS, LOGO_VIEWBOX } from '../../data/logo'; import { ACTIVITIES } from '../../data/activities'; import { TODAY, PEOPLE } from '../../data/today';
+export const getStaticPaths = langPaths; const { lang } = Astro.props as { lang: Lang }; const t = DICT[lang]; const x = t.x, h = x.home; const go = (p: Parameters<typeof pathFor>[1]) => pathFor(lang, p);
+const P = ['blue', 'orange', 'green'] as const; const VB = { blue: '221 8 381 410', green: '8 277 530 327', orange: '437 194 385 412' };
+const doing = ['cooking', 'painting', 'garden', 'sport', 'clay', 'coloring', 'computer', 'outings'].map((id) => ACTIVITIES.find((a) => a.id === id)!);
+const shot: Record<string, string> = { cooking: 'pizza', painting: 'peinture', garden: 'fleurs', sport: 'terrain', clay: 'poterie', coloring: 'mandala', computer: 'ordi', outings: 'groupe-neige' };
+const fill = (s: string) => s.replaceAll('{n}', String(TODAY.wait.n)).replace('{staff}', String(TODAY.staff));
 ---
-<Base lang={lang}>
-  <Nav lang={lang} t={t} />
-  <main>
-    <Hero t={t} /><Story t={t} /><Spaces t={t} /><Activities t={t} /><Community t={t} /><Autism t={t} /><Census t={t} /><Support t={t} /><Contact t={t} />
-  </main>
-  <dialog class="sheet" id="sheet" aria-label={t.nav.activities}><button class="sheet-close btn-round" type="button" aria-label={t.nav.close}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button><div class="sheet-body"></div></dialog>
-  <p class="sr" id="live" aria-live="polite"></p>
-  <script type="application/json" id="ui" set:html={JSON.stringify(ui).replace(/</g, '\\u003c')} />
-  <script>import '../../scripts/main';</script>
+<Base lang={lang} page="home">
+  <section class="tale" id="tale">
+    <div class="stage"><div class="hero">
+      <div class="hero-tx"><h1>{h.h1.map((l) => <span>{l}</span>)}</h1></div>
+      <p class="hero-l">{h.intro}</p>
+      <div class="hero-r"><Btn href={go('maison')}>{h.cta}</Btn><a class="ln" href={go('soutenir')}>{x.nav.soutenir}</a></div>
+      <svg class="house" viewBox={LOGO_VIEWBOX} role="img" aria-label={t.hero.pieces.house.name}>{(['green', 'orange', 'blue'] as const).map((k) => <g class="mv" data-k={k}><g class={`in in-${k}`}><path d={LOGO_PATHS[k]} fill={LOGO_COLORS[k]} /></g></g>)}</svg>
+      <p class="hero-s" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6" /></svg>{h.scroll}</p></div>
+      {P.map((k) => <article class={`beat b-${k}`} data-beat={k}><svg class="beat-pc" viewBox={VB[k]} aria-hidden="true"><path d={LOGO_PATHS[k]} fill={LOGO_COLORS[k]} /></svg><div><h2>{t.hero.pieces[k].name}</h2><p>{t.hero.pieces[k].text}</p></div></article>)}
+      <article class="beat b-all" data-beat="all"><div><h2>{t.hero.pieces.house.name}</h2><p>{t.hero.pieces.house.text}</p><a class="ln" href={go('communaute')}>{x.nav.communaute}</a></div></article>
+    </div>
+  </section>
+
+  <section class="wrap school">
+    <div class="school-tx"><h2>{h.schoolT}</h2><p class="big">{h.schoolP}</p><a class="ln" href={go('association')}>{h.schoolA}</a></div>
+    <figure class="school-a"><Pic name="pizza" alt={t.photos.pizza} /></figure>
+    <figure class="school-b"><Pic name="plantation" alt={t.photos.plantation} /></figure>
+  </section>
+
+  <section class="house-sec" aria-labelledby="hs">
+    <div class="wrap wide axo-lay"><div class="axo-hd"><h2 id="hs">{t.spaces.title}</h2><p>{h.houseP}</p></div><Axo t={t} mode="links" /><div class="axo-end"><p>{x.heads.maison}</p><Btn href={go('maison')} kind="soft">{h.houseA}</Btn></div></div>
+  </section>
+
+  <section class="wrap doing" aria-labelledby="dg">
+    <div class="doing-tx"><h2 id="dg">{h.doT}</h2><ul>{doing.map((a, i) => <li><button type="button" data-do={a.id} aria-pressed={i === 0 ? 'true' : 'false'}>{t.activities.items[a.id].name}</button></li>)}</ul><p class="hint">{h.doP}</p><a class="ln" href={`${go('maison')}#activites`}>{h.doA}</a></div>
+    <div class="doing-v">{doing.map((a, i) => <figure data-shot={a.id} class:list={[i === 0 && 'on', a.id === 'outings' && 'trio']}>{(a.id === 'outings' ? a.photos.slice(0, 2) : [shot[a.id]]).map((p) => <Pic name={p} alt={t.photos[p]} />)}<figcaption>{t.activities.items[a.id].text}</figcaption></figure>)}</div>
+  </section>
+
+  <section class="today-s">
+    <div class="wrap"><h2>{t.story.today.title.replace('{n}', String(PEOPLE))}</h2><p class="big">{fill(t.story.today.lead)}</p>
+      <div class="crowd" role="img" aria-label={`${t.story.today.title.replace('{n}', String(PEOPLE))}. ${fill(t.story.today.wait.title)}.`}><Units n={PEOPLE} kind="in" /><Units n={TODAY.wait.n} kind="out" /></div>
+      <a class="ln" href={`${go('association')}#chiffres`}>{h.todayA}</a></div>
+  </section>
+
+  <section class="wrap miss">
+    <h2>{h.missT}</h2><div><p class="big">{h.missP}</p>
+      <ul class="rows">{Object.entries(t.support.ways).map(([k, w]) => <li><a href={k === 'calendar' ? `${go('soutenir')}#calendriers` : `${go('soutenir')}#${k}`}>{w.name}<svg class="flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a></li>)}</ul></div>
+  </section>
 </Base>

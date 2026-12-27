@@ -1,0 +1,13 @@
+---
+import Logo from './Logo.astro'; import { DICT, PAGES, pathFor, type Lang, type Page } from '../i18n'; import { SITE, tel } from '../data/site';
+interface Props { lang: Lang; page: Page | 'lost' } const { lang, page } = Astro.props; const t = DICT[lang]; const x = t.x;
+---
+<footer class="foot">
+  <svg class="foot-edge" viewBox="0 0 120 34" aria-hidden="true"><path d="M0 34h38c10 0 11-5 7-12a18 18 0 1 1 30 0c-4 7-3 12 7 12h38z" /></svg>
+  <div class="wrap foot-in">
+    <p class="foot-say">{t.contact.closing.map((l) => <span>{l}</span>)}</p>
+    <nav aria-label={x.footer}><ul>{PAGES.map((k) => <li><a href={pathFor(lang, k)} aria-current={page === k ? 'page' : undefined}>{x.nav[k]}</a></li>)}</ul></nav>
+    <ul class="foot-c"><li><a href={`mailto:${SITE.email}`} dir="ltr">{SITE.email}</a></li><li><a href={tel(SITE.phones.maison)} dir="ltr">{SITE.phones.maison}</a></li><li><a href={SITE.facebook} target="_blank" rel="noopener">{t.contact.follow}</a></li><li>Tala Merkha, {{ fr: 'Béjaïa', ar: 'بجاية', en: 'Béjaïa' }[lang]}</li></ul>
+    <div class="foot-id"><span class="foot-logo"><Logo /></span><p>{t.official}</p><a href="#top">{t.footer.top}</a></div>
+  </div>
+</footer>

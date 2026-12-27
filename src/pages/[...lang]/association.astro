@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import Pic from '../../components/Pic.astro'; import Units from '../../components/Units.astro'; import Next from '../../components/Next.astro'; import Btn from '../../components/Btn.astro';
+import { DICT, langPaths, pathFor, type Lang } from '../../i18n'; import { TODAY, PEOPLE } from '../../data/today';
+export const getStaticPaths = langPaths; const { lang } = Astro.props as { lang: Lang }; const t = DICT[lang]; const s = t.story, d = s.today;
+const n = (q: string, v: number) => q.replaceAll('{n}', String(v)); const split = (g: { boys: number; girls: number }) => d.split.replace('{boys}', String(g.boys)).replace('{girls}', String(g.girls));
+const facts = (g: { boys: number; girls: number; school?: number; uni?: number; training?: number }) => [split(g), g.school && n(d.school, g.school), g.uni && n(d.uni, g.uni), g.training && n(d.training, g.training)].filter(Boolean) as string[];
+const date = new Intl.DateTimeFormat({ fr: 'fr-FR', ar: 'ar-DZ', en: 'en-GB' }[lang], { dateStyle: 'long' }).format(new Date(TODAY.date + 'T12:00:00Z'));
+---
+<Base lang={lang} page="association">
+  <Head title={s.title} lead={t.x.heads.association} />
+  <figure class="band"><Pic name="neige" alt={t.photos.neige} eager sizes="100vw" /></figure>
+  <section class="wrap story"><p class="big">{s.lead}</p>
+    <ol class="years">{s.timeline.map((e) => <li><span class="yr">{e.date}</span><div><h2>{e.title}</h2><p>{e.text}</p></div></li>)}</ol></section>
+  <section class="field f-peach"><div class="wrap mission"><h2>{s.missionTitle}</h2><dl>{s.mission.map((m) => <div><dt>{m.word}</dt><dd>{m.text}</dd></div>)}</dl></div></section>
+  <section class="wrap figures" id="chiffres"><h2>{n(d.title, PEOPLE)}</h2><p class="big">{n(d.lead, TODAY.wait.n).replace('{staff}', String(TODAY.staff))}</p>
+    <div class="grp"><div><h3>{n(d.full.title, TODAY.full.n)}</h3><ul>{facts(TODAY.full).map((f) => <li>{f}</li>)}</ul></div><Units n={TODAY.full.n} kind="in" label={n(d.full.title, TODAY.full.n)} /><div><h4>{d.full.listTitle}</h4><ul>{d.full.items.map((i) => <li>{i}</li>)}</ul></div></div>
+    <div class="grp"><div><h3>{n(d.part.title, TODAY.part.n)}</h3><ul>{facts(TODAY.part).map((f) => <li>{f}</li>)}</ul></div><Units n={TODAY.part.n} kind="half" label={n(d.part.title, TODAY.part.n)} /><div><h4>{d.part.listTitle}</h4><ul>{d.part.items.map((i) => <li>{i}</li>)}</ul></div></div>
+    <div class="grp"><div><h3>{n(d.wait.title, TODAY.wait.n)}</h3><ul>{facts(TODAY.wait).map((f) => <li>{f}</li>)}</ul><Btn href={pathFor(lang, 'soutenir')}>{d.cta}</Btn></div><Units n={TODAY.wait.n} kind="out" label={n(d.wait.title, TODAY.wait.n)} /><div><h4>{d.wait.listTitle}</h4><ul>{d.wait.items.map((i) => <li>{i}</li>)}</ul></div></div>
+    <p class="note">{d.source.replace('{date}', date)}</p></section>
+  <section class="wrap promise"><div class="who"><h2>{s.who.title}</h2><p>{s.who.text}</p></div><div class="goals"><h2>{s.goals.title}</h2><ul>{s.goals.items.map((i) => <li>{i}</li>)}</ul></div><figure class="ph"><Pic name="fleurs" alt={t.photos.fleurs} /></figure></section>
+  <section class="field f-sage"><div class="wrap values"><h2>{s.values.title}</h2><p class="run">{s.values.items.map((v, i) => (i ? v.toLocaleLowerCase(lang) : v)).join(lang === 'ar' ? '، ' : ', ')}.</p><blockquote>{s.quote}</blockquote></div></section>
+  <Next t={t} to="maison" />
+</Base>
