@@ -91,7 +91,7 @@ const fr = {
     maison: { name: 'La Maison', full: 'Maison de Jeunes et Adultes Autistes', audience: 'Jeunes et adultes', text: "Un foyer chaleureux, des occasions d'apprendre et une communauté. Les pièces que vous venez de visiter sont les siennes.", address: "Tala Merkha, après l'hôtel Providentia, 1er étage" },
   },
   activities: {
-    title: 'Que fait-on aujourd’hui ?', lead: 'Quatre programmes, et beaucoup de façons d’y entrer. Ouvrez celles qui vous attirent.',
+    title: 'Que fait⁠-⁠on aujourd’hui ?', lead: 'Quatre programmes, et beaucoup de façons d’y entrer. Ouvrez celles qui vous attirent.',
     all: 'Tout voir', programs: { school: 'Habiletés scolaires', auto: 'Hygiène et autonomie', social: 'Habiletés sociales', work: 'Vie professionnelle' },
     open: 'Ouvrir', room: 'Voir la pièce',
     items: {
@@ -117,7 +117,9 @@ const fr = {
     nextQuote: 'Une autre voix', photoAlt: "Le logo de l'AJAA peint à la main, entouré de cœurs",
   },
   autism: {
-    title: 'Le même monde, perçu autrement', lead: "Être autiste, c'est aussi percevoir autrement les sons, la lumière, les textures, le mouvement. Il n'y a pas un profil, il y en a autant que de personnes. Dans le monde, environ une personne sur 127 est autiste, selon l'OMS (2025).",
+    title: 'Comprendre l’autisme', lead: 'Il n’y a pas une seule façon d’être autiste : il y en a autant que de personnes. Dans le monde, environ une personne sur 127 est autiste, selon l’OMS (2025).',
+    parts: [{ t: 'Communiquer', d: 'Parler, regarder, saisir un sous-entendu : chacun a sa manière. Certaines personnes parlent beaucoup, d’autres peu, ou autrement.' }, { t: 'Aimer et répéter', d: 'Des passions profondes, des gestes qui reviennent, des habitudes qui rassurent.' }, { t: 'Ressentir', d: 'Un son, une lumière ou une texture peut être vécu plus fort, ou à peine remarqué.' }, { t: 'Être accompagné', d: 'Le besoin de soutien varie beaucoup d’une personne à l’autre, et au fil de la vie.' }], source: 'Sources : Organisation mondiale de la santé (2025) ; American Psychiatric Association, DSM-5-TR (2022).',
+    sensesTitle: 'Les sens, une pièce parmi d’autres', sensesText: 'Tout le monde ne ressent pas les choses avec la même intensité. Voici de quoi vous en faire une idée.',
     mixTitle: 'Dessinez un profil', mixText: "Pour chaque sens, réglez ce qui est ressenti : très peu, ou énormément. La forme obtenue n'est ni bonne ni mauvaise. C'est quelqu'un.",
     low: 'Peu ressenti', high: 'Très ressenti', shuffle: 'Rencontrer un autre profil', shapeLabel: 'Forme du profil sensoriel',
     senses: {
@@ -128,17 +130,10 @@ const fr = {
       balance: { name: 'Équilibre', low: 'Peut aimer se balancer et tourner.', mid: 'Le mouvement est sans surprise.', high: 'Un escalier peut inquiéter.' },
       body: { name: 'Corps dans l’espace', low: 'Peut se cogner, ou serrer trop fort.', mid: 'Le geste trouve sa mesure.', high: 'Un espace étroit peut peser.' },
     },
-    roomTitle: 'Ne changez pas la personne. Changez la pièce.', roomText: "La surcharge ne vient pas de quelqu'un : elle naît de la rencontre entre un profil et un lieu. Et un lieu, cela se modifie. Essayez.",
-    room: { light: 'Tamiser la lumière', noise: 'Absorber le bruit', clutter: 'Dégager les murs', refuge: 'Ajouter un coin refuge' },
-    roomStates: ['Trop de choses en même temps.', 'Un peu moins.', 'On commence à respirer.', 'Presque.', 'Voilà une pièce où rester.'],
+    roomTitle: 'Quand il y a trop à la fois', roomText: 'Trop de bruit, de lumière ou de choses à voir peut épuiser. Quelques gestes simples aident. Essayez.',
+    room: { light: 'Baisser la lumière', noise: 'Baisser le bruit', clutter: 'Ranger un peu', refuge: 'Proposer un coin calme' },
+    roomStates: ['Trop de choses en même temps.', 'Un peu moins.', 'On commence à respirer.', 'Presque.', 'On se sent mieux.'],
     roomNote: "Une illustration, pas une simulation : personne ne perçoit exactement de la même façon.",
-    principlesTitle: "Ce que l'architecture peut faire", see: 'Voir dans la maison',
-    principles: [
-      { t: 'Rendre le lieu lisible', d: 'Un parcours simple, des repères, un emploi du temps affiché.', room: 'circ' },
-      { t: 'Prévoir un refuge', d: 'Un endroit où se retirer avant que ce soit trop.', room: 'crisis' },
-      { t: 'Laisser régler la lumière', d: "Filtrer le jour, éviter l'éblouissement, donner le choix.", room: 'sensory' },
-      { t: 'Séparer le calme et l’animé', d: 'Éloigner les activités bruyantes de celles qui demandent de la concentration.', room: 'fine' },
-    ],
   },
   census: {
     title: "L'autisme à Béjaïa et en Algérie",

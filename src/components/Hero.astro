@@ -9,10 +9,10 @@ const keys = ['blue', 'orange', 'green', 'house'] as const;
 <section class="hero" id="home" data-room="home">
   <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <circle class="sun" cx="1240" cy="210" r="92" fill="#FFEFB8" />
-    <g class="far"><path d="M0 640C120 610 190 560 300 520c70-26 110-20 170-70 60-48 90-120 150-128 50-6 70 40 120 44 44 4 62-34 108-30 60 6 84 78 150 112 76 40 150 46 230 88 90 46 200 74 372 92v272H0z" fill="#CBDCF7" /></g>
-    <g class="mid"><path d="M0 700c160-20 250-84 390-92 120-8 170 40 280 44 130 4 190-66 320-60 150 6 220 78 340 92 90 12 180 6 270 10v206H0z" fill="#C0E5D4" /></g>
+    <g class="far"><path d="M0 640C120 610 190 560 300 520c70-26 110-20 170-70 60-48 90-120 150-128 50-6 70 40 120 44 44 4 62-34 108-30 60 6 84 78 150 112 76 40 150 46 230 88 90 46 200 74 372 92v272H0z" fill="#B9CFF2" /></g>
+    <g class="mid"><path d="M0 700c160-20 250-84 390-92 120-8 170 40 280 44 130 4 190-66 320-60 150 6 220 78 340 92 90 12 180 6 270 10v206H0z" fill="#A9D9C3" /></g>
     <g class="town">{town.map((h) => <g transform={`translate(${h.x} ${h.y})`}><rect width={h.w} height={h.h} rx="3" fill={h.c} /><rect x="-2" y="-4" width={h.w + 4} height="6" rx="2" fill={h.r} />{h.wins.map(([x, y]) => <rect class="win" x={x} y={y} width="6" height="8" rx="1.500" />)}</g>)}</g>
-    <g class="sea"><path d="M0 762c200-18 380 10 560 0s360-22 560-8 340 8 480-4v150H0z" fill="#A9CDEF" /><path class="wave" d="M-200 806q50-16 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0" fill="none" stroke="#DCE9FB" stroke-width="5" stroke-linecap="round" opacity=".7" /><path class="wave w2" d="M-260 850q50-16 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0" fill="none" stroke="#DCE9FB" stroke-width="5" stroke-linecap="round" opacity=".5" /></g>
+    <g class="sea"><path d="M0 762c200-18 380 10 560 0s360-22 560-8 340 8 480-4v150H0z" fill="#7FB4E6" /><path class="wave" d="M-200 806q50-16 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0" fill="none" stroke="#DCE9FB" stroke-width="5" stroke-linecap="round" opacity=".7" /><path class="wave w2" d="M-260 850q50-16 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0" fill="none" stroke="#DCE9FB" stroke-width="5" stroke-linecap="round" opacity=".5" /></g>
   </svg>
   <div class="glow" aria-hidden="true"></div>
   <div class="hero-in">
@@ -22,7 +22,7 @@ const keys = ['blue', 'orange', 'green', 'house'] as const;
       <div class="hero-act"><a class="btn" href="#story">{t.hero.cta}</a><button class="btn-line replay" type="button">{t.hero.replay}</button></div>
     </div>
     <div class="hero-house">
-      <div class="house-box"><Dari id="hero-dari" class="hero-dari" mood="happy" eager />
+      <div class="house-box"><Dari id="hero-dari" class="hero-dari" mood="happy" />
       <Logo id="house" soft eyes label={`AJAA. ${t.hero.pieces.house.name}`} /></div>
       <ul class="keys">{keys.map((k) => <li><button type="button" class={`key key-${k}`} data-key={k} aria-pressed="false"><i aria-hidden="true"></i>{t.hero.pieces[k].name}</button></li>)}</ul>
       <p class="hint" id="found">{t.hero.hint}</p>

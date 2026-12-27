@@ -4,7 +4,6 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import gsap from 'gsap';
 import { ROOMS, ROOM_ORDER, SCALE, WALLS, WET, type RoomId } from '../data/plan';
 import { isCalm } from './util';
-import { buildMascot } from './mascot';
 export interface ModelApi { select(r: RoomId, now?: boolean): void; zoom(k: 'in' | 'out' | 'reset'): void; pause(p: boolean): void }
 const CX = 416, CY = 210; const X = (x: number) => (x - CX) * SCALE, Z = (y: number) => (y - CY) * SCALE;
 
@@ -30,7 +29,11 @@ export async function createModel(host: HTMLElement, names: Record<RoomId, strin
   const col = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 1.25, 20), wallM); col.position.set(X(175), 0.62, Z(216)); col.castShadow = true; scene.add(col);
 
   // Dari se promène de pièce en pièce
-  const rig = buildMascot(), dari = new THREE.Group(); rig.root.scale.setScalar(0.82); dari.add(rig.root); scene.add(dari);
+const dari = new THREE.Group(); scene.add(dari);
+  { // Une silhouette plate, comme les personnages en carton des maquettes : le même dessin que Dari sur le site
+    const src = document.querySelector('#dari')!.cloneNode(true) as SVGElement; src.querySelectorAll('.d-closed,.d-joy,.d-brows,.d-phones,.d-mouths>:not(.m-happy)').forEach((e) => e.remove()); src.querySelectorAll('.d-top').forEach((e) => e.setAttribute('fill', '#FFD27A')); src.querySelectorAll('[style]').forEach((e) => { e.removeAttribute('style'); e.removeAttribute('transform'); }); src.removeAttribute('style'); src.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); src.setAttribute('width', '600'); src.setAttribute('height', '696');
+    const img = new Image(); img.onload = () => { const c = document.createElement('canvas'); c.width = 600; c.height = 696; c.getContext('2d')!.drawImage(img, 0, 0, 600, 696); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, alphaTest: 0.4, toneMapped: false })); sp.center.set(0.5, 0.02); sp.scale.set(2.2, 2.55, 1); dari.add(sp); dirt(); }; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(src.outerHTML);
+    const sh = new THREE.Mesh(new THREE.CircleGeometry(0.55, 32), new THREE.MeshBasicMaterial({ color: '#1A2A5E', transparent: true, opacity: 0.22 })); sh.rotation.x = -Math.PI / 2; sh.position.y = 0.04; dari.add(sh); }
 
   const tag = document.createElement('div'); tag.className = 'tag3'; host.append(tag);
   const ctl = new OrbitControls(cam, renderer.domElement); Object.assign(ctl, { enableZoom: false, enablePan: false, enableDamping: !isCalm(), dampingFactor: 0.08, minPolarAngle: 0.25, maxPolarAngle: 1.2, rotateSpeed: 0.7 }); renderer.domElement.style.touchAction = 'pan-y';

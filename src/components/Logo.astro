@@ -1,13 +1,15 @@
 ---
-import { LOGO_PATHS, LOGO_COLORS, LOGO_SOFT, LOGO_VIEWBOX } from '../data/logo';
-interface Props { class?: string; label?: string; eyes?: boolean; soft?: boolean; id?: string }
-const { class: c, label, eyes, soft, id } = Astro.props;
+import { LOGO_PATHS, LOGO_COLORS, LOGO_LIGHT, LOGO_VIEWBOX } from '../data/logo';
+interface Props { class?: string; label?: string; eyes?: boolean; soft?: boolean /* grand format en relief */; id?: string }
+const { class: c, label, eyes, soft: rich, id } = Astro.props;
 const EYES = { blue: [370, 120], green: [110, 455], orange: [690, 450] } as const;
 ---
 <svg class:list={['logo', c]} id={id} viewBox={LOGO_VIEWBOX} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
+  {rich && <defs><linearGradient id={`${id ?? 'lg'}-e`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5" /><stop offset=".45" stop-color="#fff" stop-opacity=".06" /><stop offset="1" stop-color="#0B1740" stop-opacity=".2" /></linearGradient>{(['green', 'orange', 'blue'] as const).map((k) => <><linearGradient id={`${id ?? 'lg'}-${k}`} x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color={LOGO_LIGHT[k]} /><stop offset=".7" stop-color={LOGO_COLORS[k]} /></linearGradient><clipPath id={`${id ?? 'lg'}-c-${k}`}><path d={LOGO_PATHS[k]} /></clipPath></>)}</defs>}
   {(['green', 'orange', 'blue'] as const).map((k) => (
     <g class={`pc pc-${k}`} data-piece={k}>
-      <path d={LOGO_PATHS[k]} fill={(soft ? LOGO_SOFT : LOGO_COLORS)[k]} />
+      <path d={LOGO_PATHS[k]} fill={rich ? `url(#${id ?? 'lg'}-${k})` : LOGO_COLORS[k]} />
+      {rich && <path d={LOGO_PATHS[k]} class="pc-edge" clip-path={`url(#${id ?? 'lg'}-c-${k})`} fill="none" stroke={`url(#${id ?? 'lg'}-e)`} stroke-width="14" />}
       {eyes && <g class="pc-eyes"><g class="pc-lids">{[-34, 34].map((dx) => <><circle cx={EYES[k][0] + dx} cy={EYES[k][1]} r="25" fill="#fff" /><circle class="pc-pupil" cx={EYES[k][0] + dx + 4} cy={EYES[k][1] + 3} r="12" fill="#33406B" /></>)}</g></g>}
     </g>
   ))}

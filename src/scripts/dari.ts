@@ -2,20 +2,19 @@ import gsap from 'gsap';
 import { animate } from 'motion';
 import { $, $$, UI, isCalm, on, rtl } from './util';
 
-import type { Mood } from './mascot';
-export type { Mood };
+export type Mood = 'calm' | 'happy' | 'joy' | 'oh' | 'curious' | 'quiet' | 'phones' | 'stress';
 /** Machine à états de Dari. Chaque section a une humeur et une couleur ; un geste revient toujours à l'humeur de base. */
 const REST: Record<string, { mood: Mood; knob: string }> = {
-  home: { mood: 'happy', knob: '#FFD88F' }, story: { mood: 'curious', knob: '#FBC4D2' }, spaces: { mood: 'happy', knob: '#FFD88F' }, crisis: { mood: 'quiet', knob: '#CEC9C4' },
-  activities: { mood: 'happy', knob: '#FBC4D2' }, community: { mood: 'happy', knob: '#9DB8F0' }, blue: { mood: 'happy', knob: '#9DB8F0' }, green: { mood: 'happy', knob: '#9ADBB4' }, orange: { mood: 'happy', knob: '#FFC09A' },
-  autism: { mood: 'phones', knob: '#FFD88F' }, census: { mood: 'curious', knob: '#C3B2F0' }, support: { mood: 'happy', knob: '#FFD88F' }, contact: { mood: 'happy', knob: '#FFD88F' },
+  home: { mood: 'happy', knob: '#FFD27A' }, story: { mood: 'curious', knob: '#F9B8C9' }, spaces: { mood: 'happy', knob: '#FFD27A' }, crisis: { mood: 'quiet', knob: '#CEC9C4' },
+  activities: { mood: 'happy', knob: '#F9B8C9' }, community: { mood: 'happy', knob: '#FFD27A' }, blue: { mood: 'happy', knob: '#FFD27A' }, green: { mood: 'happy', knob: '#FFD27A' }, orange: { mood: 'happy', knob: '#FFD27A' },
+  autism: { mood: 'phones', knob: '#FFD27A' }, census: { mood: 'curious', knob: '#8F6FD0' }, support: { mood: 'happy', knob: '#FFD27A' }, contact: { mood: 'happy', knob: '#FFD27A' },
 };
-const instances = $$('.dari');
-/** Change l'humeur : la 3D suit data-mood, l'image fixe change de portrait. */
-export const setMood = (el: Element, m: Mood) => { if (el.getAttribute('data-mood') === m) return; el.setAttribute('data-mood', m); const i = new Image(); i.onload = () => { if (el.getAttribute('data-mood') === m) $<HTMLImageElement>('img', el).src = i.src; }; i.src = `/img/dari-${m}.webp`; };
+const instances = $$<SVGSVGElement>('.dari');
+export const setMood = (el: Element, m: Mood) => el.setAttribute('data-mood', m);
 
 export function wave(el: Element, times = 3) {
-  if (!isCalm()) el.dispatchEvent(new CustomEvent('wave', { detail: 0.35 + times * 0.5 }));
+  if (isCalm()) return;
+  gsap.timeline().to($('.d-arm-r', el), { svgOrigin: '153 142', rotation: -92, duration: 0.3, ease: 'back.out(2)' }).to($('.d-arm-r', el), { rotation: -62, duration: 0.16, repeat: times * 2 - 1, yoyo: true, ease: 'sine.inOut' }).to($('.d-arm-r', el), { rotation: 0, duration: 0.35 });
 }
 export function hop(el: Element, h = 26) {
   if (isCalm()) return;
@@ -28,10 +27,26 @@ export function initDari() {
   const said = new Set<string>();
   if (location.hostname.endsWith('.netlify.app')) comp.classList.add('raised'); // Netlify pose son badge dans ce coin
 
-  // La 3D se charge une fois la page prête, jamais en mode calme ni en économie de données
-  let live = false; const wake = async () => { if (live || isCalm() || (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return; live = true; try { (await import('./mascot-live')).bringToLife(instances); } catch { /* pas de WebGL : les images fixes restent */ } };
-  const soon = () => ('requestIdleCallback' in window ? requestIdleCallback(() => void wake(), { timeout: 1500 }) : setTimeout(() => void wake(), 400)); if (document.readyState === 'complete') soon(); else addEventListener('load', soon, { once: true });
-  $('.calm-btn').addEventListener('click', () => setTimeout(() => void wake()));
+  // Le regard suit le pointeur, doucement
+  let raf = 0;
+  addEventListener('pointermove', (e) => {
+    if (raf || isCalm()) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      for (const d of instances) {
+        const b = d.getBoundingClientRect(); if (b.bottom < 0 || b.top > innerHeight || !b.width) continue;
+        const dx = e.clientX - (b.left + b.width / 2), dy = e.clientY - (b.top + b.height / 2), l = Math.hypot(dx, dy) || 1, k = Math.min(1, l / 260);
+        gsap.to($('.d-face', d), { x: (dx / l) * 6 * k, y: (dy / l) * 4 * k, duration: 0.45, overwrite: 'auto' });
+      }
+    });
+  }, { passive: true });
+
+  // Clignement irrégulier, comme un vrai
+  const blink = () => {
+    if (!isCalm() && !document.hidden) for (const d of instances) gsap.to($('.d-eyes', d), { scaleY: 0.08, duration: 0.07, yoyo: true, repeat: Math.random() < 0.25 ? 3 : 1, transformOrigin: '50% 50%', delay: Math.random() * 0.4 });
+    setTimeout(blink, 2200 + Math.random() * 3600);
+  };
+  setTimeout(blink, 1800);
 
   const hide = () => { bubble.classList.remove('on'); text.textContent = ''; };
   const speak = (t: string, ms = 3200) => {

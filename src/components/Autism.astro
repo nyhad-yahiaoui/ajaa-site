@@ -5,25 +5,26 @@ interface Props { t: Dict } const { t } = Astro.props; const a = t.autism; const
 <section class="room r-lav" id="autism" data-room="autism">
   <Seam at="80%" />
   <div class="wrap"><h2>{a.title}</h2><p class="lead">{a.lead}</p>
+    <ul class="parts">{a.parts.map((p) => <li><h3>{p.t}</h3><p>{p.d}</p></li>)}</ul><p class="small">{a.source}</p>
+    <div class="senses-hd"><h3 class="h-mid">{a.sensesTitle}</h3><p>{a.sensesText}</p></div>
     <div class="mix" id="mix">
       <div class="mix-shape"><svg viewBox="-225 -180 450 360" role="img" aria-label={a.shapeLabel}><circle r="150" /><circle r="100" /><circle r="50" /><path id="blob" /><g id="dots"></g><g id="sl"></g><g class="blob-face"><circle cx="-13" cy="-4" r="5" /><circle cx="13" cy="-4" r="5" /><path d="M-9 9q9 8 18 0" /></g></svg></div>
-      <div class="mix-ctl"><h3>{a.mixTitle}</h3><p>{a.mixText}</p>
+      <div class="mix-ctl"><h4>{a.mixTitle}</h4><p>{a.mixText}</p>
         <div class="mix-scale" aria-hidden="true"><span>{a.low}</span><span>{a.high}</span></div>
         {S.map((k, i) => <div class="sl"><label for={`s-${k}`}>{a.senses[k].name}</label><input id={`s-${k}`} type="range" min="0" max="100" value={[82, 90, 40, 65, 25, 50][i]} data-sense={k} aria-describedby={`d-${k}`} /><p id={`d-${k}`}>{a.senses[k].high}</p></div>)}
         <button type="button" class="btn" id="shuffle">{a.shuffle}</button></div>
     </div>
   </div>
   <div class="wrap adapt" id="adapt" data-n="0">
-    <div class="adapt-tx"><h3>{a.roomTitle}</h3><p>{a.roomText}</p><div class="toggles">{R.map((k) => <button type="button" role="switch" aria-checked="false" data-fix={k}><i aria-hidden="true"></i>{a.room[k]}</button>)}</div><p class="adapt-state" aria-live="polite">{a.roomStates[0]}</p><p class="small">{a.roomNote}</p></div>
+    <div class="adapt-tx"><h4>{a.roomTitle}</h4><p>{a.roomText}</p><div class="toggles">{R.map((k) => <button type="button" role="switch" aria-checked="false" data-fix={k}><i aria-hidden="true"></i>{a.room[k]}</button>)}</div><p class="adapt-state" aria-live="polite">{a.roomStates[0]}</p><p class="small">{a.roomNote}</p></div>
     <div class="adapt-room"><svg viewBox="0 0 640 440" aria-hidden="true">
       <rect width="640" height="440" class="wall-bg" /><path d="M0 340h640v100H0z" class="floor" />
-      <g class="r-win"><rect x="230" y="50" width="180" height="150" rx="10" fill="#FFFDEB" /><path d="M320 50v150M230 125h180" stroke="#C9B8EE" stroke-width="7" /><path class="beam" d="M236 200L90 440h450L404 200z" fill="#FFF3B0" /><g class="curtain" fill="#B3A4E4"><path d="M218 42h104v168c-34 8-70 8-104 0z" /><path d="M318 42h104v168c-34 8-70 8-104 0z" /></g></g>
-      <g class="r-lamp"><path d="M480 0v52" stroke="#7F70BB" stroke-width="5" /><rect x="430" y="50" width="100" height="16" rx="8" fill="#7F70BB" /><path class="flick" d="M430 66l-60 150h220l-60-150z" fill="#FFE27A" opacity=".75" /></g>
-      <g class="r-clut">{[[30, 40, '#FBA9B8', 3], [96, 66, '#8FB0EC', -6], [40, 120, '#FFDF94', 5], [120, 140, '#8ACDAA', -3], [440, 100, '#F093AE', 4], [520, 84, '#FFDF94', -7], [560, 160, '#8FB0EC', 6], [456, 186, '#8ACDAA', -4], [166, 40, '#FFDF94', 8]].map(([x, y, c, r]) => <g transform={`translate(${x} ${y}) rotate(${r})`}><rect width="58" height="66" rx="4" fill={c as string} /><path d="M10 16h38M10 30h28M10 44h34" stroke="#fff" stroke-width="5" stroke-linecap="round" /></g>)}</g>
-      <g class="r-noise" fill="none" stroke="#F093AE" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"><path d="M84 262l18-24 14 40 16-44 14 34 14-18" /><path d="M486 270l16-30 14 44 16-48 14 36 16-20" /><path d="M206 246l12-18 10 28 12-26" /></g>
+      <g class="r-win"><rect x="230" y="50" width="180" height="150" rx="10" fill="#FFFDEB" /><path d="M320 50v150M230 125h180" stroke="#C9B8EE" stroke-width="7" /><path class="beam" d="M236 200L90 440h450L404 200z" fill="#FFF3B0" /><g class="curtain" fill="#8F7BD0"><path d="M218 42h104v168c-34 8-70 8-104 0z" /><path d="M318 42h104v168c-34 8-70 8-104 0z" /></g></g>
+      <g class="r-lamp"><path d="M480 0v52" stroke="#3E2F78" stroke-width="5" /><rect x="430" y="50" width="100" height="16" rx="8" fill="#3E2F78" /><path class="flick" d="M430 66l-60 150h220l-60-150z" fill="#FFE27A" opacity=".75" /></g>
+      <g class="r-clut">{[[30, 40, '#FF7D94', 3], [96, 66, '#3F78D8', -6], [40, 120, '#FFD23F', 5], [120, 140, '#2FA36B', -3], [440, 100, '#E0457B', 4], [520, 84, '#FFD23F', -7], [560, 160, '#3F78D8', 6], [456, 186, '#2FA36B', -4], [166, 40, '#FFD23F', 8]].map(([x, y, c, r]) => <g transform={`translate(${x} ${y}) rotate(${r})`}><rect width="58" height="66" rx="4" fill={c as string} /><path d="M10 16h38M10 30h28M10 44h34" stroke="#fff" stroke-width="5" stroke-linecap="round" /></g>)}</g>
+      <g class="r-noise" fill="none" stroke="#E0457B" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"><path d="M84 262l18-24 14 40 16-44 14 34 14-18" /><path d="M486 270l16-30 14 44 16-48 14 36 16-20" /><path d="M206 246l12-18 10 28 12-26" /></g>
       <g class="r-panel" fill="#B9A5F0">{[0, 1, 2].map((i) => <rect x={24 + i * 62} y="222" width="54" height="96" rx="14" />)}{[0, 1, 2].map((i) => <rect x={438 + i * 62} y="222" width="54" height="96" rx="14" />)}</g>
-      <g class="r-ref"><path d="M404 420c-6-120 40-190 110-190s112 72 106 190z" fill="#9A88D6" /><path d="M440 420c-4-86 26-138 74-138s78 52 74 138z" fill="#7F70BB" /><ellipse cx="514" cy="420" rx="70" ry="13" fill="#FBCFDA" /></g>
+      <g class="r-ref"><path d="M404 420c-6-120 40-190 110-190s112 72 106 190z" fill="#6E57B8" /><path d="M440 420c-4-86 26-138 74-138s78 52 74 138z" fill="#3E2F78" /><ellipse cx="514" cy="420" rx="70" ry="13" fill="#F9B8C9" /></g>
     </svg><Dari id="room-dari" class="room-dari" mood="phones" /></div>
   </div>
-  <div class="wrap"><h3 class="h-mid">{a.principlesTitle}</h3><ul class="princ">{a.principles.map((p) => <li><h4>{p.t}</h4><p>{p.d}</p><button type="button" class="btn-line" data-goto-room={p.room}>{a.see}<span class="sr"> : {p.t}</span></button></li>)}</ul></div>
 </section>

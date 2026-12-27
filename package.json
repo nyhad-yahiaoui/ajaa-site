@@ -8,8 +8,7 @@
     "build": "astro build",
     "preview": "astro preview --port 4321",
     "test": "playwright test",
-    "apercu": "astro build && node scripts/apercu.mjs",
-    "mascotte": "node scripts/mascotte.mjs"
+    "apercu": "astro build && node scripts/apercu.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

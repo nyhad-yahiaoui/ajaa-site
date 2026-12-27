@@ -101,7 +101,9 @@ const en: Dict = {
     nextQuote: 'Another voice', photoAlt: 'The AJAA logo painted by hand, surrounded by hearts',
   },
   autism: {
-    title: 'The same world, perceived differently', lead: 'Being autistic also means perceiving sound, light, texture and movement differently. There is no single profile, there are as many as there are people. Worldwide, about 1 person in 127 is autistic, according to the WHO (2025).',
+    title: 'Understanding autism', lead: 'There is no single way to be autistic: there are as many as there are people. Worldwide, about 1 person in 127 is autistic, according to the WHO (2025).',
+    parts: [{ t: 'Communicating', d: 'Talking, making eye contact, catching a hint: everyone has their own way. Some people talk a lot, others little, or differently.' }, { t: 'Loving and repeating', d: 'Deep passions, gestures that come back, habits that reassure.' }, { t: 'Sensing', d: 'A sound, a light or a texture can feel stronger, or barely be noticed.' }, { t: 'Being supported', d: 'The need for support varies a great deal from one person to another, and over a lifetime.' }], source: 'Sources: World Health Organization (2025); American Psychiatric Association, DSM-5-TR (2022).',
+    sensesTitle: 'The senses, one piece among others', sensesText: 'Not everyone feels things with the same intensity. Here is a way to get an idea of it.',
     mixTitle: 'Draw a profile', mixText: 'For each sense, set how much is felt: very little, or a great deal. The shape you get is neither good nor bad. It is someone.',
     low: 'Felt a little', high: 'Felt a lot', shuffle: 'Meet another profile', shapeLabel: 'Shape of the sensory profile',
     senses: {
@@ -112,14 +114,10 @@ const en: Dict = {
       balance: { name: 'Balance', low: 'May love swinging and spinning.', mid: 'Movement holds no surprises.', high: 'A staircase can be worrying.' },
       body: { name: 'Body in space', low: 'May bump into things, or hug too tightly.', mid: 'Gestures find their measure.', high: 'A narrow space can weigh heavily.' },
     },
-    roomTitle: "Don't change the person. Change the room.", roomText: 'Overload does not come from someone. It arises where a profile meets a place. And a place can be changed. Try it.',
-    room: { light: 'Soften the light', noise: 'Absorb the noise', clutter: 'Clear the walls', refuge: 'Add a refuge corner' },
-    roomStates: ['Too many things at once.', 'A little less.', 'We can start to breathe.', 'Almost.', 'Now this is a room to stay in.'],
+    roomTitle: 'When there is too much at once', roomText: 'Too much noise, light or visual clutter can be exhausting. A few simple gestures help. Try them.',
+    room: { light: 'Lower the light', noise: 'Lower the noise', clutter: 'Tidy up a little', refuge: 'Offer a quiet corner' },
+    roomStates: ['Too many things at once.', 'A little less.', 'We can start to breathe.', 'Almost.', 'That feels better.'],
     roomNote: 'An illustration, not a simulation: no two people perceive in exactly the same way.',
-    principlesTitle: 'What architecture can do', see: 'See it in the house',
-    principles: [
-      { t: 'Make the place legible', d: 'A simple route, landmarks, a schedule on display.', room: 'circ' }, { t: 'Provide a refuge', d: 'Somewhere to withdraw before it becomes too much.', room: 'crisis' }, { t: 'Let people adjust the light', d: 'Filter daylight, avoid glare, offer a choice.', room: 'sensory' }, { t: 'Separate quiet from lively', d: 'Keep noisy activities away from those that need concentration.', room: 'fine' },
-    ],
   },
   census: {
     title: 'Autism in Béjaïa and in Algeria',

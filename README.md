@@ -47,11 +47,9 @@ Bleu : les personnes autistes. Orange : les membres du bureau. Vert : les interv
 
 ## Dari, la mascotte
 
-`داري`, « ma maison ». Dari est en 3D : un corps humain et une tête en pièce de puzzle. Le modèle, les couleurs et les poses sont dans `src/scripts/mascot.ts`, l'animation dans `mascot-live.ts`, le comportement dans `dari.ts`.
+`داري`, « ma maison ». Une petite maison qui est aussi une pièce de puzzle : tenon sur le toit, encoche pour la porte. Dessin en aplats dans `src/components/Dari.astro`. Les humeurs et les poses sont dans `src/styles/global.css`, les gestes dans `src/scripts/dari.ts`. Dans la maquette 3D, Dari est une silhouette plate faite du même dessin.
 
-L'humeur se change avec l'attribut `data-mood` : `calm`, `happy`, `joy`, `oh`, `curious`, `quiet`, `phones`, `stress`.
-
-En mode calme, sans WebGL ou en économie de données, une image fixe remplace la 3D. Après toute modification du modèle, régénérer ces images : `npm run mascotte`.
+L'humeur se change avec l'attribut `data-mood` : `calm`, `happy`, `joy`, `oh`, `curious`, `quiet`, `phones`, `stress`. La couleur du tenon vient de `--knob`.
 
 ## Accessibilité
 
