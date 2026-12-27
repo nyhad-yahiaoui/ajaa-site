@@ -54,7 +54,7 @@ Le « Mode calme » coupe les animations et reste mémorisé ; le réglage « r�
 1. Netlify > *Add new site* > importer le dépôt. `netlify.toml` contient déjà les réglages.
 2. *Forms* > activer la détection des formulaires, puis redéployer. Le formulaire s'appelle `contact`.
 3. *Forms > Notifications* > ajouter l'adresse qui recevra les messages.
-4. Mettre l'adresse définitive dans `src/data/site.ts`, `astro.config.mjs` et `public/robots.txt`.
+4. L'adresse du site (liens de partage, plan du site) suit automatiquement celle définie dans Netlify.
 
 Sans Netlify Forms (en local ou chez un autre hébergeur), le formulaire propose d'envoyer le même message par e-mail. Aucune base de données n'est nécessaire.
 

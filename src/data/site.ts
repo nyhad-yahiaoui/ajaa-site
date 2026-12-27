@@ -1,6 +1,7 @@
 /** Données communes aux trois langues. Modifier ici : coordonnées, réseaux, adresse du site. */
 export const SITE = {
-  url: 'https://ajaa-autistes.com',
+  /** Netlify fournit l'adresse réelle du site ; sinon, celle-ci. */
+  url: (import.meta.env.URL as string | undefined) || 'https://ajaa-autistes.com',
   name: 'Association des Jeunes et Adultes Autistes',
   short: 'AJAA',
   email: 'aja.autiste.bejaia@gmail.com',
