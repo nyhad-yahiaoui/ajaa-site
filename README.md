@@ -52,7 +52,7 @@ Bleu : les personnes autistes. Orange : les membres du bureau. Vert : les interv
 
 ## Les pièces de puzzle
 
-L'accueil raconte le logo pendant le défilement : `src/scripts/tale.ts`. Les photos découpées, les tenons et les boutons reprennent les tracés du logo (`src/data/logo.ts`). Dans les chiffres, une pièce représente une personne ; les places en attente sont en pointillés.
+L'accueil raconte le logo pendant le défilement : `src/scripts/tale.ts`. Les tenons et les boutons reprennent les tracés du logo (`src/data/logo.ts`). Dans les chiffres, une pièce représente une personne ; les places en attente sont en pointillés.
 
 ## Le guide
 

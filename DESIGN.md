@@ -5,7 +5,7 @@
 **À corriger** : une seule page de 24 000 px ; un aplat pastel par section ; des rectangles arrondis partout ; des titres tous de même force ; des dessins vectoriels génériques devant des photos cachées ; quatre façons concurrentes de montrer la maison.
 
 ## Concept : « la ligne qui s'emboîte »
-Une maison, trois pièces, une même famille. Le logo donne une règle plutôt qu'un décor : **un bord qui porte un tenon, un autre qui l'attend**. On la retrouve dans la barre de navigation, les boutons (deux pièces qui se joignent au survol), les photos découpées dans les pièces et le passage entre les trois groupes. Ailleurs, rien.
+Une maison, trois pièces, une même famille. Le logo donne une règle plutôt qu'un décor : **un bord qui porte un tenon, un autre qui l'attend**. On la retrouve dans la barre de navigation, les boutons (deux pièces qui se joignent au survol) et le passage entre les trois groupes. Ailleurs, rien.
 
 ## Système
 - **Couleurs** : encre `#16244F` (texte, actions), papier `#F9F6EF`. Bleu, orange et vert officiels : **uniquement** pour les trois groupes et le logo. Champs : bleu doux, pêche, sauge, lilas, sable, un seul à la fois à l'écran.

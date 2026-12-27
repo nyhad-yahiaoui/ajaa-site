@@ -7,7 +7,6 @@ import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
 import '../styles/global.css';
 import { DICT, LANGS, pathFor, type Lang, type Page } from '../i18n';
 import { SITE } from '../data/site';
-import { LOGO_PATHS } from '../data/logo';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 interface Props { lang: Lang; page: Page | 'lost'; bg?: string }
@@ -17,8 +16,6 @@ const desc = page === 'home' || page === 'lost' ? t.meta.description : { associa
 const abs = (l: Lang) => new URL(pathFor(l, p), SITE.url).href;
 const ld = { '@context': 'https://schema.org', '@type': 'NGO', name: SITE.name, alternateName: 'AJAA', url: SITE.url, email: SITE.email, telephone: '+21330198776', foundingDate: '2020-01-30', areaServed: 'Béjaïa', address: { '@type': 'PostalAddress', streetAddress: 'Tala Merkha', addressLocality: 'Béjaïa', addressCountry: 'DZ' }, sameAs: [SITE.facebook] };
 const ui = { calmOn: t.nav.calmOn, calmOff: t.nav.calmOff, close: t.nav.close, menu: t.nav.menu };
-/** Découpes « pièce » pour les photos : les tracés exacts du logo, ramenés à la taille de l'image. */
-const BOX = { blue: [221.7, 9, 379.3, 408], green: [9, 278, 528, 325], orange: [437.9, 195, 383.1, 410] } as const;
 ---
 <!doctype html>
 <html lang={lang} dir={t.meta.dir}>
@@ -44,7 +41,6 @@ const BOX = { blue: [221.7, 9, 379.3, 408], green: [9, 278, 528, 325], orange: [
   </head>
   <body data-page={page} style={bg ? `--page:${bg}` : undefined}>
     <a class="skip" href="#main">{t.meta.skip}</a>
-    <svg width="0" height="0" class="defs" aria-hidden="true"><defs>{(['blue', 'green', 'orange'] as const).map((k) => <clipPath id={`cut-${k}`} clipPathUnits="objectBoundingBox"><path transform={`scale(${1 / BOX[k][2]} ${1 / BOX[k][3]}) translate(${-BOX[k][0]} ${-BOX[k][1]})`} d={LOGO_PATHS[k]} /></clipPath>)}</defs></svg>
     <Header lang={lang} page={page} />
     <main id="main" tabindex="-1"><slot /></main>
     <Footer lang={lang} page={page} />

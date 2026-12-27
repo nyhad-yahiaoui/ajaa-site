@@ -17,7 +17,7 @@ const date = new Intl.DateTimeFormat({ fr: 'fr-FR', ar: 'ar-DZ', en: 'en-GB' }[l
     <div class="grp"><div><h3>{n(d.part.title, TODAY.part.n)}</h3><ul>{facts(TODAY.part).map((f) => <li>{f}</li>)}</ul></div><Units n={TODAY.part.n} kind="half" label={n(d.part.title, TODAY.part.n)} /><div><h4>{d.part.listTitle}</h4><ul>{d.part.items.map((i) => <li>{i}</li>)}</ul></div></div>
     <div class="grp"><div><h3>{n(d.wait.title, TODAY.wait.n)}</h3><ul>{facts(TODAY.wait).map((f) => <li>{f}</li>)}</ul><Btn href={pathFor(lang, 'soutenir')}>{d.cta}</Btn></div><Units n={TODAY.wait.n} kind="out" label={n(d.wait.title, TODAY.wait.n)} /><div><h4>{d.wait.listTitle}</h4><ul>{d.wait.items.map((i) => <li>{i}</li>)}</ul></div></div>
     <p class="note">{d.source.replace('{date}', date)}</p></section>
-  <section class="wrap promise"><div class="who"><h2>{s.who.title}</h2><p>{s.who.text}</p></div><div class="goals"><h2>{s.goals.title}</h2><ul>{s.goals.items.map((i) => <li>{i}</li>)}</ul></div><figure class="cut cut-green"><Pic name="fleurs" alt={t.photos.fleurs} /></figure></section>
+  <section class="wrap promise"><div class="who"><h2>{s.who.title}</h2><p>{s.who.text}</p></div><div class="goals"><h2>{s.goals.title}</h2><ul>{s.goals.items.map((i) => <li>{i}</li>)}</ul></div><figure class="ph"><Pic name="fleurs" alt={t.photos.fleurs} /></figure></section>
   <section class="field f-sage"><div class="wrap values"><h2>{s.values.title}</h2><p class="run">{s.values.items.map((v, i) => (i ? v.toLocaleLowerCase(lang) : v)).join(lang === 'ar' ? '، ' : ', ')}.</p><blockquote>{s.quote}</blockquote></div></section>
   <Next t={t} to="maison" />
 </Base>
