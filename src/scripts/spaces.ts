@@ -1,5 +1,6 @@
+import { animate } from 'motion';
 import { ROOM_ORDER, type RoomId } from '../data/plan';
-import { $, $$, clamp, isCalm, mix, nudge, on, smooth, whileVisible } from './util';
+import { $, $$, isCalm, on } from './util';
 import { openPhoto } from './sheet';
 import type { ModelApi } from './model3d';
 
@@ -13,7 +14,7 @@ export function initSpaces() {
     $('.v-plan svg').classList.add('has');
     $$('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== r; });
     const b = $(`[data-pick=${r}]`), list = b.closest('ul')!; if (list.scrollWidth > list.clientWidth) { const d = b.getBoundingClientRect().left - list.getBoundingClientRect().left - 20; list.scrollBy({ left: d, behavior: isCalm() ? 'auto' : 'smooth' }); }
-    if (changed) nudge($(`[data-panel=${r}]`), [{ opacity: 0, translate: '0 18px' }, { opacity: 1, translate: '0 0' }]);
+    if (changed && !isCalm()) animate($(`[data-panel=${r}]`), { opacity: [0.3, 1], y: [14, 0] }, { type: 'spring', stiffness: 320, damping: 28 });
     model?.select(r);
   }
   $$('[data-pick]').forEach((b) => b.addEventListener('click', () => select(b.dataset.pick as RoomId)));
@@ -35,14 +36,5 @@ export function initSpaces() {
   new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); if (expo.dataset.mode === 'axo') mode('model'); } }, { rootMargin: '700px' }).observe(expo);
 
   on<RoomId>('goto', (r) => { select(r); expo.scrollIntoView({ block: 'start', behavior: isCalm() ? 'auto' : 'smooth' }); });
-  initLights();
-}
-/** Une pièce, deux lumières : la souris, le doigt ou le clavier déplacent la limite ; la photo s'élargit jusqu'aux bords en arrivant à l'écran. */
-function initLights() {
-  const box = $('#lights'), r = $<HTMLInputElement>('input', box); let x = 50;
-  box.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { const b = box.getBoundingClientRect(); r.value = String(clamp((e.clientX - b.left) / b.width) * 100); } });
-  whileVisible(box, () => {
-    const calm = isCalm(), q = calm ? 1 : smooth((innerHeight - box.getBoundingClientRect().top) / (innerHeight * 0.95)); x += (+r.value - x) * (calm ? 1 : 0.14);
-    box.style.setProperty('--x', x.toFixed(2) + '%'); box.style.setProperty('--m', mix(9, 0, q).toFixed(2) + 'vw'); box.style.setProperty('--r', mix(40, 0, q).toFixed(1) + 'px');
-  });
+  const spot = $('#spot-sens'), sw = $('.switch', spot); sw.addEventListener('click', () => { const o = spot.classList.toggle('on'); sw.setAttribute('aria-checked', String(o)); });
 }

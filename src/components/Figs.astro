@@ -1,6 +1,0 @@
----
-/** Rangée de silhouettes : [hauteur en « têtes », couleur]. La taille d'une silhouette suit la taille de police. */
-interface Props { of: readonly (readonly [number, string])[]; class?: string }
-const { of, class: c } = Astro.props;
----
-<div class:list={['figs', c]} aria-hidden="true">{of.map(([h, col], i) => <i class="fg" style={`--h:${h};--c:${col};--i:${i}`}></i>)}</div>

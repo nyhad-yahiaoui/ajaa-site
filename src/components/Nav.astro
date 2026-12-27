@@ -5,13 +5,13 @@ interface Props { t: Dict; lang: Lang } const { t, lang } = Astro.props;
 const links = ['story', 'spaces', 'activities', 'community', 'autism', 'support', 'contact'] as const;
 ---
 <header class="nav" id="nav">
-  <a class="brand" href="#home"><Logo /><span class="official" dir="ltr" lang="fr">{t.official}</span></a>
-  <button class="burger" type="button" aria-expanded="false" aria-controls="menu"><span>{t.nav.menu}</span></button>
+  <a class="brand" href="#home" aria-label={`AJAA, ${t.nav.home}`}><Logo /><span>AJAA</span></a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu"><span>{t.nav.menu}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg></button>
   <nav id="menu" class="menu" aria-label={t.nav.menu}>
-    <ul class="links">{links.map((k) => <li><a href={`#${k}`}>{t.nav[k]}</a></li>)}</ul>
+    <ul>{links.map((k) => <li><a href={`#${k}`}>{t.nav[k]}</a></li>)}</ul>
+    <div class="tools">
+      <button class="calm-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c3-4 6 4 9 0s6 4 9 0M3 15c3-4 6 4 9 0s6 4 9 0" /></svg><span>{t.nav.calm}</span></button>
+      <ul class="langs" aria-label={t.nav.lang}>{LANGS.map((l) => <li><a href={pathFor(l)} hreflang={l} lang={l} data-lang={l} aria-current={l === lang ? 'true' : undefined} aria-label={DICT[l].meta.label}>{l === 'ar' ? 'ع' : l.toUpperCase()}</a></li>)}</ul>
+    </div>
   </nav>
-  <div class="tools">
-    <button class="calm-btn" type="button" aria-pressed="false" title={t.nav.calm}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c3-4 6 4 9 0s6 4 9 0M3 15c3-4 6 4 9 0s6 4 9 0" /></svg><span>{t.nav.calm}</span></button>
-    <ul class="langs" aria-label={t.nav.lang}>{LANGS.map((l) => <li><a href={pathFor(l)} hreflang={l} lang={l} data-lang={l} aria-current={l === lang ? 'true' : undefined} aria-label={DICT[l].meta.label}>{l === 'ar' ? 'ع' : l.toUpperCase()}</a></li>)}</ul>
-  </div>
 </header>

@@ -1,35 +1,30 @@
 ---
-import Figs from './Figs.astro'; import type { Dict } from '../i18n';
-interface Props { t: Dict } const { t } = Astro.props; const a = t.autism; const R = ['light', 'noise', 'clutter', 'refuge'] as const;
-const S = [['sight', '#F6B13F', 82], ['sound', '#EE6FAE', 90], ['smell', '#86D3A8', 40], ['touch', '#8B86CC', 65], ['balance', '#F37D66', 25], ['body', '#74B8E8', 50]] as const;
-const ART = [
-  [[5.4, '#74B8E8'], [5, '#EE6FAE']], // deux personnes face à face
-  [[5, '#F6B13F'], [5, '#F6B13F'], [5, '#F6B13F'], [5, '#F6B13F'], [5, '#F6B13F']], // la même, encore et encore
-  [[5.2, '#8B86CC']], // des ondes autour d'une tête
-  [[4.4, '#86D3A8'], [5.8, '#F37D66']], // côte à côte
-] as const;
+import Seam from './Seam.astro'; import Person from './Person.astro'; import type { Dict } from '../i18n';
+interface Props { t: Dict } const { t } = Astro.props; const a = t.autism; const S = ['sight', 'sound', 'smell', 'touch', 'balance', 'body'] as const; const R = ['light', 'noise', 'clutter', 'refuge'] as const;
 ---
-<section class="sec" id="autism" data-room="autism">
-  <div class="wrap hd"><h2>{a.title}</h2><p class="lead">{a.lead}</p></div>
-  <ul class="wrap parts">{a.parts.map((p, i) => <li><div class={`art a${i}`}><Figs of={ART[i]} /></div><h3>{p.t}</h3><p>{p.d}</p></li>)}</ul>
-  <p class="wrap small src">{a.source}</p>
-  <div class="wrap mix" id="mix">
-    <div class="mix-hd"><h2>{a.sensesTitle}</h2><p class="lead">{a.sensesText}</p></div>
-    <div class="mix-ctl"><h3>{a.mixTitle}</h3><p>{a.mixText}</p>
-      <div class="mix-scale" aria-hidden="true"><span>{a.low}</span><span>{a.high}</span></div>
-      {S.map(([k, c, v]) => <div class="sl"><label for={`s-${k}`}>{a.senses[k].name}</label><input id={`s-${k}`} type="range" min="0" max="100" value={v} data-sense={k} style={`--c:${c};--v:${v}%`} aria-describedby={`d-${k}`} /><p id={`d-${k}`}>{a.senses[k].high}</p></div>)}
-      <button type="button" class="btn" id="shuffle">{a.shuffle}</button></div>
-    <div class="profile" id="profile" role="img" aria-label={a.shapeLabel}>{S.map(([k, c, v]) => <div><i class="fg" data-f={k} style={`--h:${(1.7 + v * 0.055).toFixed(2)};--c:${c}`}></i><span>{a.senses[k].name}</span></div>)}</div>
+<section class="room r-lav" id="autism" data-room="autism">
+  <Seam at="80%" />
+  <div class="wrap"><h2>{a.title}</h2><p class="lead">{a.lead}</p>
+    <ul class="parts">{a.parts.map((p) => <li><h3>{p.t}</h3><p>{p.d}</p></li>)}</ul><p class="small">{a.source}</p>
+    <div class="senses-hd"><h3 class="h-mid">{a.sensesTitle}</h3><p>{a.sensesText}</p></div>
+    <div class="mix" id="mix">
+      <div class="mix-shape"><svg viewBox="-225 -180 450 360" role="img" aria-label={a.shapeLabel}><circle r="150" /><circle r="100" /><circle r="50" /><path id="blob" /><g id="dots"></g><g id="sl"></g><g class="blob-face"><circle cx="-13" cy="-4" r="5" /><circle cx="13" cy="-4" r="5" /><path d="M-9 9q9 8 18 0" /></g></svg></div>
+      <div class="mix-ctl"><h4>{a.mixTitle}</h4><p>{a.mixText}</p>
+        <div class="mix-scale" aria-hidden="true"><span>{a.low}</span><span>{a.high}</span></div>
+        {S.map((k, i) => <div class="sl"><label for={`s-${k}`}>{a.senses[k].name}</label><input id={`s-${k}`} type="range" min="0" max="100" value={[82, 90, 40, 65, 25, 50][i]} data-sense={k} aria-describedby={`d-${k}`} /><p id={`d-${k}`}>{a.senses[k].high}</p></div>)}
+        <button type="button" class="btn" id="shuffle">{a.shuffle}</button></div>
+    </div>
   </div>
   <div class="wrap adapt" id="adapt" data-n="0">
-    <div class="adapt-room"><svg viewBox="0 0 640 480" aria-hidden="true">
-      <rect width="640" height="480" class="wall-bg" /><path d="M0 392h640v88H0z" class="floor" />
-      <g class="r-lamp"><path class="beam" d="M286 70L70 480h520L354 70z" /><path d="M320 0v44" stroke="#141C38" stroke-width="5" /><path d="M270 74a50 40 0 0 1 100 0z" fill="#141C38" /></g>
-      <g class="r-clut">{[[26, 40, 74, 54, '#EE6FAE', -3], [112, 30, 52, 70, '#97D66F', 5], [30, 112, 58, 76, '#F37D66', 4], [104, 116, 80, 52, '#8B86CC', -5], [178, 60, 60, 60, '#74B8E8', 7], [50, 204, 90, 54, '#F6B13F', -4], [410, 40, 60, 78, '#86D3A8', -6], [484, 28, 86, 56, '#F29D6B', 3], [578, 60, 44, 70, '#9A86CB', -7], [420, 132, 84, 54, '#DD72BA', 5], [520, 104, 54, 74, '#74B8E8', -2], [560, 196, 64, 60, '#97D66F', 8], [466, 206, 62, 50, '#F37D66', -5]].map(([x, y, w, h, c, r]) => <rect x={x} y={y} width={w} height={h} rx="7" fill={c as string} transform={`rotate(${r} ${+x + +w / 2} ${+y + +h / 2})`} />)}</g>
-      <g class="r-noise" fill="none" stroke="#141C38" stroke-width="6" stroke-linecap="round">{[34, 62, 90, 118].map((r, i) => <path style={`--i:${i}`} d={`M${70 + r * 0.72} ${340 - r * 0.72}a${r} ${r} 0 0 1 0 ${r * 1.44}`} />)}<path d="M36 316h20l30-24v96l-30-24H36z" fill="#141C38" stroke-linejoin="round" /></g>
-      <path class="r-ref" d="M440 480V330a80 80 0 0 1 160 0v150z" fill="#5046A8" />
-      <g class="r-me"><circle cx="320" cy="282" r="29" fill="#F6B13F" /><path d="M291 480V347a29 29 0 0 1 58 0v133z" fill="#F6B13F" /></g>
-    </svg></div>
-    <div class="adapt-tx"><h2>{a.roomTitle}</h2><p class="lead">{a.roomText}</p><div class="toggles">{R.map((k) => <button type="button" role="switch" aria-checked="false" data-fix={k}>{a.room[k]}<i aria-hidden="true"></i></button>)}</div><p class="adapt-state" aria-live="polite">{a.roomStates[0]}</p><p class="small">{a.roomNote}</p></div>
+    <div class="adapt-tx"><h4>{a.roomTitle}</h4><p>{a.roomText}</p><div class="toggles">{R.map((k) => <button type="button" role="switch" aria-checked="false" data-fix={k}><i aria-hidden="true"></i>{a.room[k]}</button>)}</div><p class="adapt-state" aria-live="polite">{a.roomStates[0]}</p><p class="small">{a.roomNote}</p></div>
+    <div class="adapt-room"><svg viewBox="0 0 640 440" aria-hidden="true">
+      <rect width="640" height="440" class="wall-bg" /><path d="M0 340h640v100H0z" class="floor" />
+      <g class="r-win"><rect x="230" y="50" width="180" height="150" rx="10" fill="#FFFDEB" /><path d="M320 50v150M230 125h180" stroke="#C9B8EE" stroke-width="7" /><path class="beam" d="M236 200L90 440h450L404 200z" fill="#FFF3B0" /><g class="curtain" fill="#8F7BD0"><path d="M218 42h104v168c-34 8-70 8-104 0z" /><path d="M318 42h104v168c-34 8-70 8-104 0z" /></g></g>
+      <g class="r-lamp"><path d="M480 0v52" stroke="#3E2F78" stroke-width="5" /><rect x="430" y="50" width="100" height="16" rx="8" fill="#3E2F78" /><path class="flick" d="M430 66l-60 150h220l-60-150z" fill="#FFE27A" opacity=".75" /></g>
+      <g class="r-clut">{[[30, 40, '#FF7D94', 3], [96, 66, '#3F78D8', -6], [40, 120, '#FFD23F', 5], [120, 140, '#2FA36B', -3], [440, 100, '#E0457B', 4], [520, 84, '#FFD23F', -7], [560, 160, '#3F78D8', 6], [456, 186, '#2FA36B', -4], [166, 40, '#FFD23F', 8]].map(([x, y, c, r]) => <g transform={`translate(${x} ${y}) rotate(${r})`}><rect width="58" height="66" rx="4" fill={c as string} /><path d="M10 16h38M10 30h28M10 44h34" stroke="#fff" stroke-width="5" stroke-linecap="round" /></g>)}</g>
+      <g class="r-noise" fill="none" stroke="#E0457B" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"><path d="M84 262l18-24 14 40 16-44 14 34 14-18" /><path d="M486 270l16-30 14 44 16-48 14 36 16-20" /><path d="M206 246l12-18 10 28 12-26" /></g>
+      <g class="r-panel" fill="#B9A5F0">{[0, 1, 2].map((i) => <rect x={24 + i * 62} y="222" width="54" height="96" rx="14" />)}{[0, 1, 2].map((i) => <rect x={438 + i * 62} y="222" width="54" height="96" rx="14" />)}</g>
+      <g class="r-ref"><path d="M404 420c-6-120 40-190 110-190s112 72 106 190z" fill="#6E57B8" /><path d="M440 420c-4-86 26-138 74-138s78 52 74 138z" fill="#3E2F78" /><ellipse cx="514" cy="420" rx="70" ry="13" fill="#F9B8C9" /></g>
+    </svg><Person /></div>
   </div>
 </section>

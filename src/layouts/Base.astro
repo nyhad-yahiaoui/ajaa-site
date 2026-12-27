@@ -1,5 +1,6 @@
 ---
-import '@fontsource-variable/alexandria/wght.css';
+import '@fontsource-variable/rubik/wght.css';
+import '@fontsource-variable/readex-pro/wght.css';
 import '../styles/global.css';
 import { DICT, LANGS, pathFor, type Lang } from '../i18n';
 import { SITE } from '../data/site';
@@ -15,14 +16,16 @@ const ld = { '@context': 'https://schema.org', '@type': 'NGO', name: SITE.name, 
     <title>{t.meta.title}</title><meta name="description" content={t.meta.description} />
     <link rel="canonical" href={abs(lang)} />
     {LANGS.map((l) => <link rel="alternate" hreflang={l} href={abs(l)} />)}<link rel="alternate" hreflang="x-default" href={abs('fr')} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" /><meta name="theme-color" content="#F3F3F6" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" /><meta name="theme-color" content="#DCE9FB" />
     <meta property="og:type" content="website" /><meta property="og:title" content={t.meta.title} /><meta property="og:description" content={t.meta.description} /><meta property="og:image" content={`${SITE.url}/og.png`} /><meta property="og:locale" content={{ fr: 'fr_DZ', ar: 'ar_DZ', en: 'en_GB' }[lang]} /><meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
     <script is:inline>
       (function (d) {
         d.classList.add('js');
-        try { if (localStorage.getItem('ajaa-calm') === '1') d.classList.add('calm'); } catch (e) {}
+        try { if (localStorage.getItem('ajaa-calm') === '1') d.classList.add('calm'); if (sessionStorage.getItem('ajaa-intro') === '1' || location.hash.length > 1) d.classList.add('seen'); } catch (e) {}
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('calm', 'os-calm');
+        if (!d.classList.contains('calm') && !d.classList.contains('seen')) d.classList.add('intro');
+        setTimeout(function () { d.classList.remove('intro'); }, 9000);
       })(document.documentElement);
     </script>
   </head>

@@ -1,0 +1,6 @@
+---
+/** Jonction entre deux sections : la section du dessous s'emboîte dans celle du dessus, avec l'intervalle blanc du logo. */
+interface Props { at?: string }
+const { at = '18%' } = Astro.props;
+---
+<svg class="seam" style={`--at:${at}`} viewBox="0 0 200 134" aria-hidden="true"><path d="M-20 160V132H58c16 0 26-8 26-22 0-10-6-14-14-22a46 46 0 1 1 60 0c-8 8-14 12-14 22 0 14 10 22 26 22h78v28z" /></svg>

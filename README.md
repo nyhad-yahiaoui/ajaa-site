@@ -46,13 +46,13 @@ Le site ne publie aucun visage ni nom de personne accompagnée : seulement des m
 
 Bleu : les personnes autistes. Orange : les membres du bureau. Vert : les intervenants. La maison : l'AJAA. Ces trois couleurs ne servent à rien d'autre ; les graphiques, par exemple, sont violets.
 
-## Les silhouettes
+## Les pièces de puzzle
 
-La foule colorée reprend les personnages des calendriers. En haut de page elle se resserre en autant de silhouettes que de personnes accompagnées, puis forme le logo : `src/scripts/crowd.ts`. Partout ailleurs, une silhouette est un simple élément `.fg` dans `src/styles/global.css` : `--h` règle sa taille, `--c` sa couleur.
+Le logo s'ouvre et se referme dans `src/scripts/hero.ts`. Dans « Aujourd'hui », une pièce représente une personne ; les places en attente sont en pointillés (`src/components/Today.astro`). Le site n'a pas de mascotte.
 
 ## Accessibilité
 
-Le « Mode calme » coupe les animations et reste mémorisé ; le réglage « réduire les animations » du système est respecté. Tout est utilisable au clavier.
+Le « Mode calme » coupe les animations et reste mémorisé ; le réglage « réduire les animations » du système est respecté. L'ouverture ne joue qu'une fois par visite et peut être passée. Tout est utilisable au clavier.
 
 ## Mise en ligne (Netlify)
 

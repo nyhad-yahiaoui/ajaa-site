@@ -1,15 +1,21 @@
 ---
-import Pic from './Pic.astro'; import type { Dict } from '../i18n'; import { SHOW_PLACEHOLDERS } from '../data/site'; import { LOGO_PATHS, LOGO_COLORS } from '../data/logo';
+import Seam from './Seam.astro'; import Pic from './Pic.astro'; import Logo from './Logo.astro'; import type { Dict } from '../i18n'; import { SHOW_PLACEHOLDERS } from '../data/site';
 interface Props { t: Dict } const { t } = Astro.props; const c = t.community;
-const BOX = { blue: '218 5 387 416', green: '5 274 536 333', orange: '434 191 391 418' } as const; const sep = t.meta.lang === 'ar' ? '، ' : ', ';
 ---
-<section class="sec" id="community" data-room="community">
-  <div class="wrap hd"><h2>{c.title}</h2><p class="lead">{c.lead}</p></div>
-  <article class="wrap grp" data-group="blue"><svg class="gp" viewBox={BOX.blue} aria-hidden="true"><path d={LOGO_PATHS.blue} fill={LOGO_COLORS.blue} /></svg>
-    <div><h3>{c.blue.title}</h3><p class="lead">{c.blue.text}</p><h4>{c.blue.passionsTitle}</h4><p class="passions">{c.blue.passions.join(sep)}.</p><blockquote><p>{c.blue.family.q}</p><cite>{c.blue.family.a}</cite></blockquote><p>{c.blue.quote}</p></div></article>
-  <article class="wrap grp" data-group="green"><svg class="gp" viewBox={BOX.green} aria-hidden="true"><path d={LOGO_PATHS.green} fill={LOGO_COLORS.green} /></svg>
-    <div><h3>{c.green.title}</h3><p class="lead">{c.green.text}</p><div class="voices" id="voices">{c.green.quotes.map((q, i) => <blockquote class:list={[i === 0 && 'on']}><p>{q.q}</p><cite>{q.a}</cite></blockquote>)}</div><button type="button" class="go" data-voice>{c.nextQuote}</button></div></article>
-  <article class="wrap grp" data-group="orange"><svg class="gp" viewBox={BOX.orange} aria-hidden="true"><path d={LOGO_PATHS.orange} fill={LOGO_COLORS.orange} /></svg>
-    <div><h3>{c.orange.title}</h3><p class="lead">{c.orange.text}</p>{SHOW_PLACEHOLDERS && <p class="todo">{c.orange.todo}</p>}</div></article>
-  <div class="wrap whole" data-group="house"><Pic name="logo-peint" alt={c.photoAlt} /><div><h3>{t.hero.pieces.house.name}</h3><p class="lead">{t.hero.pieces.house.text}</p><p class="small">{c.privacy}</p></div></div>
+<section class="room r-paper" id="community" data-room="community">
+  <Seam at="60%" />
+  <div class="wrap com-head"><div><h2>{c.title}</h2><p class="lead">{c.lead}</p></div><Logo soft class="com-logo" /></div>
+  <article class="band b-blue" id="group-blue" data-group="blue"><div class="wrap">
+    <div class="b-main"><h3>{c.blue.title}</h3><p class="b-text">{c.blue.text}</p><blockquote><p>{c.blue.family.q}</p><cite>{c.blue.family.a}</cite></blockquote></div>
+    <div class="b-side"><h4>{c.blue.passionsTitle}</h4><ul class="passions">{c.blue.passions.map((p) => <li>{p}</li>)}</ul><p class="b-q">{c.blue.quote}</p></div>
+  </div></article>
+  <article class="band b-green" id="group-green" data-group="green"><div class="wrap">
+    <div class="b-main"><h3>{c.green.title}</h3><p class="b-text">{c.green.text}</p></div>
+    <div class="b-side voices" id="voices">{c.green.quotes.map((q, i) => <blockquote class:list={[i === 0 && 'on']}><p>{q.q}</p><cite>{q.a}</cite></blockquote>)}<button type="button" class="btn-line" data-voice>{c.nextQuote}</button></div>
+  </div></article>
+  <article class="band b-orange" id="group-orange" data-group="orange"><div class="wrap">
+    <div class="b-main"><h3>{c.orange.title}</h3><p class="b-text">{c.orange.text}</p>{SHOW_PLACEHOLDERS && <p class="todo">{c.orange.todo}</p>}</div>
+    <figure class="b-side"><Pic name="logo-peint" alt={c.photoAlt} /></figure>
+  </div></article>
+  <div class="wrap"><p class="privacy">{c.privacy}</p></div>
 </section>

@@ -1,17 +1,18 @@
 ---
-import Pic from './Pic.astro'; import type { Dict } from '../i18n';
+import Seam from './Seam.astro'; import Pic from './Pic.astro'; import type { Dict } from '../i18n';
 import axo from '../data/axo.json'; import { ROOMS, ROOM_ORDER, WALLS, WET } from '../data/plan'; import { SHOW_PLACEHOLDERS } from '../data/site';
 interface Props { t: Dict } const { t } = Astro.props; const s = t.spaces;
 const pts = (p: readonly (readonly number[])[]) => p.map((q) => q.join(',')).join(' ');
-const hot = axo as unknown as Record<string, number[][][]>; const MODES = ['model', 'axo', 'plan'] as const;
+const hot = axo as unknown as Record<string, number[][][]>;
 ---
-<section class="sec" id="spaces" data-room="spaces">
-  <div class="wrap hd"><h2>{s.title}</h2><p class="lead">{s.lead}</p></div>
+<section class="room r-navy" id="spaces" data-room="spaces">
+  <Seam at="72%" />
+  <div class="wrap"><h2>{s.title}</h2><p class="lead">{s.lead}</p></div>
   <div class="wrap expo" id="expo" data-mode="axo">
     <div class="stage">
-      <div class="modes" role="group" aria-label={s.pick}>{MODES.map((m) => <button type="button" data-mode={m} aria-pressed={m === 'axo' ? 'true' : 'false'}>{s.modes[m]}</button>)}</div>
+      <div class="modes" role="group" aria-label={s.pick}>{(['model', 'axo', 'plan'] as const).map((m) => <button type="button" data-mode={m} aria-pressed={m === 'axo' ? 'true' : 'false'}>{s.modes[m]}</button>)}</div>
       <div class="view v-model"><div id="model"></div><p class="v-msg" data-fail={s.noWebgl}>{s.loading}</p>
-        <div class="zoom"><button type="button" data-z="in" class="btn-round" aria-label={s.zoomIn}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></button><button type="button" data-z="out" class="btn-round" aria-label={s.zoomOut}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg></button><button type="button" data-z="reset" class="txt">{s.reset}</button></div>
+        <div class="zoom"><button type="button" data-z="in" class="btn-round" aria-label={s.zoomIn}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></button><button type="button" data-z="out" class="btn-round" aria-label={s.zoomOut}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg></button><button type="button" data-z="reset" class="zoom-all">{s.reset}</button></div>
       </div>
       <div class="view v-axo"><svg viewBox="0 0 1232 602" role="group" aria-label={t.photos.axo}><image href="/img/axo.webp" width="1232" height="602" />{ROOM_ORDER.map((r) => <g class="hot" data-room-id={r} role="button" tabindex="0" aria-label={s.rooms[r].name}>{hot[r].map((p) => <polygon points={pts(p)} />)}</g>)}</svg></div>
       <div class="view v-plan"><svg viewBox="-6 -4 842 424" role="group" aria-label={s.modes.plan}>
@@ -20,25 +21,26 @@ const hot = axo as unknown as Record<string, number[][][]>; const MODES = ['mode
         {WALLS.map(([a, b, c, d, k]) => <rect class={`wl ${k}`} x={a} y={b} width={c - a} height={d - b} />)}
         <circle class="wl w" cx="175" cy="216" r="7" />
       </svg></div>
-      <p class="mode-hint">{MODES.map((m) => <span data-for={m}>{s.modeHint[m]}</span>)}</p>
+      <p class="mode-hint">{(['model', 'axo', 'plan'] as const).map((m) => <span data-for={m}>{s.modeHint[m]}</span>)}</p>
     </div>
     <ul class="room-list" aria-label={s.pick}>{ROOM_ORDER.map((r) => <li><button type="button" data-pick={r} aria-pressed="false" style={`--rc:${ROOMS[r].color}`}><i aria-hidden="true"></i>{s.rooms[r].name}</button></li>)}</ul>
     <div class="panel" id="panel" aria-live="polite">{ROOM_ORDER.map((r, i) => { const d = s.rooms[r]; const ph = ROOMS[r].photos; return (
-      <article class="rp" data-panel={r} hidden={i !== 0}>
-        <div class="rp-ph" data-n={ph.length}>{ph.map((p) => <button type="button" class="zoomable" data-photo={p} aria-label={`${s.seePhoto} : ${t.photos[p]}`}><Pic name={p} alt={t.photos[p]} sizes="(max-width: 1000px) 92vw, 34vw" /></button>)}</div>
-        <h3>{d.name}</h3><p class="rp-purpose">{d.purpose}</p><p>{d.text}</p>
-        <h4>{s.uses}</h4><ul class="uses">{d.uses.map((u) => <li>{u}</li>)}</ul>
-        <nav class="rp-nav"><button type="button" class="txt" data-go="-1">{s.prev}</button><button type="button" class="txt" data-go="1">{s.next}</button></nav>
+      <article class="rp" data-panel={r} hidden={i !== 0} style={`--rc:${ROOMS[r].color}`}>
+        <div class="rp-ph" data-n={ph.length}>{ph.map((p) => <button type="button" class="zoomable" data-photo={p} aria-label={`${s.seePhoto} : ${t.photos[p]}`}><Pic name={p} alt={t.photos[p]} sizes="(max-width: 900px) 92vw, 34vw" /></button>)}</div>
+        <header><h3>{d.name}</h3></header>
+        <p class="rp-purpose">{d.purpose}</p><p>{d.text}</p>
+        <div class="rp-cols"><div><h4>{s.uses}</h4><ul>{d.uses.map((u) => <li>{u}</li>)}</ul></div></div>
+        <nav class="rp-nav"><button type="button" class="btn-line" data-go="-1">{s.prev}</button><button type="button" class="btn-line" data-go="1">{s.next}</button></nav>
       </article>); })}</div>
   </div>
 
-  <div class="wrap hd lights-hd"><h2>{s.spotSensory.title}</h2><p class="lead">{s.spotSensory.text}</p></div>
-  <div class="lights" id="lights" dir="ltr"><Pic name="sens-jour" alt={t.photos['sens-jour']} sizes="100vw" /><Pic name="sens-lumieres" alt={t.photos['sens-lumieres']} class="b" sizes="100vw" /><span class="lb l">{s.spotSensory.day}</span><span class="lb r">{s.spotSensory.night}</span><input type="range" min="0" max="100" value="50" aria-label={s.spotSensory.title} /></div>
+  <div class="spot-sens" id="spot-sens"><div class="ss-img"><Pic name="sens-jour" alt={t.photos['sens-jour']} sizes="100vw" /><Pic name="sens-lumieres" alt={t.photos['sens-lumieres']} class="night" sizes="100vw" /></div>
+    <div class="wrap ss-cap"><div><h3>{s.spotSensory.title}</h3><p>{s.spotSensory.text}</p></div><button type="button" class="switch" role="switch" aria-checked="false"><span>{s.spotSensory.day}</span><i aria-hidden="true"></i><span>{s.spotSensory.night}</span></button></div></div>
+  <div class="spot-crisis" id="spot-crisis" data-room="crisis"><div class="wrap"><div class="sc-ph"><Pic name="crise-1" alt={t.photos['crise-1']} /><Pic name="crise-2" alt={t.photos['crise-2']} /></div><div><h3>{s.spotCrisis.title}</h3><p class="lead">{s.spotCrisis.text}</p></div></div></div>
 
-  <div class="crisis wrap" data-room="crisis"><div><h2>{s.spotCrisis.title}</h2><p class="lead">{s.spotCrisis.text}</p></div><Pic name="crise-1" alt={t.photos['crise-1']} /><Pic name="crise-2" alt={t.photos['crise-2']} /></div>
-
-  <div class="wrap places" data-room="places"><h2>{s.places}</h2>
-    <article><h3>{s.cellule.name}</h3><p>{s.cellule.full}</p><p class="aud">{s.cellule.audience}</p><h4>{s.cellule.stepsTitle}</h4><ol class="steps">{s.cellule.steps.map((x) => <li><strong>{x.t}</strong><span>{x.d}</span></li>)}</ol><p class="addr">{s.cellule.address}</p>{SHOW_PLACEHOLDERS && <p class="todo">{s.cellule.note}</p>}</article>
-    <article><h3>{s.maison.name}</h3><p>{s.maison.full}</p><p class="aud">{s.maison.audience}</p><Pic name="entree" alt={t.photos.entree} sizes="(max-width: 900px) 92vw, 44vw" /><p>{s.maison.text}</p><p class="addr">{s.maison.address}</p></article>
+  <div class="wrap places"><h2>{s.places}</h2>
+    <article class="pl-cell"><header><h3>{s.cellule.name}</h3><p>{s.cellule.full}</p><p class="aud">{s.cellule.audience}</p></header>
+      <h4>{s.cellule.stepsTitle}</h4><ol class="steps">{s.cellule.steps.map((x) => <li><strong>{x.t}</strong><span>{x.d}</span></li>)}</ol><p class="addr">{s.cellule.address}</p>{SHOW_PLACEHOLDERS && <p class="todo">{s.cellule.note}</p>}</article>
+    <article class="pl-home"><Pic name="entree" alt={t.photos.entree} /><div><h3>{s.maison.name}</h3><p>{s.maison.full}</p><p class="aud">{s.maison.audience}</p><p>{s.maison.text}</p><p class="addr">{s.maison.address}</p></div></article>
   </div>
 </section>

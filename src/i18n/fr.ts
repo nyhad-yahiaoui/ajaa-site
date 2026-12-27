@@ -7,7 +7,7 @@ const fr = {
   hero: {
     intro: "À Béjaïa, des adolescents, de jeunes adultes et des adultes autistes apprennent, créent et prennent leur place, entourés de leurs familles et d'une équipe.",
     cta: 'Découvrir notre association',
-    people: { title: '{n} personnes, chacune à sa mesure', text: "{full} en accompagnement complet, {part} en accompagnement partiel. Chacune suit son propre programme, à son propre rythme." }, together: 'Avec les familles et l’équipe, une maison',
+    skip: "Passer l'introduction", replay: "Revoir l'ouverture", hint: 'Touchez ou déplacez les pièces', found: ['Une pièce découverte sur trois', 'Deux pièces découvertes sur trois', 'La maison est au complet'],
     pieces: {
       blue: { name: 'Les personnes autistes', text: "La raison d'être de l'AJAA. Tout commence par elles : leurs forces, leurs rythmes, leurs choix." },
       orange: { name: 'Les membres du bureau', text: "Des parents et des bénévoles qui portent l'association, la font tenir debout et la font avancer." },
@@ -38,7 +38,7 @@ const fr = {
       part: { title: '{n} en accompagnement partiel', listTitle: 'Ce que nous faisons ensemble', items: ["Projet personnalisé d'intervention", 'Guidance parentale'] },
       wait: { title: "{n} sur la liste d'attente", listTitle: "Ce qui nous empêche d'ouvrir plus de places", items: ['Des charges importantes : location des espaces et salaires', 'Des espaces trop petits', 'Une équipe encore trop peu nombreuse'] },
       split: '{boys} garçons et {girls} filles', school: '{n} vont à l’école', uni: "{n} vont à l'université", training: '{n} en formation professionnelle', cta: 'Aider à ouvrir une place',
-      source: "Chaque silhouette représente une personne. Chiffres de l'association au {date}.",
+      source: "Chaque pièce représente une personne. Chiffres de l'association au {date}.",
     },
     who: { title: 'Qui accompagnons-nous ?', text: "Des adolescents, de jeunes adultes et des adultes autistes. Chaque personne suit son propre programme, à son propre rythme : les présences sont échelonnées sur la semaine." },
     goals: { title: 'Nos engagements', items: ['Offrir un accompagnement personnalisé, adapté aux besoins et au rythme de chacun', 'Faire évoluer chaque programme au fil des progrès', "Coordonner la personne, le psychologue, les éducateurs et les parents", 'Renforcer les compétences et la confiance'] },
@@ -125,7 +125,7 @@ const fr = {
     lead: "En novembre 2025, le bureau de Béjaïa de l'Association nationale autisme Algérie (ANAA) a publié un recensement auprès de familles de la wilaya. Il montre surtout une chose : les enfants grandissent.",
     note: "Ces pourcentages décrivent les familles qui ont répondu. Ils ne mesurent pas le nombre de personnes autistes dans la wilaya.",
     source: 'Source : Recensement des enfants autistes de la wilaya de Béjaïa, ANAA, bureau de Béjaïa, novembre 2025.',
-    schoolTitle: 'Deux sur trois vont à l’école. Les autres n’y vont plus, ou n’y sont jamais allés.', schoolText: "Chaque silhouette représente 1 % des réponses.",
+    schoolTitle: 'Deux sur trois vont à l’école. Les autres n’y vont plus, ou n’y sont jamais allés.', schoolText: "Chaque pièce représente 1 % des réponses.",
     school: { now: 'Scolarisé actuellement', past: "L'a été, ne l'est plus", never: "Ne l'a jamais été", unknown: 'Sans légende dans la source' },
     tabs: { age: 'Âge', level: 'Niveau scolaire', town: 'Commune', sex: 'Sexe' },
     heads: { age: 'Plus d’un tiers ont 15 ans ou plus', level: 'Un peu moins de 6 % sont au niveau du lycée', town: 'Une réponse sur deux vient de la ville de Béjaïa', sex: 'Quatre garçons pour une fille' },
@@ -145,7 +145,7 @@ const fr = {
     adults: { title: 'Et après l’école ?', text: "À l'âge où beaucoup d'accompagnements s'arrêtent, l'AJAA commence. C'est pour les adolescents et les adultes qu'elle existe." },
   },
   support: {
-    title: "Il manque quelqu’un", lead: "Vous. Choisissez comment vous aimeriez entrer dans la maison.",
+    title: 'Il manque une pièce', lead: "La vôtre. Choisissez comment vous aimeriez entrer dans la maison.",
     ways: {
       volunteer: { name: 'Devenir bénévole', text: 'Donner du temps, un savoir-faire, une présence.', subject: 'Bénévolat' },
       join: { name: 'Participer à une activité', text: 'Partager un atelier, une sortie, une passion.', subject: 'Participer à une activité' },
@@ -153,7 +153,7 @@ const fr = {
       calendar: { name: 'Offrir le calendrier 2027', text: 'Tous les bénéfices financent les activités et les projets.', subject: 'Calendrier 2027' },
       partner: { name: 'Devenir partenaire', text: 'Entreprise, école, institution, association : construisons quelque chose ensemble.', subject: 'Partenariat' },
     },
-    pick: 'Choisir', cta: 'En parler avec nous', placed: "La maison s’agrandit. Merci.", empty: 'Votre place',
+    pick: 'Choisir', cta: 'En parler avec nous', placed: 'La maison est complète. Merci.', empty: 'Votre place',
     grow: { title: 'Aidez-nous à grandir', lead: "Le calendrier 2027 de l'AJAA existe en trois versions PDF. Les bénéfices financent les activités et les projets.", pick: 'Choisir un ou plusieurs calendriers', noCover: 'Couverture à venir', noPrice: 'Prix à compléter', currency: 'DA', chosen: 'Choisi', steps: ['Choisissez vos calendriers et envoyez votre commande.', 'Nous vous répondons avec les coordonnées de paiement.', 'Une fois le paiement reçu, le PDF arrive par e-mail.'], order: 'Commander', none: 'Choisissez au moins un calendrier.', one: "Un calendrier choisi.", two: "Deux calendriers choisis.", three: "Les trois calendriers. Merci.", subject: 'Calendrier 2027', message: 'Bonjour, je souhaite commander le calendrier 2027 en PDF :' },
     todo: 'À compléter : coordonnées bancaires ou CCP pour les dons, prix et points de vente du calendrier.',
   },
@@ -162,7 +162,7 @@ const fr = {
     form: { name: 'Votre nom', email: 'Votre e-mail', phone: 'Téléphone (facultatif)', subject: 'Sujet', message: 'Votre message', subjects: { info: 'Demande d’information', support: 'Accompagnement d’une personne autiste', visit: 'Visite' }, send: 'Envoyer le message', sending: 'Envoi en cours', ok: 'Message envoyé. Nous vous répondrons par e-mail.', fail: "Le message n'a pas pu partir d'ici. Votre texte est conservé : envoyez-le depuis votre messagerie.", mail: 'Ouvrir ma messagerie', privacy: 'Vos informations servent uniquement à vous répondre.',
       errName: 'Indiquez votre nom.', errEmail: 'Indiquez une adresse e-mail valide, par exemple nom@exemple.com.', errMessage: 'Écrivez quelques mots, au moins dix caractères.' },
     where: 'Où nous trouver', hours: 'Horaires', hoursText: ['Dimanche à jeudi, de 8 h 30 à 16 h', 'Mardi, accueil jusqu’à 12 h'], call: 'Nous appeler', write: 'Nous écrire', map: "Chercher l'itinéraire", asso: 'Association', follow: 'Facebook',
-    closing: ["Une maison n'est pas faite que de murs.", 'Elle est faite de celles et ceux qui la font vivre.'],
+    closing: ["Une maison n'est pas faite que de murs.", 'Elle est faite de celles et ceux qui la font vivre.'], again: 'Assembler la maison',
   },
   footer: { top: 'Retour en haut', todo: 'À compléter' },
   photos: { calendrier: "Couverture du calendrier 2027 de l'AJAA", terrain: "Un ballon sur un terrain de sport", fouet: "Une main bat une pâte au fouet", bouquet: "Un bouquet peint, tenu à la main", ecrire: "Une main écrit au crayon", souris: "Une main sur une souris d'ordinateur", planter: "Des mains plantent des fleurs sur un talus", 'sens-jour': 'Salle sensorielle à la lumière du jour, tapis de textures au sol', 'sens-lumieres': 'Salle sensorielle sous des lumières colorées', 'crise-1': 'Salle de crise aux murs rembourrés', 'crise-2': 'Salle de crise, tapis en mousse au sol', cuisine: 'Cuisine et salle à manger', poterie: 'Atelier de poterie et de peinture', ordi: 'Salle informatique', motricite: 'Salle de motricité fine', comm: 'Salle de communication', admin: 'Bureau administratif', couloir: "Couloir intérieur vu depuis l'entrée", passage: 'Emplois du temps affichés dans le passage', casiers: 'Casiers', hall: 'Hall', balcon: "Balcons de l'immeuble", entree: 'Entrée principale', peinture: 'Une main peint un drapeau algérien', mandala: 'Des mains colorient un papillon', pizza: 'Des mains étalent une pâte', persil: 'Des mains hachent du persil', stade: 'Des cerceaux alignés sur un terrain de sport', plantation: 'Des mains plantent des fleurs', fleurs: 'Des mains mettent un plant en terre', neige: 'Les lettres AJAA et un cœur dessinés dans la neige', montagne: 'Montagnes sous un ciel de nuages', 'logo-peint': "Logo de l'AJAA peint à la main", axo: "La maison vue d’en haut, pièce par pièce" } as Record<string, string>,
