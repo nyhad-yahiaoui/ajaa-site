@@ -9,7 +9,7 @@ Node 22 ou plus récent.
 - `npm install`
 - `npm run dev` : site en local avec rechargement
 - `npm run build` : version finale dans `dist/`
-- `npm test` : 21 tests dans un vrai navigateur (la première fois : `npx playwright install chromium`)
+- `npm test` : 23 tests dans un vrai navigateur (la première fois : `npx playwright install chromium`)
 - `npm run check` : vérification des types
 - `npm run apercu` : trois pages autonomes dans `apercu/`, à ouvrir d’un double-clic ou à envoyer
 
@@ -48,7 +48,11 @@ Bleu : les personnes autistes. Orange : les membres du bureau. Vert : les interv
 
 ## Les pièces de puzzle
 
-Le logo s'ouvre et se referme dans `src/scripts/hero.ts`. Dans « Aujourd'hui », une pièce représente une personne ; les places en attente sont en pointillés (`src/components/Today.astro`). Le site n'a pas de mascotte.
+Le logo s'ouvre et se referme dans `src/scripts/hero.ts`. Dans « Aujourd'hui », une pièce représente une personne ; les places en attente sont en pointillés (`src/components/Today.astro`).
+
+## La mascotte
+
+Aja, « la petite maison qui nous rassemble », est une maison en pièce de puzzle, toute bleue, dessinée en SVG dans `src/components/Aja.astro`. Neuf attitudes se choisissent par `data-pose` ; `src/scripts/aja.ts` anime ses gestes et son regard ; son nom et ses phrases sont dans `src/i18n/*.ts` (`aja`).
 
 ## Accessibilité
 

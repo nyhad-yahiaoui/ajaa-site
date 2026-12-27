@@ -1,7 +1,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { animate, hover } from 'motion';
-import { $, $$, UI, isCalm, rtl } from './util';
+import { $, $$, UI, emit, isCalm, rtl } from './util';
 import { openActivity } from './sheet';
 gsap.registerPlugin(ScrollTrigger);
 
@@ -42,6 +42,9 @@ export function initMix() {
 export function initAdapt() {
   const a = $('#adapt'), B = $$('[data-fix]');
   B.forEach((b) => b.addEventListener('click', () => { const o = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', String(o)); a.classList.toggle('has-' + b.dataset.fix, o); const n = B.filter((x) => x.getAttribute('aria-checked') === 'true').length; a.dataset.n = String(n); $('.adapt-state').textContent = UI.roomStates[n]; }));
+  // Avant / après : tout d'un coup ; chaque geste reste réglable séparément
+  const A = $$('[data-all]'); const mark = () => A.forEach((x) => x.setAttribute('aria-pressed', String(a.dataset.n === (x.dataset.all === '1' ? '4' : '0')))); B.forEach((b) => b.addEventListener('click', mark));
+  A.forEach((x) => x.addEventListener('click', () => B.filter((b) => b.getAttribute('aria-checked') !== String(x.dataset.all === '1')).forEach((b) => b.click())));
 }
 export function initCensus() {
   const w = $('#waffle'); $$('.legend li', w).forEach((l) => { const f = (o: boolean) => { w.classList.toggle('focus', o); $$('.w', w).forEach((p) => p.classList.toggle('hi', o && p.dataset.k === l.dataset.k)); }; l.addEventListener('pointerenter', () => f(true)); l.addEventListener('pointerleave', () => f(false)); });
@@ -52,7 +55,7 @@ export function initCensus() {
 export function initSupport() {
   const drop = $('#drop'), svg = $('#sup-svg'), W = $$('[data-way]');
   W.forEach((b) => b.addEventListener('click', () => { W.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); drop.style.fill = b.style.getPropertyValue('--bg'); drop.style.opacity = '1'; const s = $<HTMLSelectElement>('#f-subject'); s.value = b.dataset.subject!;
-    const done = () => { svg.classList.add('full'); $('.sup-state').textContent = UI.placed; }; $('.cal').hidden = b.dataset.way !== 'calendar';
+    const done = () => { svg.classList.add('full'); $('.sup-state').textContent = UI.placed; emit('placed'); }; $('.cal').hidden = b.dataset.way !== 'calendar';
     if (isCalm()) { gsap.set(drop, { x: 0, y: 0, scale: 1, rotation: 0 }); return done(); }
     const f = $('svg', b).getBoundingClientRect(), t = svg.getBoundingClientRect(), u = 420 / t.width / 1.5; svg.classList.remove('full');
     gsap.fromTo(drop, { x: (f.left - t.left - t.width * 0.42) * u, y: (f.top - t.top - t.height * 0.66) * u, scale: 0.4, rotation: rtl ? 60 : -60 }, { x: 0, y: 0, scale: 1, rotation: 0, duration: 0.95, ease: 'power3.inOut', onComplete: () => { done(); gsap.fromTo(svg, { scaleY: 0.96 }, { scaleY: 1, transformOrigin: '50% 100%', duration: 0.7, ease: 'elastic.out(1,.4)' }); } }); }));
@@ -64,7 +67,7 @@ export function initForm() {
   rules.forEach((r) => F(r[0]).addEventListener('input', () => { if (F(r[0]).getAttribute('aria-invalid') === 'true') check(r); }));
   form.addEventListener('submit', async (e) => { e.preventDefault(); msg.textContent = ''; const bad = rules.filter((r) => !check(r)); if (bad.length) { F(bad[0][0]).focus(); return; }
     const b = $<HTMLButtonElement>('[type=submit]', form); b.disabled = true; b.textContent = T.sending; const data = new URLSearchParams(new FormData(form) as unknown as Record<string, string>);
-    try { const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data }); if (!r.ok) throw new Error(String(r.status)); msg.textContent = T.ok; form.reset(); }
+    try { const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data }); if (!r.ok) throw new Error(String(r.status)); msg.textContent = T.ok; msg.parentElement!.classList.add('sent'); form.reset(); }
     catch { const p = document.createElement('p'), a = document.createElement('a'); p.textContent = T.fail; a.className = 'btn'; a.textContent = T.mail; a.href = `mailto:${UI.email}?subject=${encodeURIComponent(F('subject').value)}&body=${encodeURIComponent(`${F('message').value}\n\n${F('name').value}\n${F('email').value}\n${F('phone').value}`)}`; msg.replaceChildren(p, a); }
     b.disabled = false; b.textContent = T.send; });
 }

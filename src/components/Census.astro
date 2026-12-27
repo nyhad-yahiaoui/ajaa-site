@@ -9,7 +9,7 @@ const name = (tab: string, k: string) => (tab === 'age' ? `${k} ${c.years}` : ta
 ---
 <section class="room r-plum" id="census" data-room="census">
   <Seam at="30%" />
-  <div class="wrap"><h2>{c.title}</h2><p class="lead">{c.lead}</p>
+  <div class="wrap"><div class="hd"><h2>{c.title}</h2><p class="lead">{c.lead}</p></div>
     <figure class="waffle" id="waffle"><figcaption><h3>{c.schoolTitle}</h3><p>{c.schoolText}</p>
       <ul class="legend">{CENSUS.school.map(([k, v]) => <li class={`k-${k}`} data-k={k}><i aria-hidden="true"></i><b dir="ltr">{pc(v)}</b><span>{c.school[k]}</span></li>)}</ul></figcaption>
       <svg viewBox="-2 -14 416 416" aria-hidden="true">{cells.map((k, i) => { const x = (i % 10) * 40 + 4, y = Math.floor(i / 10) * 40; return <path class={`w k-${k}`} data-k={k} style={`--i:${i}`} transform={`translate(${x} ${y})`} d="M5 0h8c2 0 3-2 2-4a5.500 5.500 0 1 1 6 0c-1 2 0 4 2 4h7a5 5 0 0 1 5 5v25a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V5a5 5 0 0 1 5-5z" />; })}</svg>

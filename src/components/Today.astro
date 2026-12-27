@@ -10,7 +10,7 @@ const board = (n: number, cols: number) => ({ box: `-1 -14 ${cols * 40 - 3} ${Ma
 const G = [{ k: 'full', g: T.full, w: d.full, facts: facts(T.full), c: '#F9A8BC', p: '#A32A58' }, { k: 'part', g: T.part, w: d.part, facts: facts(T.part), c: '#CFC2F5', p: '#50349A' }];
 const f = board(T.full.n, 10), wb = board(T.wait.n, 13); const name = (s: string) => s.replace('{n}', '').trim();
 ---
-<div class="wrap today" id="today"><h2>{put(d.title, { n: PEOPLE })}</h2><p class="lead">{put(d.lead, { n: T.wait.n, staff: T.staff })}</p>
+<div class="wrap today" id="today"><div class="hd"><h2>{put(d.title, { n: PEOPLE })}</h2><p class="lead">{put(d.lead, { n: T.wait.n, staff: T.staff })}</p></div>
   <div class="tds">
     {G.map(({ k, g, w, facts, c, p }) => <article class={`td td-${k}`} style={`--c:${c}`}><h3><b>{g.n}</b> <span>{name(w.title)}</span></h3>
       <svg class="td-board" viewBox={f.box} aria-hidden="true">{board(g.n, 10).at.map((x) => <path transform={x} d={PIECE} fill={p} />)}</svg>

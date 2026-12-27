@@ -1,10 +1,11 @@
 ---
-import Seam from './Seam.astro'; import Person from './Person.astro'; import type { Dict } from '../i18n';
+import Seam from './Seam.astro'; import Aja from './Aja.astro'; import Person from './Person.astro'; import type { Dict } from '../i18n';
 interface Props { t: Dict } const { t } = Astro.props; const a = t.autism; const S = ['sight', 'sound', 'smell', 'touch', 'balance', 'body'] as const; const R = ['light', 'noise', 'clutter', 'refuge'] as const;
 ---
 <section class="room r-lav" id="autism" data-room="autism">
   <Seam at="80%" />
-  <div class="wrap"><h2>{a.title}</h2><p class="lead">{a.lead}</p>
+  <div class="wrap"><div class="hd"><h2>{a.title}</h2><p class="lead">{a.lead}</p></div>
+    <div class="learn" aria-hidden="true"><Aja pose="apprendre" /><span class="hand">{t.aja.learn}</span></div>
     <ul class="parts">{a.parts.map((p) => <li><h3>{p.t}</h3><p>{p.d}</p></li>)}</ul><p class="small">{a.source}</p>
     <div class="senses-hd"><h3 class="h-mid">{a.sensesTitle}</h3><p>{a.sensesText}</p></div>
     <div class="mix" id="mix">
@@ -16,7 +17,7 @@ interface Props { t: Dict } const { t } = Astro.props; const a = t.autism; const
     </div>
   </div>
   <div class="wrap adapt" id="adapt" data-n="0">
-    <div class="adapt-tx"><h4>{a.roomTitle}</h4><p>{a.roomText}</p><div class="toggles">{R.map((k) => <button type="button" role="switch" aria-checked="false" data-fix={k}><i aria-hidden="true"></i>{a.room[k]}</button>)}</div><p class="adapt-state" aria-live="polite">{a.roomStates[0]}</p><p class="small">{a.roomNote}</p></div>
+    <div class="adapt-tx"><h4>{a.roomTitle}</h4><p>{a.roomText}</p><div class="seg" role="group" aria-label={a.roomTitle}><button type="button" data-all="0" aria-pressed="true">{a.before}</button><button type="button" data-all="1" aria-pressed="false">{a.after}</button></div><div class="toggles">{R.map((k) => <button type="button" role="switch" aria-checked="false" data-fix={k}><i aria-hidden="true"></i>{a.room[k]}</button>)}</div><p class="adapt-state" aria-live="polite">{a.roomStates[0]}</p><p class="small">{a.roomNote}</p></div>
     <div class="adapt-room"><svg viewBox="0 0 640 440" aria-hidden="true">
       <rect width="640" height="440" class="wall-bg" /><path d="M0 340h640v100H0z" class="floor" />
       <g class="r-win"><rect x="230" y="50" width="180" height="150" rx="10" fill="#FFFDEB" /><path d="M320 50v150M230 125h180" stroke="#C9B8EE" stroke-width="7" /><path class="beam" d="M236 200L90 440h450L404 200z" fill="#FFF3B0" /><g class="curtain" fill="#8F7BD0"><path d="M218 42h104v168c-34 8-70 8-104 0z" /><path d="M318 42h104v168c-34 8-70 8-104 0z" /></g></g>

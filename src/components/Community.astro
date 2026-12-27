@@ -4,7 +4,7 @@ interface Props { t: Dict } const { t } = Astro.props; const c = t.community;
 ---
 <section class="room r-paper" id="community" data-room="community">
   <Seam at="60%" />
-  <div class="wrap com-head"><div><h2>{c.title}</h2><p class="lead">{c.lead}</p></div><Logo soft class="com-logo" /></div>
+  <div class="wrap com-head"><div><div class="hd"><h2>{c.title}</h2><p class="lead">{c.lead}</p></div></div><Logo soft class="com-logo" /></div>
   <article class="band b-blue" id="group-blue" data-group="blue"><div class="wrap">
     <div class="b-main"><h3>{c.blue.title}</h3><p class="b-text">{c.blue.text}</p><blockquote><p>{c.blue.family.q}</p><cite>{c.blue.family.a}</cite></blockquote></div>
     <div class="b-side"><h4>{c.blue.passionsTitle}</h4><ul class="passions">{c.blue.passions.map((p) => <li>{p}</li>)}</ul><p class="b-q">{c.blue.quote}</p></div>

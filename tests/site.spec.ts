@@ -45,11 +45,19 @@ test('les trois pièces et la maison livrent leur sens', async ({ page }) => {
   await quiet(page); await page.goto('/');
   for (const k of ['blue', 'orange', 'green', 'house']) { await page.locator(`.key-${k}`).click(); await expect(page.locator(`.key-${k}`)).toHaveAttribute('aria-pressed', 'true'); }
 });
-test('le site parle de la maison, sans mascotte ni architecture', async ({ page }) => {
+test('le site parle de la maison, sans architecture', async ({ page }) => {
   for (const [p, re] of [['/', /architect|axonom|mémoire de|m²|relevé|dari/i], ['/en/', /architect|axonom|thesis|m²|surveyed|dari/i], ['/ar/', /العمارة والر|أكسونومتري|المذكّرة|م²/]] as const) { await page.goto(p); expect(await page.evaluate(() => document.body.innerText)).not.toMatch(re); }
 });
 test('aujourd’hui : une pièce par personne, dans les trois langues', async ({ page }) => {
   for (const p of ['/', '/ar/', '/en/']) { await page.goto(p); const n = page.locator('.td-board'); for (const [i, c] of [28, 28, 37].entries()) await expect(n.nth(i).locator('path')).toHaveCount(c); await expect(page.locator('#today h2')).toContainText('56'); for (const x of ['15', '37']) await expect(page.locator('#today .lead')).toContainText(x); expect(await page.locator('main').textContent()).not.toMatch(/\{\w+\}/); }
+});
+test('Aja répond, dans les trois langues', async ({ page }) => {
+  for (const p of ['/', '/ar/', '/en/']) { await page.goto(p); const m = page.locator('#aja'); await m.scrollIntoViewIfNeeded(); await expect(m.locator('.aja')).toHaveAttribute('data-pose', 'lire');
+    for (const k of ['bonjour', 'ensemble', 'question', 'joie', 'merci']) { const b = m.locator(`[data-say=${k}]`); await b.click(); await expect(m.locator('.aja')).toHaveAttribute('data-pose', k); await expect(m.locator('.meet-say')).toHaveText((await b.textContent())!); } }
+});
+test('avant / après règle toute la pièce', async ({ page }) => {
+  await page.goto('/'); await page.locator('[data-all="1"]').click(); await expect(page.locator('#adapt')).toHaveAttribute('data-n', '4'); await expect(page.locator('[data-all="1"]')).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('[data-all="0"]').click(); await expect(page.locator('#adapt')).toHaveAttribute('data-n', '0');
 });
 test('changer de langue garde la place', async ({ page }) => {
   await quiet(page); await page.goto('/#support'); await expect(page.locator('body')).toHaveAttribute('data-place', 'support');

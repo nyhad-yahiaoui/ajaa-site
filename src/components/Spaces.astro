@@ -1,5 +1,5 @@
 ---
-import Seam from './Seam.astro'; import Pic from './Pic.astro'; import type { Dict } from '../i18n';
+import Seam from './Seam.astro'; import Aja from './Aja.astro'; import Pic from './Pic.astro'; import type { Dict } from '../i18n';
 import axo from '../data/axo.json'; import { ROOMS, ROOM_ORDER, WALLS, WET } from '../data/plan'; import { SHOW_PLACEHOLDERS } from '../data/site';
 interface Props { t: Dict } const { t } = Astro.props; const s = t.spaces;
 const pts = (p: readonly (readonly number[])[]) => p.map((q) => q.join(',')).join(' ');
@@ -7,7 +7,8 @@ const hot = axo as unknown as Record<string, number[][][]>;
 ---
 <section class="room r-navy" id="spaces" data-room="spaces">
   <Seam at="72%" />
-  <div class="wrap"><h2>{s.title}</h2><p class="lead">{s.lead}</p></div>
+  <div class="peek" aria-hidden="true"><span class="hand">{t.aja.here}</span><Aja pose="coucou" /></div>
+  <div class="wrap"><div class="hd"><h2>{s.title}</h2><p class="lead">{s.lead}</p></div></div>
   <div class="wrap expo" id="expo" data-mode="axo">
     <div class="stage">
       <div class="modes" role="group" aria-label={s.pick}>{(['model', 'axo', 'plan'] as const).map((m) => <button type="button" data-mode={m} aria-pressed={m === 'axo' ? 'true' : 'false'}>{s.modes[m]}</button>)}</div>

@@ -4,7 +4,7 @@ interface Props { t: Dict } const { t } = Astro.props; const a = t.activities; c
 ---
 <section class="room r-peach" id="activities" data-room="activities">
   <Seam at="26%" />
-  <div class="wrap"><h2>{a.title}</h2><p class="lead">{a.lead}</p>
+  <div class="wrap"><div class="hd"><h2>{a.title}</h2><p class="lead">{a.lead}</p></div>
     <div class="filters" role="group" aria-label={a.title}><button type="button" data-filter="all" aria-pressed="true">{a.all}</button>{progs.map((p) => <button type="button" data-filter={p} aria-pressed="false">{a.programs[p]}</button>)}</div>
     <ul class="mosaic">{ACTIVITIES.map((x) => <li class={`tile ${x.size ?? ''}`} data-programs={x.programs.join(' ')} style={`--bg:${x.bg}`}><button type="button" data-open={x.id} aria-haspopup="dialog"><Scene id={x.id} /><span class="tile-n">{a.items[x.id].name}</span></button></li>)}</ul>
   </div>
