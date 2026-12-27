@@ -4,7 +4,7 @@ import { DICT, langPaths, pathFor, type Lang } from '../../i18n'; import { LOGO_
 export const getStaticPaths = langPaths; const { lang } = Astro.props as { lang: Lang }; const t = DICT[lang]; const x = t.x, h = x.home; const go = (p: Parameters<typeof pathFor>[1]) => pathFor(lang, p);
 const P = ['blue', 'orange', 'green'] as const; const VB = { blue: '221 8 381 410', green: '8 277 530 327', orange: '437 194 385 412' };
 const doing = ['cooking', 'painting', 'garden', 'sport', 'clay', 'coloring', 'computer', 'outings'].map((id) => ACTIVITIES.find((a) => a.id === id)!);
-const shot: Record<string, string> = { cooking: 'pizza', painting: 'peinture', garden: 'fleurs', sport: 'terrain', clay: 'poterie', coloring: 'mandala', computer: 'ordi', outings: 'montagne' };
+const shot: Record<string, string> = { cooking: 'pizza', painting: 'peinture', garden: 'fleurs', sport: 'terrain', clay: 'poterie', coloring: 'mandala', computer: 'ordi', outings: 'groupe-neige' };
 const fill = (s: string) => s.replaceAll('{n}', String(TODAY.wait.n)).replace('{staff}', String(TODAY.staff));
 ---
 <Base lang={lang} page="home">
@@ -32,7 +32,7 @@ const fill = (s: string) => s.replaceAll('{n}', String(TODAY.wait.n)).replace('{
 
   <section class="wrap doing" aria-labelledby="dg">
     <div class="doing-tx"><h2 id="dg">{h.doT}</h2><ul>{doing.map((a, i) => <li><button type="button" data-do={a.id} aria-pressed={i === 0 ? 'true' : 'false'}>{t.activities.items[a.id].name}</button></li>)}</ul><p class="hint">{h.doP}</p><a class="ln" href={`${go('maison')}#activites`}>{h.doA}</a></div>
-    <div class="doing-v">{doing.map((a, i) => <figure data-shot={a.id} class:list={[i === 0 && 'on']}><Pic name={shot[a.id]} alt={t.photos[shot[a.id]]} /><figcaption>{t.activities.items[a.id].text}</figcaption></figure>)}</div>
+    <div class="doing-v">{doing.map((a, i) => <figure data-shot={a.id} class:list={[i === 0 && 'on', a.id === 'outings' && 'trio']}>{(a.id === 'outings' ? a.photos.slice(0, 2) : [shot[a.id]]).map((p) => <Pic name={p} alt={t.photos[p]} />)}<figcaption>{t.activities.items[a.id].text}</figcaption></figure>)}</div>
   </section>
 
   <section class="today-s">

@@ -40,7 +40,7 @@ La commande arrive comme un message du formulaire de contact. L'association rép
 
 ## Photos et vie privée
 
-Le site ne publie aucun visage ni nom de personne accompagnée : seulement des mains, des gestes, des lieux. Avant d'ajouter une photo où quelqu'un est reconnaissable, obtenez l'accord écrit de la personne (et de son représentant légal si nécessaire) et gardez-en la trace : photo, personne, date, usages autorisés, date de retrait éventuelle. N'enregistrez pas ce registre dans le dépôt du site.
+Le site montre surtout des mains, des gestes et des lieux, et ne nomme aucune personne accompagnée. Trois photos de groupe montrent des visages (`groupe-neige`, `groupe-gradins`, `groupe-plage`, utilisées par « Sortir » dans `src/data/activities.ts`) : elles demandent l'accord de chaque personne visible, et des parents pour les mineurs. Pour en retirer une, enlevez son nom de ce fichier. Avant d'ajouter une photo où quelqu'un est reconnaissable, obtenez l'accord écrit de la personne (et de son représentant légal si nécessaire) et gardez-en la trace : photo, personne, date, usages autorisés, date de retrait éventuelle. N'enregistrez pas ce registre dans le dépôt du site.
 
 ## Organisation
 
