@@ -1,7 +1,7 @@
 import type { Dict } from './fr';
 const en: Dict = {
-  meta: { lang: 'en', dir: 'ltr', label: 'English', title: 'AJAA, Association for Autistic Young People and Adults, Béjaïa', description: 'In Béjaïa, the Association des Jeunes et Adultes Autistes (AJAA) supports autistic adolescents, young adults and adults. Visit our home, our rooms and our activities.', skip: 'Skip to content' },
-  official: 'Association des Jeunes et Adultes Autistes (AJAA)',
+  meta: { lang: 'en', dir: 'ltr', label: 'English', title: 'AJAA, Association for Autistic Young People and Adults, Béjaïa', description: 'In Béjaïa, the Association Jeunes et Adultes Autistes (AJAA) supports autistic adolescents, young adults and adults. Visit our home, our rooms and our activities.', skip: 'Skip to content' },
+  official: 'Association Jeunes et Adultes Autistes (AJAA)',
   nav: { story: 'Who we are', spaces: 'Our home', activities: 'Activities', community: 'Community', autism: 'Understanding autism', support: 'Support us', contact: 'Contact', menu: 'Menu', close: 'Close', home: 'Home', lang: 'Language', calm: 'Calm mode', calmOn: 'Calm mode is on: animations are stopped.', calmOff: 'Calm mode is off.' },
   hero: {
     intro: 'In Béjaïa, autistic adolescents, young adults and adults learn, create and take their place, surrounded by their families and a dedicated team.',
@@ -22,6 +22,7 @@ const en: Dict = {
       { date: 'June 2010', title: 'APCEA is created', text: 'Families in Béjaïa organise around its president, Fattah Haddad, with Ahcene Yahia Cherif and his wife.' },
       { date: '2013', title: 'Families step forward', text: 'These families help create the ANAA association, which now has an office in Béjaïa.' },
       { date: 'January 2020', title: 'AJAA is born', text: 'The children have grown up. Approved on 30 January 2020, the association is devoted to adolescents and adults across the wilaya of Béjaïa.' },
+      { date: 'August 2021', title: 'Support at school', text: 'ANAA and Abderrahmane Mira University in Béjaïa train classroom assistants.' },
       { date: '2024', title: 'The house in Tala Merkha', text: 'After several moves, AJAA settles in two neighbouring apartments, joined by a door opened between them.' },
       { date: 'Today', title: 'Two places, one family', text: 'La Cellule supports adolescents. La Maison welcomes young people and adults.' },
     ],
