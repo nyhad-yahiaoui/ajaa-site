@@ -26,6 +26,7 @@ export function initDari() {
   const comp = $('#comp'), dari = $('#dari'), bubble = $('.bubble', comp), text = $('p', bubble);
   let base: Mood = 'happy', place = 'home', timer = 0, taps = 0, muted = false;
   const said = new Set<string>();
+  if (location.hostname.endsWith('.netlify.app')) comp.classList.add('raised'); // Netlify pose son badge dans ce coin
 
   // La 3D se charge une fois la page prête, jamais en mode calme ni en économie de données
   let live = false; const wake = async () => { if (live || isCalm() || (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return; live = true; try { (await import('./mascot-live')).bringToLife(instances); } catch { /* pas de WebGL : les images fixes restent */ } };
