@@ -7,7 +7,7 @@ const en: Dict = {
   hero: {
     intro: 'In Béjaïa, autistic adolescents, young adults and adults learn, create and take their place, surrounded by their families and a dedicated team.',
     cta: 'Discover our association',
-    people: { title: '23 people, each in their own measure', text: "Aged 12 and over. Each follows their own programme, at their own pace." }, together: 'With families and the team, a house',
+    people: { title: '{n} people, each in their own measure', text: "{full} with full support, {part} with partial support. Each follows their own programme, at their own pace." }, together: 'With families and the team, a house',
     pieces: {
       blue: { name: 'Autistic people', text: 'The reason AJAA exists. Everything starts with them: their strengths, their rhythms, their choices.' },
       orange: { name: 'The board members', text: 'Parents and volunteers who carry the association, keep it standing and move it forward.' },
@@ -32,7 +32,15 @@ const en: Dict = {
       { word: 'Fulfilment', text: 'Finding out what you love, and having the time to do it.' },
       { word: 'Inclusion', text: 'Having a place in the city, not only in the association.' },
     ],
-    who: { title: 'Who do we support?', text: 'Autistic adolescents, young adults and adults. 23 people aged 12 and over are registered. Each follows a personal programme at their own pace, so attendance is spread across the week.' },
+    today: {
+      title: 'Today, we support {n} people', lead: 'A team of {staff} is by their side. Another {n} people are still waiting for a place.',
+      full: { title: '{n} with full support', listTitle: 'What we do together', items: ['Personal support plan', 'Individual education programme', 'Guidance for parents', 'Sports sessions', 'Outings in the city', 'Taking part in events'] },
+      part: { title: '{n} with partial support', listTitle: 'What we do together', items: ['Personal support plan', 'Guidance for parents'] },
+      wait: { title: '{n} on the waiting list', listTitle: 'What keeps us from opening more places', items: ['High costs: renting our premises and paying salaries', 'Premises that are too small', 'A team that is still too small'] },
+      split: '{boys} boys and {girls} girls', school: '{n} at school', uni: '{n} at university', training: '{n} in vocational training', cta: 'Help open a place',
+      source: 'Each figure stands for one person. The association’s figures as of {date}.',
+    },
+    who: { title: 'Who do we support?', text: 'Autistic adolescents, young adults and adults. Each person follows a personal programme at their own pace, so attendance is spread across the week.' },
     goals: { title: 'Our commitments', items: ["Offer personal support, suited to each person's needs and pace", 'Let every programme evolve with progress', 'Coordinate the person, the psychologist, the educators and the parents', 'Strengthen skills and confidence'] },
     values: { title: 'What we hold dear', items: ['Inclusion', 'Autonomy', 'Respect', 'Collaboration', 'Education', 'Celebrating diversity'] },
     quote: "Let's make difference a strength, and inclusion a reality.",

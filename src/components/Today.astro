@@ -1,0 +1,21 @@
+---
+/** L'association aujourd'hui : une silhouette par personne, à la même échelle d'une ligne à l'autre. Les places en attente sont en contour. */
+import type { Dict } from '../i18n'; import { TODAY as T, PEOPLE } from '../data/today';
+interface Props { t: Dict } const { t } = Astro.props; const d = t.story.today;
+const C = ['#8B86CC', '#EE6FAE', '#86D3A8', '#74B8E8', '#97D66F', '#F37D66', '#7ACFB8', '#F6B13F', '#DD72BA', '#F29D6B', '#9A86CB'];
+const h = (i: number) => (4.4 + 2.6 * (((Math.sin(i * 91.7 + 3) * 43758.5453) % 1) + 1) / 2).toFixed(2);
+const put = (s: string, o: Record<string, number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(o[k]));
+const date = new Intl.DateTimeFormat({ fr: 'fr-FR', en: 'en-GB', ar: 'ar-DZ' }[t.meta.lang as 'fr' | 'en' | 'ar'], { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(T.date)).replace(/^1 (?=[a-zéû]+ \d{4}$)/, '1er ');
+const facts = (g: { school: number; uni: number; training: number }) => ([['uni', g.uni], ['school', g.school], ['training', g.training]] as const).filter(([, n]) => n).map(([k, n]) => put(d[k], { n }));
+const G = [{ k: 'full', g: T.full, w: d.full, facts: facts(T.full), from: 0 }, { k: 'part', g: T.part, w: d.part, facts: facts(T.part), from: 28 }, { k: 'wait', g: T.wait, w: d.wait, facts: [] as string[], from: 60 }] as const;
+---
+<div class="wrap today" id="today" style={`--most:${Math.max(T.full.n, T.part.n, T.wait.n)}`}>
+  <div class="hd"><h2>{put(d.title, { n: PEOPLE })}</h2><p class="lead">{put(d.lead, { n: T.wait.n, staff: T.staff })}</p></div>
+  {G.map(({ k, g, w, facts, from }) => <article class:list={['td', `td-${k}`]}>
+    <div class="td-row" aria-hidden="true">{Array.from({ length: g.n }, (_, i) => <i class="fg" style={`--h:${h(i + from)}${k === 'wait' ? '' : `;--c:${C[(i * 4 + from) % C.length]}`}`}></i>)}</div>
+    <div class="td-t"><h3>{put(w.title, { n: g.n })}</h3>
+      <div><h4>{w.listTitle}</h4><ul>{w.items.map((x) => <li>{x}</li>)}</ul></div>
+      <div class="td-f"><p>{put(d.split, { boys: g.boys, girls: g.girls })}</p>{facts.map((f) => <p>{f}</p>)}{k === 'wait' && <a class="go" href="#support">{d.cta}</a>}</div></div>
+  </article>)}
+  <p class="small">{d.source.replace('{date}', date)}</p>
+</div>

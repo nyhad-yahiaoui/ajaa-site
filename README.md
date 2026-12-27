@@ -9,7 +9,7 @@ Node 22 ou plus récent.
 - `npm install`
 - `npm run dev` : site en local avec rechargement
 - `npm run build` : version finale dans `dist/`
-- `npm test` : 20 tests dans un vrai navigateur (la première fois : `npx playwright install chromium`)
+- `npm test` : 21 tests dans un vrai navigateur (la première fois : `npx playwright install chromium`)
 - `npm run check` : vérification des types
 - `npm run apercu` : trois pages autonomes dans `apercu/`, à ouvrir d’un double-clic ou à envoyer
 
@@ -21,6 +21,7 @@ Node 22 ou plus récent.
 | Les textes | `src/i18n/fr.ts`, `ar.ts`, `en.ts` (mêmes clés dans les trois) |
 | Les activités et leurs photos | `src/data/activities.ts` |
 | Les pièces et couleurs du plan | `src/data/plan.ts` |
+| Les chiffres de l'association (personnes accompagnées, liste d'attente, équipe) | `src/data/today.ts` |
 | Les chiffres du recensement | `src/data/census.ts` |
 | Les couleurs et la typographie | début de `src/styles/global.css` |
 | Les photos | `public/img/` (WebP), dimensions dans `src/data/images.json` |
@@ -47,7 +48,7 @@ Bleu : les personnes autistes. Orange : les membres du bureau. Vert : les interv
 
 ## Les silhouettes
 
-La foule colorée reprend les personnages des calendriers. En haut de page elle se resserre en 23 personnes, puis forme le logo : `src/scripts/crowd.ts` (nombre de personnes : `PEOPLE`). Partout ailleurs, une silhouette est un simple élément `.fg` dans `src/styles/global.css` : `--h` règle sa taille, `--c` sa couleur.
+La foule colorée reprend les personnages des calendriers. En haut de page elle se resserre en autant de silhouettes que de personnes accompagnées, puis forme le logo : `src/scripts/crowd.ts`. Partout ailleurs, une silhouette est un simple élément `.fg` dans `src/styles/global.css` : `--h` règle sa taille, `--c` sa couleur.
 
 ## Accessibilité
 

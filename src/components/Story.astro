@@ -1,5 +1,5 @@
 ---
-import type { Dict } from '../i18n'; interface Props { t: Dict } const { t } = Astro.props; const s = t.story;
+import Today from './Today.astro'; import type { Dict } from '../i18n'; interface Props { t: Dict } const { t } = Astro.props; const s = t.story;
 /** Les silhouettes de l'histoire : hauteur à chaque étape (0 = pas encore là). Deux pères et leurs fils, des familles qui les rejoignent, des enfants qui grandissent. */
 const F: [string, number[]][] = [
   ['#86D3A8', [0, 7.4, 7.4, 7.2, 7.2, 7.2]], ['#F6B13F', [0, 4, 4.6, 7.9, 8, 8]], ['#DD72BA', [0, 0, 7, 6.8, 6.8, 6.8]],
@@ -14,6 +14,7 @@ const F: [string, number[]][] = [
     <div class="tl-stage" aria-hidden="true"><div class="tl-home"></div><div class="figs">{F.map(([c, h]) => <i class="fg" data-h={h.join(',')} style={`--h:${h[0]};--c:${c}`}></i>)}</div></div>
     <ol class="tl-list">{s.timeline.map((e, i) => <li class:list={[i === 0 && 'on']}><p class="tl-d">{e.date}</p><h3>{e.title}</h3><p>{e.text}</p></li>)}</ol>
   </div>
+  <Today t={t} />
   <div class="wrap mission"><h2>{s.missionTitle}</h2><dl>{s.mission.map((m) => <div><dt>{m.word}</dt><dd>{m.text}</dd></div>)}</dl></div>
   <div class="wrap who"><div><h3>{s.who.title}</h3><p>{s.who.text}</p></div><div><h3>{s.goals.title}</h3><ul>{s.goals.items.map((g) => <li>{g}</li>)}</ul></div><div><h3>{s.values.title}</h3><ul>{s.values.items.map((v) => <li>{v}</li>)}</ul></div></div>
   <blockquote class="wrap say"><p>{s.quote}</p></blockquote>

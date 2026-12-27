@@ -7,7 +7,7 @@ const fr = {
   hero: {
     intro: "À Béjaïa, des adolescents, de jeunes adultes et des adultes autistes apprennent, créent et prennent leur place, entourés de leurs familles et d'une équipe.",
     cta: 'Découvrir notre association',
-    people: { title: '23 personnes, chacune à sa mesure', text: "De 12 ans et plus. Chacune suit son propre programme, à son propre rythme." }, together: 'Avec les familles et l’équipe, une maison',
+    people: { title: '{n} personnes, chacune à sa mesure', text: "{full} en accompagnement complet, {part} en accompagnement partiel. Chacune suit son propre programme, à son propre rythme." }, together: 'Avec les familles et l’équipe, une maison',
     pieces: {
       blue: { name: 'Les personnes autistes', text: "La raison d'être de l'AJAA. Tout commence par elles : leurs forces, leurs rythmes, leurs choix." },
       orange: { name: 'Les membres du bureau', text: "Des parents et des bénévoles qui portent l'association, la font tenir debout et la font avancer." },
@@ -32,7 +32,15 @@ const fr = {
       { word: 'Épanouissement', text: 'Découvrir ce que l’on aime, et avoir le temps de le faire.' },
       { word: 'Inclusion', text: "Avoir sa place dans la ville, pas seulement dans l'association." },
     ],
-    who: { title: 'Qui accompagnons-nous ?', text: "Des adolescents, de jeunes adultes et des adultes autistes. 23 personnes de 12 ans et plus sont inscrites. Chacune suit son propre programme, à son propre rythme : les présences sont échelonnées sur la semaine." },
+    today: {
+      title: "Aujourd'hui, {n} personnes accompagnées", lead: "Une équipe de {staff} personnes est à leurs côtés. {n} autres personnes attendent encore une place.",
+      full: { title: '{n} en accompagnement complet', listTitle: 'Ce que nous faisons ensemble', items: ["Projet personnalisé d'intervention", 'Programme éducatif individualisé', 'Guidance parentale', 'Séances de sport', 'Sorties en ville', 'Participation aux événements'] },
+      part: { title: '{n} en accompagnement partiel', listTitle: 'Ce que nous faisons ensemble', items: ["Projet personnalisé d'intervention", 'Guidance parentale'] },
+      wait: { title: "{n} sur la liste d'attente", listTitle: "Ce qui nous empêche d'ouvrir plus de places", items: ['Des charges importantes : location des espaces et salaires', 'Des espaces trop petits', 'Une équipe encore trop peu nombreuse'] },
+      split: '{boys} garçons et {girls} filles', school: '{n} vont à l’école', uni: "{n} vont à l'université", training: '{n} en formation professionnelle', cta: 'Aider à ouvrir une place',
+      source: "Chaque silhouette représente une personne. Chiffres de l'association au {date}.",
+    },
+    who: { title: 'Qui accompagnons-nous ?', text: "Des adolescents, de jeunes adultes et des adultes autistes. Chaque personne suit son propre programme, à son propre rythme : les présences sont échelonnées sur la semaine." },
     goals: { title: 'Nos engagements', items: ['Offrir un accompagnement personnalisé, adapté aux besoins et au rythme de chacun', 'Faire évoluer chaque programme au fil des progrès', "Coordonner la personne, le psychologue, les éducateurs et les parents", 'Renforcer les compétences et la confiance'] },
     values: { title: 'Ce à quoi nous tenons', items: ['Inclusion', 'Autonomie', 'Respect', 'Collaboration', 'Éducation', 'Célébration de la diversité'] },
     quote: "Faisons de la différence une force et de l'inclusion une réalité.",

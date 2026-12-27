@@ -30,7 +30,7 @@ for (const [path, lang, dir] of [['/', 'fr', 'ltr'], ['/ar/', 'ar', 'rtl'], ['/e
     expect(await page.evaluate(() => [innerWidth, document.documentElement.scrollWidth])).toEqual([360, 360]); await c.close();
   });
 }
-test('ouverture : la foule, les 23 personnes, puis la maison et ses trois groupes', async ({ page }) => {
+test('ouverture : la foule, les personnes accompagnées, puis la maison et ses trois groupes', async ({ page }) => {
   await page.goto('/'); await expect(page.locator('.c0 h1')).toBeVisible(); await expect(page.locator('.c1')).toBeHidden();
   const to = (f: number) => page.evaluate((f) => { const o = document.querySelector<HTMLElement>('.opening')!; scrollTo({ top: (o.offsetHeight - innerHeight) * f, behavior: 'instant' }); }, f);
   await to(0.4); await expect(page.locator('.c1 h2')).toBeVisible(); await expect(page.locator('.c0')).toBeHidden();
@@ -40,6 +40,9 @@ test('ouverture : la foule, les 23 personnes, puis la maison et ses trois groupe
 });
 test('le site parle de la maison, pas d’architecture ni de mémoire', async ({ page }) => {
   for (const [p, re] of [['/', /architect|axonom|mémoire de|m²|relevé/i], ['/en/', /architect|axonom|thesis|m²|surveyed/i], ['/ar/', /العمارة والر|أكسونومتري|المذكّرة|م²/]] as const) { await page.goto(p); expect(await page.evaluate(() => document.body.textContent!.replace(/\{.*\}/gs, ''))).not.toMatch(re); }
+});
+test('aujourd’hui : une silhouette par personne, dans les trois langues', async ({ page }) => {
+  for (const p of ['/', '/ar/', '/en/']) { await page.goto(p); const n = page.locator('.td-row'); for (const [i, c] of [28, 28, 37].entries()) await expect(n.nth(i).locator('.fg')).toHaveCount(c); await expect(page.locator('#today h2')).toContainText('56'); await expect(page.locator('#today .lead')).toContainText('15'); await expect(page.locator('#today .lead')).toContainText('37'); expect(await page.locator('main').textContent()).not.toMatch(/\{\w+\}/); }
 });
 test('changer de langue garde la place', async ({ page }) => {
   await page.goto('/#support'); await expect(page.locator('body')).toHaveAttribute('data-place', 'support');
