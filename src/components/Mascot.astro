@@ -1,6 +1,6 @@
 ---
 /** Le petit guide : une maison au trait d'encre, avec l'encoche d'une pièce de puzzle. La couleur déborde un peu du trait, comme sur une impression. Il n'apparaît que lorsqu'il sert : dans la maison, après un envoi, sur une page introuvable. */
-interface Props { pose?: 'walk' | 'wave' | 'lost'; class?: string; box?: [number, number, number, number] }
+interface Props { pose?: 'walk' | 'wave' | 'lost' | 'calm'; class?: string; box?: [number, number, number, number] }
 const { pose = 'walk', class: c, box } = Astro.props;
 ---
 <svg class:list={['guide', c]} data-pose={pose} x={box?.[0]} y={box?.[1]} width={box?.[2]} height={box?.[3]} viewBox="0 0 150 176" aria-hidden="true">
@@ -13,5 +13,5 @@ const { pose = 'walk', class: c, box } = Astro.props;
     <path stroke-width="2.600" d="M43 112l8 8M43 103l17 17M44 94l12 12" opacity=".55" />
     {pose === 'lost' ? <path stroke-width="4" d="M66 88c5-4 11-4 16-1" /> : <path stroke-width="4" d="M63 82c4 6 13 7 19 0" />}
     <path stroke-width="3.400" d={pose === 'lost' ? 'M52 55c3-3 7-4 10-2M82 51c4-1 7 0 9 3' : 'M54 54c2-2 5-3 8-2M82 52c3-1 6 0 8 2'} /></g>
-  <g class="g-eyes" fill="#16244F"><ellipse cx="59" cy="67" rx="4.300" ry="5.600" /><ellipse cx="86" cy="66" rx="4.300" ry="5.600" /></g>
+  {pose === 'calm' ? <path d="M53 66c3 5 9 5 12 0M80 65c3 5 9 5 12 0" fill="none" stroke="#16244F" stroke-width="3.6" stroke-linecap="round" /> : <g class="g-eyes" fill="#16244F"><ellipse cx="59" cy="67" rx="4.300" ry="5.600" /><ellipse cx="86" cy="66" rx="4.300" ry="5.600" /></g>}
 </svg>

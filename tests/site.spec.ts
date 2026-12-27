@@ -77,10 +77,20 @@ test('Sans WebGL, la maison reste explorable', async ({ page }) => {
 test('Chaque activité s’ouvre sur ses propres photos', async ({ page }) => {
   await page.goto('/maison/'); for (const b of await page.locator('[data-open]').all()) { const id = await b.getAttribute('data-open'); await b.click(); await expect(page.locator('#box h3')).toBeVisible(); const n = await page.locator('#box img').evaluateAll(async (l) => { for (const i of l as HTMLImageElement[]) { i.loading = 'eager'; await i.decode(); } return l.length; }); if (id !== 'care') expect(n, id!).toBeGreaterThan(0); await page.locator('.box-x').click(); await expect(page.locator('#box')).toBeHidden(); }
 });
+test('Les scènes du guide jouent à l’écran et s’arrêtent en mode calme', async ({ page }) => {
+  for (const [p, n] of [['', 1], ['association/', 2], ['maison/', 1], ['communaute/', 1], ['soutenir/', 4]] as const) { await page.goto('/' + p); await expect(page.locator('[data-skit]'), p).toHaveCount(n); }
+  await page.goto('/soutenir/'); const k = page.locator('[data-skit=volunteer]'); await k.scrollIntoViewIfNeeded(); await expect(k).toHaveAttribute('data-state', 'play'); await page.waitForTimeout(900); await expect(k.locator('.can')).toHaveAttribute('transform', /./);
+  await page.locator('.calm-btn').click(); await expect(k).toHaveAttribute('data-state', 'still'); expect(await k.locator('.world').evaluate((e) => getComputedStyle(e).opacity)).toBe('1'); expect(['', 'matrix(1,0,0,1,0,0)']).toContain((await k.locator('.grow-p').getAttribute('transform')) ?? '');
+});
+test('Aucune photo d’activité hors de sa catégorie', async ({ page }) => {
+  const inside = await (async () => { await page.goto('/maison/'); return page.locator('.act-all img').evaluateAll((l) => l.map((i) => i.getAttribute('src')!)); })(); expect(inside.length).toBeGreaterThan(20);
+  const rooms = ['poterie', 'ordi', 'sens-jour', 'sens-lumieres'].map((n) => `/img/${n}.webp`); // photos de pièces, montrées aussi dans leur pièce
+  for (const p of PAGES) { await page.goto('/' + p); const loose = await page.locator('main img').evaluateAll((l) => l.filter((i) => !i.closest('.act-all')).map((i) => i.getAttribute('src')!)); expect(loose.filter((s) => inside.includes(s) && !rooms.includes(s)), p).toEqual([]); }
+});
 test('Lumières et activités', async ({ page }) => {
   await page.goto('/maison/'); await page.locator('[data-light="1"]').click(); await expect(page.locator('#light')).toHaveClass(/night/); const n = await page.locator('.mosaic > li:visible').count(); for (const b of await page.locator('[data-filter]:not([data-filter=all])').all()) { await b.click(); const k = await page.locator('.mosaic > li:visible').count(); expect(k).toBeGreaterThan(0); expect(k).toBeLessThan(n); }
   await page.locator('[data-filter=all]').click(); await expect(page.locator('.mosaic > li:visible')).toHaveCount(n); await page.locator('[data-open=painting]').click(); await page.locator('#box [data-goto=pottery]').click(); await expect(page.locator('#box')).toBeHidden(); await expect(page.locator('#r-pottery')).toBeVisible();
-  await page.goto('/'); await page.locator('[data-do=garden]').click(); await expect(page.locator('[data-shot=garden]')).toHaveClass(/on/); await expect(page.locator('[data-shot].on')).toHaveCount(1);
+  await page.goto('/'); await page.locator('[data-open=garden]').click(); await expect(page.locator('#box img')).toHaveCount(3); await page.locator('.box-x').click(); await page.locator('[data-open=painting]').click(); await page.locator('#box [data-goto=pottery]').click(); await expect(page).toHaveURL(/maison\/#pottery/); await expect(page.locator('#r-pottery')).toBeVisible();
 });
 test('Comprendre : profil sensoriel, pièce à régler, chiffres', async ({ page }) => {
   await page.goto('/ar/comprendre/'); const d = () => page.locator('#blob').getAttribute('d'); const a = await d(); await page.locator('#s-sight').focus(); await page.keyboard.press('Home'); expect(await d()).not.toBe(a); await page.locator('#shuffle').click(); await page.waitForTimeout(800);

@@ -1,5 +1,5 @@
 ---
-import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import Pic from '../../components/Pic.astro'; import Next from '../../components/Next.astro';
+import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import Skit from '../../components/Skit.astro'; import Next from '../../components/Next.astro';
 import { DICT, langPaths, type Lang } from '../../i18n'; import { LOGO_PATHS } from '../../data/logo'; import { SHOW_PLACEHOLDERS } from '../../data/site';
 export const getStaticPaths = langPaths; const { lang } = Astro.props as { lang: Lang }; const t = DICT[lang]; const c = t.community;
 const VB = { blue: '221 8 381 410', green: '8 277 530 327', orange: '437 194 385 412' }; const Joint = 'M0 0h120v.5H79c-10 0-11 5-7 12a18 18 0 1 1-24 0c4-7 3-12-7-12H0z';
@@ -8,7 +8,7 @@ const VB = { blue: '221 8 381 410', green: '8 277 530 327', orange: '437 194 385
   <Head title={c.title} lead={t.x.heads.communaute} class="head-tall" />
   <section class="kin k-blue"><div class="kin-bg"><svg class="kin-pc" viewBox={VB.blue} aria-hidden="true"><path d={LOGO_PATHS.blue} /></svg></div><div class="wrap"><div class="kin-tx"><h2>{c.blue.title}</h2><p class="big">{c.blue.text}</p><blockquote><p>{c.blue.family.q}</p><cite>{c.blue.family.a}</cite></blockquote></div>
     <div class="love"><h3>{t.x.passions}</h3><p>{c.blue.passions.map((p, i) => <><span>{p}</span>{i < c.blue.passions.length - 1 ? (lang === 'ar' ? '، ' : ', ') : '.'}</>)}</p><p class="note">{c.blue.quote}</p></div></div><svg class="joint" viewBox="0 0 120 46" aria-hidden="true"><path d={Joint} /></svg></section>
-  <section class="kin k-orange"><div class="kin-bg"><svg class="kin-pc" viewBox={VB.orange} aria-hidden="true"><path d={LOGO_PATHS.orange} /></svg></div><div class="wrap"><div class="kin-tx"><h2>{c.orange.title}</h2><p class="big">{c.orange.text}</p>{SHOW_PLACEHOLDERS && <p class="todo">{c.orange.todo}</p>}</div><figure class="paint"><Pic name="logo-peint" alt={c.photoAlt} /></figure></div><svg class="joint" viewBox="0 0 120 46" aria-hidden="true"><path d={Joint} /></svg></section>
+  <section class="kin k-orange"><div class="kin-bg"><svg class="kin-pc" viewBox={VB.orange} aria-hidden="true"><path d={LOGO_PATHS.orange} /></svg></div><div class="wrap"><div class="kin-tx"><h2>{c.orange.title}</h2><p class="big">{c.orange.text}</p>{SHOW_PLACEHOLDERS && <p class="todo">{c.orange.todo}</p>}</div><Skit id="door" /></div><svg class="joint" viewBox="0 0 120 46" aria-hidden="true"><path d={Joint} /></svg></section>
   <section class="kin k-green"><div class="kin-bg"><svg class="kin-pc" viewBox={VB.green} aria-hidden="true"><path d={LOGO_PATHS.green} /></svg></div><div class="wrap"><div class="kin-tx"><h2>{c.green.title}</h2><p class="big">{c.green.text}</p></div><div class="voices"><h3>{t.x.voices}</h3>{c.green.quotes.map((q) => <blockquote><p>{q.q}</p><cite>{q.a}</cite></blockquote>)}</div></div></section>
   <p class="wrap privacy">{c.privacy}</p>
   <Next t={t} to="comprendre" />

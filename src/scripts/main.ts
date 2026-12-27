@@ -19,14 +19,15 @@ const axo = document.querySelector<SVGSVGElement>('svg.axo');
 if (axo) import('./house').then((m) => m.initHouse(axo));
 if (page === 'home') {
   import('./tale').then((m) => m.initTale());
-  const B = $$('[data-do]'), F = $$('[data-shot]'); const show = (b: HTMLElement) => { press(B, b); F.forEach((f) => f.classList.toggle('on', f.dataset.shot === b.dataset.do)); };
-  B.forEach((b) => { b.addEventListener('click', () => show(b)); b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(b); }); });
 }
-if (page === 'maison') {
+if (document.querySelector('#box')) {
   import('./box').then((m) => { m.initBox(); $$('[data-open]').forEach((b) => b.addEventListener('click', () => m.openActivity(b.dataset.open!))); });
-  const L = $$('[data-light]'); L.forEach((b) => b.addEventListener('click', () => { press(L, b); $('#light').classList.toggle('night', b.dataset.light === '1'); }));
   const F = $$('[data-filter]'); F.forEach((b) => b.addEventListener('click', () => { press(F, b); const f = b.dataset.filter!; $$('.mosaic > li').forEach((l) => { l.hidden = f !== 'all' && !l.dataset.programs!.split(' ').includes(f); }); }));
 }
+if (page === 'maison') {
+  const L = $$('[data-light]'); L.forEach((b) => b.addEventListener('click', () => { press(L, b); $('#light').classList.toggle('night', b.dataset.light === '1'); }));
+}
+if (document.querySelector('[data-skit]')) import('./skits').then((m) => m.initSkits());
 if (page === 'comprendre') import('./senses').then((m) => m.initSenses());
 if (document.querySelector('#grow')) {
   const T = json('ui-grow'), B = $$('.calb'), go = $<HTMLButtonElement>('#grow-order'), out = $('.grow-state'); const chosen = () => B.filter((b) => b.getAttribute('aria-pressed') === 'true');
