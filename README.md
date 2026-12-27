@@ -1,6 +1,6 @@
 # AJAA, la maison numérique
 
-Site de l'**Association des Jeunes et Adultes Autistes (AJAA)**, Béjaïa. Français (par défaut), arabe (RTL) et anglais.
+Site de l'**Association Jeunes et Adultes Autistes (AJAA)**, Béjaïa. Français (par défaut), arabe (RTL) et anglais.
 
 ## Démarrer
 

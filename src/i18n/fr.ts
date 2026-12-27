@@ -1,7 +1,7 @@
 /** Contenu français : langue de référence. ar.ts et en.ts doivent garder la même structure (vérifiée par TypeScript). */
 const fr = {
-  meta: { lang: 'fr', dir: 'ltr' as 'ltr' | 'rtl', label: 'Français', title: 'AJAA, Association Jeunes et Adultes Autistes, Béjaïa', description: "L'Association des Jeunes et Adultes Autistes (AJAA) accompagne à Béjaïa des adolescents, de jeunes adultes et des adultes autistes. Visitez notre maison, nos espaces et nos activités.", skip: 'Aller au contenu' },
-  official: 'Association des Jeunes et Adultes Autistes (AJAA)',
+  meta: { lang: 'fr', dir: 'ltr' as 'ltr' | 'rtl', label: 'Français', title: 'AJAA, Association Jeunes et Adultes Autistes, Béjaïa', description: "L'Association Jeunes et Adultes Autistes (AJAA) accompagne à Béjaïa des adolescents, de jeunes adultes et des adultes autistes. Visitez notre maison, nos espaces et nos activités.", skip: 'Aller au contenu' },
+  official: 'Association Jeunes et Adultes Autistes (AJAA)',
   nav: { story: 'Qui sommes-nous', spaces: 'Notre maison', activities: 'Activités', community: 'Communauté', autism: "Comprendre l'autisme", support: 'Nous soutenir', contact: 'Contact', menu: 'Menu', close: 'Fermer', home: 'Accueil', lang: 'Langue', calm: 'Mode calme', calmOn: 'Mode calme activé : les animations sont arrêtées.', calmOff: 'Mode calme désactivé.' },
   hero: {
     intro: "À Béjaïa, des adolescents, de jeunes adultes et des adultes autistes apprennent, créent et prennent leur place, entourés de leurs familles et d'une équipe.",
@@ -22,6 +22,7 @@ const fr = {
       { date: 'Juin 2010', title: "L'APCEA voit le jour", text: "Autour de Fattah Haddad, son président, et d'Ahcene Yahia Cherif et de son épouse, des familles de Béjaïa s'organisent." },
       { date: '2013', title: 'Les familles s’engagent', text: "Ces familles participent à la création de l'association ANAA, qui a aujourd'hui un bureau à Béjaïa." },
       { date: 'Janvier 2020', title: "Naissance de l'AJAA", text: "Les enfants ont grandi. L'association, agréée le 30 janvier 2020, se consacre aux adolescents et aux adultes de la wilaya de Béjaïa." },
+      { date: 'Août 2021', title: 'Accompagner à l’école', text: "L'ANAA et l'université Abderrahmane Mira de Béjaïa forment des accompagnants de vie scolaire." },
       { date: '2024', title: 'La maison de Tala Merkha', text: "Après plusieurs déménagements, l'AJAA s'installe dans deux appartements voisins, reliés par une porte ouverte entre eux." },
       { date: "Aujourd'hui", title: 'Deux lieux, une famille', text: 'La Cellule accompagne les adolescents, La Maison accueille les jeunes et les adultes.' },
     ],

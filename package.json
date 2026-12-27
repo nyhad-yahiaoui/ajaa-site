@@ -1,7 +1,7 @@
 {
   "name": "ajaa-site",
   "version": "1.0.0",
-  "description": "Site de l'Association des Jeunes et Adultes Autistes (AJAA), Béjaïa",
+  "description": "Site de l'Association Jeunes et Adultes Autistes (AJAA), Béjaïa",
   "scripts": {
     "dev": "astro dev",
     "check": "astro check",

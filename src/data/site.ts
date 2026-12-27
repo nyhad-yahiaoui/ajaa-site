@@ -2,7 +2,7 @@
 export const SITE = {
   /** Netlify fournit l'adresse réelle du site ; sinon, celle-ci. */
   url: (import.meta.env.URL as string | undefined) || 'https://ajaa-autistes.com',
-  name: 'Association des Jeunes et Adultes Autistes',
+  name: 'Association Jeunes et Adultes Autistes',
   short: 'AJAA',
   email: 'aja.autiste.bejaia@gmail.com',
   /** Reçoit les questions du formulaire (jamais affichée) : lien de secours si l'envoi échoue. Les alertes se règlent dans Netlify. */
