@@ -30,6 +30,7 @@ const ui = { form: f, email: SITE.formEmail, topic: x.topic, order: x.order, msg
       <p><strong>{t.spaces.maison.name}</strong>{t.spaces.maison.address}<a href={tel(SITE.phones.maison)} dir="ltr">{SITE.phones.maison}</a></p>
       <p><strong>{t.spaces.cellule.name}</strong>{t.spaces.cellule.address}<a href={tel(SITE.phones.cellule)} dir="ltr">{SITE.phones.cellule}</a></p>
       <p><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SITE.mapQuery)}`} target="_blank" rel="noopener">{c.map}</a></p>
+      <p id="siege"><strong>{x.office.name}</strong>{x.office.address}<a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SITE.officeQuery)}`} target="_blank" rel="noopener" aria-label={`${c.map} (${x.office.name})`}>{c.map}</a></p>
       <h2>{c.hours}</h2><p>{c.hoursText.map((h) => <span>{h}</span>)}</p>
       <h2>{c.asso}</h2><p><a href={tel(SITE.phones.association)} dir="ltr">{SITE.phones.association}</a><a href={`https://wa.me/${SITE.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener">WhatsApp <bdi dir="ltr">{SITE.whatsapp}</bdi></a><a href={`mailto:${SITE.email}`} dir="ltr">{SITE.email}</a><a href={SITE.facebook} target="_blank" rel="noopener">{c.follow}</a></p>
     </address>

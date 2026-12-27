@@ -134,3 +134,4 @@ test('Le merci suit la demande : commande, don ou message', async ({ page }) => 
     await page.goto(b + 'contact/?sujet=donate'); await send('Je souhaite faire un don.'); await expect(h).toHaveText(don);
   }
 });
+test('Le siège figure parmi les adresses', async ({ page }) => { for (const [u, a] of [['/contact/', 'Stade scolaire Naceria'], ['/en/contact/', 'Stade scolaire Naceria'], ['/ar/contact/', 'الناصرية']]) { await page.goto(u); await expect(page.locator('#siege')).toContainText(a); await expect(page.locator('#siege a')).toHaveAttribute('href', /Naceria/); } });

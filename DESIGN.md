@@ -8,7 +8,7 @@
 L'accueil s'ouvre sur le nom de l'association, puis explique le logo : une maison en trois pièces, une couleur par groupe. Le logo donne une règle plutôt qu'un décor : **un bord qui porte un tenon, un autre qui l'attend**. On la retrouve dans la barre de navigation, les boutons (deux pièces qui se joignent au survol) et le passage entre les trois groupes. Ailleurs, rien.
 
 ## Système
-- **Couleurs** : encre `#16244F` (texte, actions), papier `#F9F6EF`. Bleu, orange et vert officiels : **uniquement** pour les trois groupes et le logo. Champs : bleu doux, pêche, sauge, lilas, sable, un seul à la fois à l'écran.
+- **Couleurs** : encre `#16244F` (texte, actions), fond bleu pastel très clair `#EDF4FC`. Bleu, orange et vert officiels : **uniquement** pour les trois groupes et le logo. Champs : bleu doux, pêche, sauge, lilas, sable, un seul à la fois à l'écran.
 - **Caractères** : Young Serif (titres), Atkinson Hyperlegible Next (texte, dessinée pour la lisibilité), El Messiri et IBM Plex Sans Arabic pour l'arabe. Échelle : 16, 18, 22, 28, 40, 60, 84 px. Lignes de 65 caractères au plus.
 - **Grille** : 12 colonnes, 1320 px, gouttière de 16 à 32 px. Espaces : 8, 12, 20, 32, 52, 84, 136.
 - **Rayons** : les photos rectangulaires ont des coins presque droits (3 px) ; seules les pièces, et ce qui se touche, sont rondes.

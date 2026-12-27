@@ -1,8 +1,8 @@
 /* ---------- Fondations ---------- */
 :root{
-  --ink:#1C2A56;--ink-2:#4B567E;--paper:#F9F6EF;--white:#FFFEFB;--line:#16244F2e;
+  --ink:#1C2A56;--ink-2:#4B567E;--paper:#EDF4FC;--white:#FFFFFF;--line:#16244F2e;
   --blue:#3557A0;--orange:#F1904D;--green:#51B566;
-  --sky:#DDE8F5;--peach:#F9DFC9;--sage:#D8E8D5;--lilac:#E2D9F3;--sand:#EFE8DA;
+  --sky:#D2E2F6;--peach:#F9DFC9;--sage:#D8E8D5;--lilac:#E2D9F3;--sand:#FBFDFF;
   --serif:'Young Serif','El Messiri Variable',Georgia,serif;--sans:'Atkinson Hyperlegible Next Variable','IBM Plex Sans Arabic',system-ui,sans-serif;
   --s1:.5rem;--s2:.75rem;--s3:1.25rem;--s4:2rem;--s5:3.25rem;--s6:5.25rem;--s7:clamp(5.25rem,10vw,9rem);
   --t1:clamp(2.6rem,1.3rem + 4.6vw,5.25rem);--t2:clamp(2.1rem,1.35rem + 2.6vw,3.75rem);--t3:clamp(1.45rem,1.2rem + .9vw,1.9rem);--big:clamp(1.2rem,1.08rem + .5vw,1.45rem);

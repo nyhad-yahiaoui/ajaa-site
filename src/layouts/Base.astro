@@ -14,7 +14,7 @@ const { lang, page, bg } = Astro.props; const t = DICT[lang]; const p = page ===
 const title = page === 'home' ? t.meta.title : page === 'lost' ? t.x.lost.title : `${t.x.titles[page]} · AJAA`;
 const desc = page === 'home' || page === 'lost' ? t.meta.description : { association: t.x.heads.association, maison: t.x.home.houseP, communaute: t.x.heads.communaute, comprendre: t.autism.lead, soutenir: t.x.home.missP, contact: t.x.heads.contact }[page];
 const abs = (l: Lang) => new URL(pathFor(l, p), SITE.url).href;
-const ld = { '@context': 'https://schema.org', '@type': 'NGO', name: SITE.name, alternateName: 'AJAA', url: SITE.url, email: SITE.email, telephone: '+21330198776', foundingDate: '2020-01-30', areaServed: 'Béjaïa', address: { '@type': 'PostalAddress', streetAddress: 'Tala Merkha', addressLocality: 'Béjaïa', addressCountry: 'DZ' }, sameAs: [SITE.facebook] };
+const ld = { '@context': 'https://schema.org', '@type': 'NGO', name: SITE.name, alternateName: 'AJAA', url: SITE.url, email: SITE.email, telephone: '+21330198776', foundingDate: '2020-01-30', areaServed: 'Béjaïa', address: { '@type': 'PostalAddress', streetAddress: 'Stade scolaire Naceria', addressLocality: 'Béjaïa', addressCountry: 'DZ' }, sameAs: [SITE.facebook] };
 const ui = { calmOn: t.nav.calmOn, calmOff: t.nav.calmOff, close: t.nav.close, menu: t.nav.menu };
 ---
 <!doctype html>
@@ -23,7 +23,7 @@ const ui = { calmOn: t.nav.calmOn, calmOff: t.nav.calmOff, close: t.nav.close, m
     <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title><meta name="description" content={desc} />
     {page === 'lost' ? <meta name="robots" content="noindex" /> : <><link rel="canonical" href={abs(lang)} />{LANGS.map((l) => <link rel="alternate" hreflang={l} href={abs(l)} />)}<link rel="alternate" hreflang="x-default" href={abs('fr')} /></>}
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" /><meta name="theme-color" content="#F9F6EF" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" /><meta name="theme-color" content="#EDF4FC" />
     <meta property="og:type" content="website" /><meta property="og:title" content={title} /><meta property="og:description" content={desc} /><meta property="og:url" content={abs(lang)} /><meta property="og:image" content={`${SITE.url}/og.png`} /><meta property="og:locale" content={{ fr: 'fr_DZ', ar: 'ar_DZ', en: 'en_GB' }[lang]} /><meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
     <script is:inline define:vars={{ page, base: pathFor(lang) }}>
