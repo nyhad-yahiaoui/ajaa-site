@@ -1,5 +1,5 @@
 ---
-import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import Btn from '../../components/Btn.astro'; import Mascot from '../../components/Mascot.astro';
+import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import Btn from '../../components/Btn.astro'; import Plant from '../../components/Plant.astro'; import Skit from '../../components/Skit.astro'; import Mascot from '../../components/Mascot.astro';
 import { DICT, langPaths, type Lang } from '../../i18n'; import { SITE, tel } from '../../data/site'; import { CALENDRIERS } from '../../data/calendars';
 export const getStaticPaths = langPaths; const { lang } = Astro.props as { lang: Lang }; const t = DICT[lang]; const c = t.contact, f = c.form, x = t.x;
 const subs = [['info', f.subjects.info], ['accompagnement', f.subjects.support], ['visite', f.subjects.visit], ...Object.entries(t.support.ways).map(([k, w]) => [k, w.subject])];
@@ -19,7 +19,12 @@ const ui = { form: f, email: SITE.formEmail, topic: x.topic, order: x.order, msg
       <div class="full send"><Btn type="submit" icon="send">{f.send}</Btn><p class="note">{f.privacy}</p></div>
       <div class="full form-msg" role="status"></div>
     </form>
-    <div class="sent" id="sent" hidden tabindex="-1"><Mascot pose="wave" /><div><h2>{x.sent}</h2><p>{f.ok}</p><button type="button" class="ln" id="again">{x.again}</button></div></div>
+    <div class="sent" id="sent" hidden tabindex="-1" data-kind="message">
+      <div class="sent-art" data-for="message" aria-hidden="true"><Mascot pose="wave" /></div><div class="sent-art pousse" data-for="order" data-n="0" aria-hidden="true" hidden><Plant /></div><div class="sent-art" data-for="donate" hidden><Skit id="donate" /></div>
+      <div><div data-for="message"><h2>{x.sent}</h2><p>{f.ok}</p></div>
+        <div data-for="order" hidden><h2>{x.thanks.order}</h2><p>{x.thanks.chosen}</p><ul id="sent-cals"></ul><ol>{t.support.grow.steps.slice(1).map((q) => <li>{q}</li>)}</ol></div>
+        <div data-for="donate" hidden><h2>{x.thanks.donate}</h2><p>{x.thanks.donateP}</p></div>
+        <button type="button" class="ln" id="again">{x.again}</button></div></div>
     <address>
       <h2>{x.places}</h2>
       <p><strong>{t.spaces.maison.name}</strong>{t.spaces.maison.address}<a href={tel(SITE.phones.maison)} dir="ltr">{SITE.phones.maison}</a></p>

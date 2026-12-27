@@ -124,3 +124,13 @@ for (const [w, h] of [[390, 664], [820, 1180], [1440, 800]]) test(`En défilant,
     expect(hits, u).toEqual([]);
   }
 });
+test('Le merci suit la demande : commande, don ou message', async ({ page }) => {
+  await page.route('**/', (r) => (r.request().method() === 'POST' ? r.fulfill({ status: 200 }) : r.continue()));
+  const send = async (msg?: string) => { await expect(page.locator('#form')).toHaveAttribute('data-ready', ''); await page.locator('#f-name').fill('Test'); await page.locator('#f-email').fill('test@example.com'); if (msg) await page.locator('#f-message').fill(msg); await page.locator('#form [type=submit]').click(); await expect(page.locator('#sent')).toBeVisible(); };
+  for (const [b, order, don, plain] of [['/', 'Merci pour votre commande !', 'Merci pour votre soutien !', 'Merci, votre message est parti.'], ['/en/', 'Thank you for your order!', 'Thank you for your support!', 'Thank you, your message is on its way.'], ['/ar/', 'شكرًا على طلبكم!', 'شكرًا على دعمكم!', 'شكرًا، لقد أُرسلت رسالتكم.']]) {
+    await page.goto(b + 'soutenir/'); const C = page.locator('.calb'); await C.nth(0).click(); await C.nth(2).click(); const names = await C.evaluateAll((l) => [l[0], l[2]].map((x) => (x as HTMLElement).dataset.cal!)); await page.locator('#grow-order').click(); await page.waitForURL('**/contact/**'); await expect(page.locator('#f-message')).toHaveValue(new RegExp(names[1]));
+    const h = page.locator('#sent h2').filter({ visible: true }); await send(); await expect(h).toHaveText(order); await expect(page.locator('#sent-cals li')).toHaveText(names); await expect(page.locator('#sent .pousse')).toHaveAttribute('data-n', '2');
+    await page.locator('#again').click(); await send('Bonjour, une question.'); await expect(h).toHaveText(plain);
+    await page.goto(b + 'contact/?sujet=donate'); await send('Je souhaite faire un don.'); await expect(h).toHaveText(don);
+  }
+});
