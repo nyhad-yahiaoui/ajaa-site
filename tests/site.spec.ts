@@ -109,8 +109,8 @@ test('mode calme : mémorisé, sans animation', async ({ page }) => {
 test('réglage système « moins d’animations » respecté', async ({ browser }) => {
   const c = await browser.newContext({ reducedMotion: 'reduce', baseURL: 'http://localhost:4321' }); const page = await c.newPage(); await page.goto('/'); await expect(page.locator('.hero-text')).toBeVisible(); await expect(page.locator('html')).not.toHaveClass(/intro/); await c.close();
 });
-test('calendriers : commande complète', async ({ page }) => {
-  await quiet(page); await page.goto('/#support'); const g = page.locator('#grow'); await expect(page.locator('.calb img')).toHaveCount(3);
+test('calendriers : fermés au public, ou commande complète', async ({ page }) => {
+  await quiet(page); await page.goto('/#support'); const g = page.locator('#grow'); if (!process.env.BOUTIQUE) { await expect(g).toHaveCount(0); return; } await expect(page.locator('.calb img')).toHaveCount(3);
   const go = page.locator('#grow-order'); await expect(go).toBeDisabled(); const b = page.locator('.calb'); await b.nth(0).click(); await b.nth(2).click(); await expect(g).toHaveAttribute('data-n', '2'); await go.click();
   await expect(page.locator('#f-subject')).toHaveValue('Calendrier 2027'); await expect(page.locator('#f-message')).toHaveValue(/- Calendrier mural A4\n- Calendrier de bureau A5/); await expect(page.locator('#f-name')).toBeFocused();
   await b.nth(0).click(); await go.click(); await expect(page.locator('#f-message')).not.toHaveValue(/mural A4/);

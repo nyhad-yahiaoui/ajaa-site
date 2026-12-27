@@ -34,7 +34,7 @@ Les informations absentes des sources sont affichées dans un cadre en pointill�
 
 ### Vente des calendriers : « Aidez-nous à grandir »
 
-La section est ouverte. Les commandes arrivent par le formulaire de contact. Noms, prix (en dinars) et couvertures : `src/data/calendars.ts` ; tant qu'un prix vaut `null`, le site affiche « Prix sur demande ». Pour retirer la section, y passer `VENTE_OUVERTE` à `false`.
+La section est prête mais fermée. Pour la voir : `BOUTIQUE=1 npm run dev`. Pour l'ouvrir : passer `VENTE_OUVERTE` à `true` dans `src/data/calendars.ts`. Les commandes arrivent par le formulaire de contact. Noms, prix (en dinars) et couvertures sont dans le même fichier ; tant qu'un prix vaut `null`, le site affiche « Prix sur demande ».
 
 La commande arrive comme un message du formulaire de contact. L'association répond avec les coordonnées de paiement, puis envoie le PDF par e-mail. **Ne déposez jamais les PDF dans `public/`** : tout le monde pourrait les télécharger sans payer.
 
