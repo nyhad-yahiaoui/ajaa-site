@@ -94,7 +94,7 @@ test('contact : erreurs, envoi, secours par e-mail', async ({ page }) => {
   const fill = async () => { await page.fill('#f-name', 'Personne Test'); await page.fill('#f-email', 'test@example.org'); await page.fill('#f-message', 'Bonjour, ceci est un essai.'); };
   let body = ''; let code = 200; await page.route('**/', (r) => { if (r.request().method() !== 'POST') return r.continue(); body = r.request().postData() ?? ''; return r.fulfill({ status: code, body: 'ok' }); });
   await fill(); await send.click(); await expect(page.locator('.form-msg')).not.toBeEmpty(); expect(body).toContain('form-name=contact'); await expect(page.locator('#f-name')).toHaveValue('');
-  code = 500; await fill(); await send.click(); await expect(page.locator('.form-msg a')).toHaveAttribute('href', /^mailto:aja\.autiste\.bejaia@gmail\.com\?subject=/);
+  code = 500; await fill(); await send.click(); await expect(page.locator('.form-msg a')).toHaveAttribute('href', /^mailto:ajaabejaia\.contact@gmail\.com\?subject=/);
 });
 test('mode calme : mémorisé, sans animation', async ({ page }) => {
   await quiet(page); await page.goto('/'); await page.locator('.calm-btn').click(); await expect(page.locator('html')).toHaveClass(/calm/); await page.reload(); await expect(page.locator('html')).toHaveClass(/calm/); await expect(page.locator('#tl')).toHaveClass(/stack/); await page.locator('.calm-btn').click(); await expect(page.locator('html')).not.toHaveClass(/(^| )calm/); expect(errors).toEqual([]);
