@@ -109,3 +109,16 @@ test('Formulaire : erreurs, succès, secours par e-mail', async ({ page }) => {
 test('Page introuvable et anciennes adresses', async ({ page }) => { await page.goto('/404.html'); await expect(page.locator('h1')).toBeVisible(); await expect(page.locator('.guide')).toBeVisible(); await page.goto('/#contact'); await expect(page).toHaveURL(/\/contact\/$/); await page.goto('/ar/#grow'); await expect(page).toHaveURL(/\/ar\/soutenir\/#calendriers$/); });
 test('Clavier : lien d’évitement et contour visible', async ({ page }) => { await page.goto('/association/'); await page.keyboard.press('Tab'); await expect(page.locator('.skip')).toBeFocused(); await page.keyboard.press('Enter'); await expect(page.locator('main')).toBeFocused(); await page.locator('.brand').focus(); await page.keyboard.press('Tab'); expect(await page.evaluate(() => getComputedStyle(document.activeElement!).outlineStyle)).toBe('solid'); });
 test('Le logo garde ses tracés et ses proportions', async ({ page }) => { await page.goto('/'); const r = await page.locator('.brand svg, .house').evaluateAll((s) => s.map((x) => { const b = x.getBoundingClientRect(); return b.width / b.height; })); for (const q of r) expect(q).toBeCloseTo(830 / 613, 1); });
+for (const [w, h] of [[390, 664], [820, 1180], [1440, 800]]) test(`En défilant, aucun dessin ne passe sur un texte (${w} × ${h})`, async ({ page }) => {
+  await page.setViewportSize({ width: w, height: h });
+  for (const u of ['/', '/ar/', '/association/', '/ar/association/', '/maison/', '/communaute/', '/soutenir/', '/ar/soutenir/']) {
+    await page.goto(u);
+    const hits = await page.evaluate(async () => {
+      const art = [...document.querySelectorAll('[data-skit], .grow-art')], txt = [...document.querySelectorAll('main :is(h1,h2,h3,p,li,a,button)')], out = new Set<string>();
+      for (const s of art) { const top = s.getBoundingClientRect().top + scrollY; for (let d = -innerHeight; d <= innerHeight; d += 150) { scrollTo({ top: Math.max(0, top + d), behavior: 'instant' }); await new Promise(requestAnimationFrame); const a = s.getBoundingClientRect();
+        for (const e of txt) { if (s.contains(e) || e.contains(s)) continue; const r = document.createRange(); r.selectNodeContents(e); const b = r.getBoundingClientRect(); if (b.width && Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2) out.add(`${s.getAttribute('data-skit') ?? 'plante'} / ${e.textContent!.trim().slice(0, 40)}`); } } }
+      return [...out];
+    });
+    expect(hits, u).toEqual([]);
+  }
+});
