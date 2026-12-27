@@ -20,7 +20,7 @@ const fr = {
     timeline: [
       { date: 'Avril 2010', title: 'Deux pères témoignent', text: "Après le diagnostic de leurs fils, Faïçal Nait Bouda et son ami Moussa Allouche racontent leur parcours dans El Watan, sous la plume de Kamel Medjdoub." },
       { date: 'Juin 2010', title: "L'APCEA voit le jour", text: "Autour de Fattah Haddad, son président, et d'Ahcene Yahia Cherif et de son épouse, des familles de Béjaïa s'organisent." },
-      { date: '2013', title: 'Une voix nationale', text: "Ces familles contribuent à créer l'Association nationale autisme Algérie (ANAA)." },
+      { date: '2013', title: 'Les familles s’engagent', text: "Ces familles participent à la création de l'association ANAA, qui a aujourd'hui un bureau à Béjaïa." },
       { date: 'Janvier 2020', title: "Naissance de l'AJAA", text: "Les enfants ont grandi. L'association, agréée le 30 janvier 2020, se consacre aux adolescents et aux adultes de la wilaya de Béjaïa." },
       { date: '2024', title: 'La maison de Tala Merkha', text: "Après plusieurs déménagements, l'AJAA s'installe dans deux appartements voisins, reliés par une porte ouverte entre eux." },
       { date: "Aujourd'hui", title: 'Deux lieux, une famille', text: 'La Cellule accompagne les adolescents, La Maison accueille les jeunes et les adultes.' },
@@ -116,8 +116,8 @@ const fr = {
     roomNote: "Une illustration, pas une simulation : personne ne perçoit exactement de la même façon.",
   },
   census: {
-    title: "L'autisme à Béjaïa et en Algérie",
-    lead: "En novembre 2025, le bureau de Béjaïa de l'Association nationale autisme Algérie (ANAA) a publié un recensement auprès de familles de la wilaya. Il montre surtout une chose : les enfants grandissent.",
+    title: "L'autisme à Béjaïa",
+    lead: "En novembre 2025, le bureau de Béjaïa de l'association ANAA a publié un recensement auprès de familles de la wilaya. Il montre surtout une chose : les enfants grandissent.",
     note: "Ces pourcentages décrivent les familles qui ont répondu. Ils ne mesurent pas le nombre de personnes autistes dans la wilaya.",
     source: 'Source : Recensement des enfants autistes de la wilaya de Béjaïa, ANAA, bureau de Béjaïa, novembre 2025.',
     schoolTitle: 'Deux sur trois vont à l’école. Les autres n’y vont plus, ou n’y sont jamais allés.',
@@ -127,16 +127,6 @@ const fr = {
     years: 'ans', labels: { primary: 'Primaire', middle: 'Moyen', high: 'Lycée', prep: 'Préparatoire', akbou: "Centre spécialisé d'Akbou", m: 'Garçons', f: 'Filles' } as Record<string, string>,
     towns: { bejaia: 'Béjaïa', ouedghir: 'Oued Ghir', tichy: 'Tichy', akbou: 'Akbou', seddouk: 'Seddouk', tazmalt: 'Tazmalt', amizour: 'Amizour', aokas: 'Aokas' } as Record<string, string>,
     townNote: 'Les autres communes représentent chacune moins de 2 % des réponses.', table: 'Afficher tous les chiffres en tableau', share: 'Part des réponses',
-    algeriaTitle: 'En Algérie, des familles qui ont fait bouger les choses',
-    algeria: [
-      { d: '2013', t: "Des parents créent l'ANAA. Des familles de Béjaïa y contribuent." },
-      { d: '2 avril 2016', t: "L'élaboration d'un premier plan national autisme est annoncée. L'ANAA siège à la commission." },
-      { d: '21 avril 2021', t: "Le Conseil du gouvernement décide de mettre en place des mécanismes de prise en charge des enfants et des personnes autistes." },
-      { d: 'Août 2021', t: "L'ANAA et l'université Abderrahmane Mira de Béjaïa forment des accompagnants de vie scolaire." },
-      { d: '2 avril 2026', t: "Lancement du dépistage des signes précoces, en même temps que dans plusieurs pays africains." },
-    ],
-    algeriaNote: "Combien de personnes autistes vivent en Algérie ? Les chiffres qui circulent se contredisent, et nous n'en avons trouvé aucun que nous puissions vérifier. Nous préférons le dire.",
-    algeriaSource: "Source : L'état des lieux de l'autisme en Algérie, Lila Ouali, présidente de l'ANAA, Alger, 20 avril 2026.",
     adults: { title: 'Et après l’école ?', text: "À l'âge où beaucoup d'accompagnements s'arrêtent, l'AJAA commence. C'est pour les adolescents et les adultes qu'elle existe." },
   },
   support: {
