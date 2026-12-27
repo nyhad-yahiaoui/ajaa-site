@@ -269,3 +269,4 @@ h1,h2,h3{letter-spacing:-.028em}h2{font-weight:700;line-height:1.04}html[lang=ar
 @media (max-width:1100px){.nav{border-radius:24px}}
 .menu{gap:.7rem}.menu a{padding-inline:.62rem}.langs a{padding-inline:.2rem}
 @media (min-width:1101px) and (max-width:1360px){.menu{gap:.35rem}.menu ul{gap:0}.menu a{padding-inline:.5rem;font-size:.9rem}.calm-btn{font-size:.9rem;padding-inline:.8rem}.langs a{min-width:40px}}
+.tile{border-radius:36px;transition:box-shadow .35s,border-radius .5s var(--out)}@media (max-width:700px){.tile{border-radius:26px}}.tile:has(button:hover){border-radius:36px 90px 36px 90px}
