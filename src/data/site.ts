@@ -4,7 +4,7 @@ export const SITE = {
   url: (import.meta.env.URL as string | undefined) || 'https://ajaa-autistes.com',
   name: 'Association des Jeunes et Adultes Autistes',
   short: 'AJAA',
-  email: 'aja.autiste.bejaia@gmail.com',
+  email: 'ajaabejaia.contact@gmail.com',
   facebook: 'https://www.facebook.com/AjaaBejaia',
   website: 'https://ajaa-autistes.com',
   whatsapp: '+213 794 07 14 68',
