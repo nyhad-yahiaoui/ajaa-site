@@ -5,7 +5,7 @@ const out = 'apercu'; mkdirSync(out, { recursive: true });
 const b64 = (p, t) => `data:${t};base64,${readFileSync('dist' + p).toString('base64')}`;
 const js = readdirSync('dist/_astro').find((f) => f.startsWith('index') && f.endsWith('.js')), cssF = readdirSync('dist/_astro').find((f) => f.endsWith('.css'));
 const bundle = await rolldown({ input: `dist/_astro/${js}`, logLevel: 'silent' });
-const code = (await bundle.generate({ format: 'iife', codeSplitting: false })).output[0].code.replace(/__vite__mapDeps\(\[[\d,]*\]\)/g, '[]').replace(/<\/script/gi, '<\\/script');
+const code = (await bundle.generate({ format: 'iife', codeSplitting: false })).output[0].code.replace(/__vite__mapDeps\(\[[\d,\s]*\]\)/g, '[]').replace(/<\/script/gi, '<\\/script');
 const css = readFileSync(`dist/_astro/${cssF}`, 'utf8').replace(/url\((\/_astro\/[^)]+\.woff2)\)/g, (_, p) => `url(${b64(p, 'font/woff2')})`);
 const names = { '/': 'AJAA-fr.html', '/ar/': 'AJAA-ar.html', '/en/': 'AJAA-en.html' };
 for (const [path, name] of Object.entries(names)) {
