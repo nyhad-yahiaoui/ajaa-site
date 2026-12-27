@@ -1,35 +1,55 @@
 ---
-import '@fontsource-variable/rubik/wght.css';
-import '@fontsource-variable/readex-pro/wght.css';
-import '@fontsource-variable/playpen-sans/wght.css';
-import '@fontsource-variable/playpen-sans-arabic/wght.css';
+import '@fontsource/young-serif/400.css';
+import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
+import '@fontsource-variable/el-messiri/wght.css';
+import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
+import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
 import '../styles/global.css';
-import { DICT, LANGS, pathFor, type Lang } from '../i18n';
+import { DICT, LANGS, pathFor, type Lang, type Page } from '../i18n';
 import { SITE } from '../data/site';
-interface Props { lang: Lang }
-const { lang } = Astro.props; const t = DICT[lang];
-const abs = (l: Lang) => new URL(pathFor(l), SITE.url).href;
+import { LOGO_PATHS } from '../data/logo';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+interface Props { lang: Lang; page: Page | 'lost'; bg?: string }
+const { lang, page, bg } = Astro.props; const t = DICT[lang]; const p = page === 'lost' ? 'home' : page;
+const title = page === 'home' ? t.meta.title : page === 'lost' ? t.x.lost.title : `${t.x.titles[page]} · AJAA`;
+const desc = page === 'home' || page === 'lost' ? t.meta.description : { association: t.x.heads.association, maison: t.x.home.houseP, communaute: t.x.heads.communaute, comprendre: t.autism.lead, soutenir: t.x.home.missP, contact: t.x.heads.contact }[page];
+const abs = (l: Lang) => new URL(pathFor(l, p), SITE.url).href;
 const ld = { '@context': 'https://schema.org', '@type': 'NGO', name: SITE.name, alternateName: 'AJAA', url: SITE.url, email: SITE.email, telephone: '+21330198776', foundingDate: '2020-01-30', areaServed: 'Béjaïa', address: { '@type': 'PostalAddress', streetAddress: 'Tala Merkha', addressLocality: 'Béjaïa', addressCountry: 'DZ' }, sameAs: [SITE.facebook] };
+const ui = { calmOn: t.nav.calmOn, calmOff: t.nav.calmOff, close: t.nav.close, menu: t.nav.menu };
+/** Découpes « pièce » pour les photos : les tracés exacts du logo, ramenés à la taille de l'image. */
+const BOX = { blue: [221.7, 9, 379.3, 408], green: [9, 278, 528, 325], orange: [437.9, 195, 383.1, 410] } as const;
 ---
 <!doctype html>
 <html lang={lang} dir={t.meta.dir}>
   <head>
     <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{t.meta.title}</title><meta name="description" content={t.meta.description} />
-    <link rel="canonical" href={abs(lang)} />
-    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={abs(l)} />)}<link rel="alternate" hreflang="x-default" href={abs('fr')} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" /><meta name="theme-color" content="#DCE9FB" />
-    <meta property="og:type" content="website" /><meta property="og:title" content={t.meta.title} /><meta property="og:description" content={t.meta.description} /><meta property="og:image" content={`${SITE.url}/og.png`} /><meta property="og:locale" content={{ fr: 'fr_DZ', ar: 'ar_DZ', en: 'en_GB' }[lang]} /><meta name="twitter:card" content="summary_large_image" />
+    <title>{title}</title><meta name="description" content={desc} />
+    {page === 'lost' ? <meta name="robots" content="noindex" /> : <><link rel="canonical" href={abs(lang)} />{LANGS.map((l) => <link rel="alternate" hreflang={l} href={abs(l)} />)}<link rel="alternate" hreflang="x-default" href={abs('fr')} /></>}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" /><meta name="theme-color" content="#F9F6EF" />
+    <meta property="og:type" content="website" /><meta property="og:title" content={title} /><meta property="og:description" content={desc} /><meta property="og:url" content={abs(lang)} /><meta property="og:image" content={`${SITE.url}/og.png`} /><meta property="og:locale" content={{ fr: 'fr_DZ', ar: 'ar_DZ', en: 'en_GB' }[lang]} /><meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
-    <script is:inline>
+    <script is:inline define:vars={{ page, base: pathFor(lang) }}>
       (function (d) {
         d.classList.add('js');
-        try { if (localStorage.getItem('ajaa-calm') === '1') d.classList.add('calm'); if (sessionStorage.getItem('ajaa-intro') === '1' || location.hash.length > 1) d.classList.add('seen'); } catch (e) {}
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('calm', 'os-calm');
-        if (!d.classList.contains('calm') && !d.classList.contains('seen')) d.classList.add('intro');
-        setTimeout(function () { d.classList.remove('intro'); }, 9000);
+        // Anciennes adresses du site d'une seule page
+        var old = { '#story': 'association/', '#spaces': 'maison/', '#activities': 'maison/#activites', '#community': 'communaute/', '#autism': 'comprendre/', '#census': 'comprendre/#chiffres', '#support': 'soutenir/', '#grow': 'soutenir/#calendriers', '#contact': 'contact/' }[location.hash];
+        if (page === 'home' && old) location.replace(base + old);
+        var seen = false;
+        try { if (localStorage.getItem('ajaa-calm') === '1') d.classList.add('calm'); seen = sessionStorage.getItem('ajaa-intro') === '1'; sessionStorage.setItem('ajaa-intro', '1'); } catch (e) {}
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('calm');
+        if (page === 'home' && !seen && !d.classList.contains('calm')) d.classList.add('intro');
       })(document.documentElement);
     </script>
   </head>
-  <body><a class="skip" href="#story">{t.meta.skip}</a><slot /></body>
+  <body data-page={page} style={bg ? `--page:${bg}` : undefined}>
+    <a class="skip" href="#main">{t.meta.skip}</a>
+    <svg width="0" height="0" class="defs" aria-hidden="true"><defs>{(['blue', 'green', 'orange'] as const).map((k) => <clipPath id={`cut-${k}`} clipPathUnits="objectBoundingBox"><path transform={`scale(${1 / BOX[k][2]} ${1 / BOX[k][3]}) translate(${-BOX[k][0]} ${-BOX[k][1]})`} d={LOGO_PATHS[k]} /></clipPath>)}</defs></svg>
+    <Header lang={lang} page={page} />
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer lang={lang} page={page} />
+    <p class="sr" id="live" aria-live="polite"></p>
+    <script type="application/json" id="ui" set:html={JSON.stringify(ui).replace(/</g, '\\u003c')} />
+    <script>import '../scripts/main';</script>
+  </body>
 </html>

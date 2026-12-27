@@ -1,0 +1,19 @@
+---
+import Logo from './Logo.astro'; import { DICT, LANGS, PAGES, pathFor, type Lang, type Page } from '../i18n';
+interface Props { lang: Lang; page: Page | 'lost' } const { lang, page } = Astro.props; const t = DICT[lang]; const x = t.x; const p = page === 'lost' ? 'home' : page;
+const names = { fr: ['FR', 'Français'], ar: ['ع', 'العربية'], en: ['EN', 'English'] } as const;
+---
+<header class="top" id="top">
+  <div class="top-in">
+    <a class="brand" href={pathFor(lang)} aria-label={`AJAA, ${x.nav.home}`} aria-current={page === 'home' ? 'page' : undefined}><Logo /><span>AJAA</span></a>
+    <nav class="menu" id="menu" aria-label={t.nav.menu}>
+      <ul>{PAGES.map((k) => <li><a href={pathFor(lang, k)} aria-current={page === k ? 'page' : undefined}>{x.nav[k]}</a></li>)}</ul>
+      <svg class="tenon" viewBox="0 0 46 17" aria-hidden="true"><path d="M0 1h13c4 0 4.500 2 3 4.500a7.500 7.500 0 1 0 14 0C28.500 3 29 1 33 1h13" /></svg>
+    </nav>
+    <div class="tools">
+      <button type="button" class="calm-btn" aria-pressed="false" title={t.nav.calm}><svg viewBox="0 0 24 24" aria-hidden="true"><path class="wv" d="M3 9c3-4 6-4 9 0s6 4 9 0M3 16c3-4 6-4 9 0s6 4 9 0" /><path class="fl" d="M3 9h18M3 16h18" /></svg><span>{t.nav.calm}</span></button>
+      <ul class="langs" aria-label={t.nav.lang}>{LANGS.map((l) => <li><a href={pathFor(l, p)} hreflang={l} lang={l} aria-label={names[l][1]} aria-current={l === lang ? 'true' : undefined}>{names[l][0]}</a></li>)}</ul>
+      <button type="button" class="burger" aria-expanded="false" aria-controls="menu"><span>{t.nav.menu}</span><i aria-hidden="true"></i></button>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,4 @@
+---
+import Base from '../layouts/Base.astro'; import Btn from '../components/Btn.astro'; import Mascot from '../components/Mascot.astro'; import { DICT, LANGS, pathFor } from '../i18n';
+---
+<Base lang="fr" page="lost"><section class="wrap lost"><Mascot pose="lost" />{LANGS.map((l, i) => { const q = DICT[l].x.lost; const H = i ? 'h2' : 'h1'; return <div lang={l} dir={DICT[l].meta.dir}><H>{q.title}</H><p>{q.text}</p>{i ? <a class="ln" href={pathFor(l)}>{q.cta}</a> : <Btn href="/">{q.cta}</Btn>}</div>; })}</section></Base>

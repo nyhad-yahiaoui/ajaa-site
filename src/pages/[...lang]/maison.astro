@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro'; import Axo from '../../components/Axo.astro'; import Pic from '../../components/Pic.astro'; import Next from '../../components/Next.astro';
+import { DICT, langPaths, type Lang } from '../../i18n'; import { ROOMS, ROOM_ORDER } from '../../data/plan'; import { FLOORS } from '../../data/rooms'; import { ACTIVITIES, type Program } from '../../data/activities'; import { SHOW_PLACEHOLDERS } from '../../data/site';
+export const getStaticPaths = langPaths; const { lang } = Astro.props as { lang: Lang }; const t = DICT[lang]; const s = t.spaces, a = t.activities, x = t.x;
+const arrow = 'M5 12h14M13 6l6 6-6 6'; const progs = Object.keys(a.programs) as Program[];
+---
+<Base lang={lang} page="maison">
+  <section class="visit" id="visite">
+    <div class="wrap wide axo-lay pick"><div class="axo-hd"><h1>{s.title}</h1><p>{x.heads.maison}</p></div>
+      <Axo t={t} mode="pick" /><p class="swipe">{x.swipe}</p>
+      <div class="sheet" id="fiche">
+        {ROOM_ORDER.map((id, i) => <article id={`r-${id}`} data-sheet={id} class:list={[i === 0 && 'on']}><figure>{ROOMS[id].photos.slice(0, 1).map((p) => <Pic name={p} alt={t.photos[p]} eager={i === 0} />)}</figure><div><h2 tabindex="-1">{s.rooms[id].name}</h2><p class="why">{s.rooms[id].purpose}</p><p>{s.rooms[id].text}</p><ul>{s.rooms[id].uses.map((u) => <li>{u}</li>)}</ul></div></article>)}
+        <div class="sheet-nav"><button type="button" data-step="-1" aria-label={s.prev}><svg class="flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg></button><button type="button" data-step="1" aria-label={s.next}><svg class="flip" viewBox="0 0 24 24" aria-hidden="true"><path d={arrow} /></svg></button></div>
+      </div></div>
+    <nav class="wrap rooms" aria-label={x.roomsLabel}><ul>{ROOM_ORDER.map((id) => <li><button type="button" data-pick={id} aria-pressed="false"><i style={`background:${FLOORS[id]}`} aria-hidden="true"></i>{s.rooms[id].name}</button></li>)}</ul></nav>
+  </section>
+  <section class="light" id="light"><div class="light-v"><Pic name="sens-jour" alt={t.photos['sens-jour']} sizes="100vw" /><Pic name="sens-lumieres" alt={t.photos['sens-lumieres']} sizes="100vw" class="lum" /></div>
+    <div class="wrap light-tx"><h2>{s.spotSensory.title}</h2><p>{s.spotSensory.text}</p><div class="seg" role="group" aria-label={s.spotSensory.title}><button type="button" data-light="0" aria-pressed="true">{s.spotSensory.day}</button><button type="button" data-light="1" aria-pressed="false">{s.spotSensory.night}</button></div></div></section>
+  <section class="wrap quiet"><h2>{s.spotCrisis.title}</h2><p class="big">{s.spotCrisis.text}</p><figure><Pic name="crise-1" alt={t.photos['crise-1']} /></figure></section>
+  <section class="wrap acts" id="activites"><div class="acts-hd"><h2>{a.title}</h2><p>{a.lead}</p><div class="filters" role="group" aria-label={x.filter}><button type="button" data-filter="all" aria-pressed="true">{a.all}</button>{progs.map((p) => <button type="button" data-filter={p} aria-pressed="false">{a.programs[p]}</button>)}</div></div>
+    <ul class="act-l">{ACTIVITIES.map((q) => <li data-programs={q.programs.join(' ')} class:list={[!q.photos.length && 'nopic']}>{q.photos.length > 0 && <div class="act-ph">{q.photos.slice(0, 2).map((p) => <Pic name={p} alt={t.photos[p]} />)}</div>}<div class="act-tx"><h3>{a.items[q.id].name}</h3><p>{a.items[q.id].text}</p><p class="act-m">{q.programs.map((p) => a.programs[p]).join(', ')}</p>{q.room && <a class="ln" href={`#${q.room}`} data-goto={q.room}>{s.rooms[q.room].name}</a>}</div></li>)}</ul></section>
+  <section class="field f-sand"><div class="wrap two" id="lieux"><h2>{s.places}</h2>
+    <article class="pl-m"><figure class="cut cut-blue"><Pic name="entree" alt={t.photos.entree} /></figure><h3>{s.maison.name}</h3><p class="why">{s.maison.full}</p><p>{s.maison.text}</p><p class="ad"><strong>{s.maison.audience}</strong><br />{s.maison.address}</p></article>
+    <article class="pl-c"><h3>{s.cellule.name}</h3><p class="why">{s.cellule.full}</p><p class="ad"><strong>{s.cellule.audience}</strong><br />{s.cellule.address}</p><h4>{s.cellule.stepsTitle}</h4><ol>{s.cellule.steps.map((q) => <li><strong>{q.t}</strong><span>{q.d}</span></li>)}</ol>{SHOW_PLACEHOLDERS && <p class="todo">{s.cellule.note}</p>}</article></div></section>
+  <Next t={t} to="communaute" />
+</Base>

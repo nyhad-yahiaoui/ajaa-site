@@ -1,0 +1,6 @@
+---
+/** Fin de page : la suite du parcours. */
+import { pathFor, type Dict, type Lang, type Page } from '../i18n'; interface Props { t: Dict; to: Exclude<Page, 'home'> } const { t, to } = Astro.props;
+const lead = { association: t.x.heads.association, maison: t.x.home.houseP, communaute: t.x.heads.communaute, comprendre: t.autism.sensesText, soutenir: t.x.home.missP, contact: t.contact.lead }[to];
+---
+<a class="next" href={pathFor(t.meta.lang as Lang, to)}><span class="wrap"><span class="next-k">{t.x.next}</span><strong>{t.x.nav[to]}</strong><span class="next-p">{lead}</span><svg class="flip" viewBox="0 0 64 24" aria-hidden="true"><path d="M2 12h58M50 3l10 9-10 9" /></svg></span></a>
