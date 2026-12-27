@@ -1,0 +1,29 @@
+---
+import Seam from './Seam.astro'; import Logo from './Logo.astro'; import Dari from './Dari.astro'; import type { Dict } from '../i18n'; import { SITE, tel } from '../data/site';
+interface Props { t: Dict } const { t } = Astro.props; const c = t.contact; const f = c.form;
+const subs = [f.subjects.info, f.subjects.support, f.subjects.visit, ...Object.values(t.support.ways).map((w) => w.subject)];
+---
+<section class="room r-sky" id="contact" data-room="contact">
+  <Seam at="40%" />
+  <div class="wrap con">
+    <div class="con-form"><h2>{c.title}</h2><p class="lead">{c.lead}</p>
+      <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="form" novalidate>
+        <input type="hidden" name="form-name" value="contact" /><input type="hidden" name="langue" value={t.meta.lang} /><p hidden><label>Ne pas remplir <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+        <div class="fd"><label for="f-name">{f.name}</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name" /><p class="err" id="e-name"></p></div>
+        <div class="fd"><label for="f-email">{f.email}</label><input id="f-email" name="email" type="email" autocomplete="email" required dir="ltr" aria-describedby="e-email" /><p class="err" id="e-email"></p></div>
+        <div class="fd"><label for="f-phone">{f.phone}</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" dir="ltr" /></div>
+        <div class="fd"><label for="f-subject">{f.subject}</label><select id="f-subject" name="subject">{subs.map((s) => <option>{s}</option>)}</select></div>
+        <div class="fd full"><label for="f-message">{f.message}</label><textarea id="f-message" name="message" rows="5" required aria-describedby="e-message"></textarea><p class="err" id="e-message"></p></div>
+        <div class="full send"><button class="btn" type="submit">{f.send}</button><p class="small">{f.privacy}</p></div>
+        <div class="full form-msg" role="status"></div>
+      </form></div>
+    <address class="con-info">
+      <h3>{c.where}</h3><p><strong>{t.spaces.maison.name}</strong><br />{t.spaces.maison.address}</p><p><strong>{t.spaces.cellule.name}</strong><br />{t.spaces.cellule.address}</p><p><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SITE.mapQuery)}`} target="_blank" rel="noopener">{c.map}</a></p>
+      <h3>{c.hours}</h3>{c.hoursText.map((h) => <p>{h}</p>)}
+      <h3>{c.call}</h3><ul>{([[t.spaces.maison.name, SITE.phones.maison], [t.spaces.cellule.name, SITE.phones.cellule], [c.asso, SITE.phones.association]] as const).map(([n, p]) => <li><span>{n}</span> <a href={tel(p)} dir="ltr">{p}</a></li>)}<li><span>WhatsApp</span> <a href={`https://wa.me/${SITE.whatsapp.replace(/\D/g, '')}`} dir="ltr" target="_blank" rel="noopener">{SITE.whatsapp}</a></li></ul>
+      <h3>{c.write}</h3><p><a href={`mailto:${SITE.email}`} dir="ltr">{SITE.email}</a></p><p><a href={SITE.facebook} target="_blank" rel="noopener">{c.follow}</a></p>
+    </address>
+  </div>
+  <div class="finale" id="finale"><div class="fin-stage"><Dari id="fin-dari" class="fin-dari" mood="happy" /><Logo id="fin-logo" label="AJAA" /></div><p class="fin-l">{c.closing.map((l) => <span>{l}</span>)}</p><button type="button" class="btn" id="fin-again">{c.again}</button></div>
+</section>
+<footer class="foot"><div class="wrap"><p class="f-name">{t.official}</p><p>{t.tagline.join(' ')}</p><p class="small">{t.footer.arch}</p><a class="btn-line" href="#home">{t.footer.top}</a></div></footer>

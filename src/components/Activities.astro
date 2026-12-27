@@ -1,0 +1,12 @@
+---
+import Seam from './Seam.astro'; import Scene from './Scene.astro'; import Pic from './Pic.astro'; import type { Dict } from '../i18n'; import { ACTIVITIES } from '../data/activities';
+interface Props { t: Dict } const { t } = Astro.props; const a = t.activities; const progs = ['school', 'auto', 'social', 'work'] as const;
+---
+<section class="room r-peach" id="activities" data-room="activities">
+  <Seam at="26%" />
+  <div class="wrap"><h2>{a.title}</h2><p class="lead">{a.lead}</p>
+    <div class="filters" role="group" aria-label={a.title}><button type="button" data-filter="all" aria-pressed="true">{a.all}</button>{progs.map((p) => <button type="button" data-filter={p} aria-pressed="false">{a.programs[p]}</button>)}</div>
+    <ul class="mosaic">{ACTIVITIES.map((x) => <li class={`tile ${x.size ?? ''}`} data-programs={x.programs.join(' ')} style={`--bg:${x.bg}`}><button type="button" data-open={x.id} aria-haspopup="dialog"><Scene id={x.id} /><span class="tile-n">{a.items[x.id].name}</span></button></li>)}</ul>
+  </div>
+  {ACTIVITIES.map((x) => <template data-sheet={x.id}><div class="act" style={`--bg:${x.bg}`}><div class="act-ph" data-n={x.photos.length}>{x.photos.length ? x.photos.map((p) => <Pic name={p} alt={t.photos[p]} />) : <Scene id={x.id} />}</div><div class="act-tx"><p class="act-pr">{x.programs.map((p) => a.programs[p]).join(', ')}</p><h3>{a.items[x.id].name}</h3><p>{a.items[x.id].text}</p>{x.room && <button type="button" class="btn" data-goto-room={x.room}>{a.room}</button>}</div></div></template>)}
+</section>

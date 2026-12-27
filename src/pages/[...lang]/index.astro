@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Hero from '../../components/Hero.astro';
+import Story from '../../components/Story.astro';
+import Spaces from '../../components/Spaces.astro';
+import Activities from '../../components/Activities.astro';
+import Community from '../../components/Community.astro';
+import Autism from '../../components/Autism.astro';
+import Census from '../../components/Census.astro';
+import Support from '../../components/Support.astro';
+import Contact from '../../components/Contact.astro';
+import Companion from '../../components/Companion.astro';
+import { DICT, type Lang } from '../../i18n';
+export const getStaticPaths = () => [{ params: { lang: undefined }, props: { lang: 'fr' } }, { params: { lang: 'ar' }, props: { lang: 'ar' } }, { params: { lang: 'en' }, props: { lang: 'en' } }];
+const { lang } = Astro.props as { lang: Lang }; const t = DICT[lang];
+const ui = { dari: t.dari, found: t.hero.found, calmOn: t.nav.calmOn, calmOff: t.nav.calmOff, meanings: t.hero.pieces, senses: t.autism.senses, roomStates: t.autism.roomStates, form: t.contact.form, placed: t.support.placed, empty: t.support.empty, close: t.nav.close, email: 'aja.autiste.bejaia@gmail.com' };
+---
+<Base lang={lang}>
+  <Nav lang={lang} t={t} />
+  <main>
+    <Hero t={t} /><Story t={t} /><Spaces t={t} /><Activities t={t} /><Community t={t} /><Autism t={t} /><Census t={t} /><Support t={t} /><Contact t={t} />
+  </main>
+  <Companion t={t} />
+  <dialog class="sheet" id="sheet" aria-label={t.nav.activities}><button class="sheet-close btn-round" type="button" aria-label={t.nav.close}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button><div class="sheet-body"></div></dialog>
+  <p class="sr" id="live" aria-live="polite"></p>
+  <script type="application/json" id="ui" set:html={JSON.stringify(ui).replace(/</g, '\\u003c')} />
+  <script>import '../../scripts/main';</script>
+</Base>

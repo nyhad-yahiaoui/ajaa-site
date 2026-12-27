@@ -1,0 +1,7 @@
+---
+import Dari from './Dari.astro'; import type { Dict } from '../i18n'; interface Props { t: Dict } const { t } = Astro.props;
+---
+<aside class="comp" id="comp" aria-label={t.dari.name} hidden>
+  <div class="bubble" role="status"><p></p><button type="button" class="b-close" aria-label={t.dari.hide}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" /></svg></button></div>
+  <button type="button" class="comp-btn" aria-label={t.dari.tap}><Dari id="dari" /></button>
+</aside>
