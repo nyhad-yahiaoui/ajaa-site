@@ -1,12 +1,16 @@
 ---
-import Seam from './Seam.astro'; import Scene from './Scene.astro'; import Pic from './Pic.astro'; import type { Dict } from '../i18n'; import { ACTIVITIES } from '../data/activities';
+import Pic from './Pic.astro'; import type { Dict } from '../i18n'; import { ACTIVITIES } from '../data/activities'; import sizes from '../data/images.json';
 interface Props { t: Dict } const { t } = Astro.props; const a = t.activities; const progs = ['school', 'auto', 'social', 'work'] as const;
+const S = sizes as unknown as Record<string, [number, number]>; const ar = (p: string) => S[p][0] / S[p][1];
+/** Hauteur de la bande de photos : aucune image n'est agrandie de plus d'une fois et demie. */
+const H = (ps: string[]) => Math.min(440, ...ps.map((p) => S[p][1] * 1.5)); const W = (ps: string[]) => Math.round(ps.reduce((n, p) => n + ar(p), 0) * H(ps));
 ---
-<section class="room r-peach" id="activities" data-room="activities">
-  <Seam at="26%" />
-  <div class="wrap"><h2>{a.title}</h2><p class="lead">{a.lead}</p>
-    <div class="filters" role="group" aria-label={a.title}><button type="button" data-filter="all" aria-pressed="true">{a.all}</button>{progs.map((p) => <button type="button" data-filter={p} aria-pressed="false">{a.programs[p]}</button>)}</div>
-    <ul class="mosaic">{ACTIVITIES.map((x) => <li class={`tile ${x.size ?? ''}`} data-programs={x.programs.join(' ')} style={`--bg:${x.bg}`}><button type="button" data-open={x.id} aria-haspopup="dialog"><Scene id={x.id} /><span class="tile-n">{a.items[x.id].name}</span></button></li>)}</ul>
-  </div>
-  {ACTIVITIES.map((x) => <template data-sheet={x.id}><div class="act" style={`--bg:${x.bg}`}><div class="act-ph" data-n={x.photos.length}>{x.photos.length ? x.photos.map((p) => <Pic name={p} alt={t.photos[p]} />) : <Scene id={x.id} />}</div><div class="act-tx"><p class="act-pr">{x.programs.map((p) => a.programs[p]).join(', ')}</p><h3>{a.items[x.id].name}</h3><p>{a.items[x.id].text}</p>{x.room && <button type="button" class="btn" data-goto-room={x.room}>{a.room}</button>}</div></div></template>)}
-</section>
+<section class="sec" id="activities" data-room="activities"><div class="wrap">
+  <div class="hd"><h2>{a.title}</h2><p class="lead">{a.lead}</p></div>
+  <div class="filters" role="group" aria-label={a.title}><button type="button" data-filter="all" aria-pressed="true">{a.all}</button>{progs.map((p) => <button type="button" data-filter={p} aria-pressed="false">{a.programs[p]}</button>)}</div>
+  <div class="rows">{ACTIVITIES.map((x) => <article class="row" data-programs={x.programs.join(' ')}>
+    <h3><button type="button" aria-expanded="false" aria-controls={`act-${x.id}`} data-open={x.id}><span>{a.items[x.id].name}</span><small>{x.programs.map((p) => a.programs[p]).join(', ')}</small></button></h3>
+    <div class="in" id={`act-${x.id}`}><div><div class="act-tx"><p>{a.items[x.id].text}</p>{x.room && <button type="button" class="go" data-goto-room={x.room}>{a.room}</button>}</div>
+      {x.photos.length > 0 && <div class="strip" style={`max-width:${W(x.photos)}px`}>{x.photos.map((p) => <div style={`--r:${ar(p).toFixed(3)}`}><Pic name={p} alt={t.photos[p]} /></div>)}</div>}</div></div>
+  </article>)}</div>
+</div></section>

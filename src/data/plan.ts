@@ -1,6 +1,5 @@
 /**
- * Relevé du plan Revit du mémoire (figure 3.9). Coordonnées en unités du plan ; 1 unité = SCALE mètre,
- * échelle calée sur le bureau administratif (9,86 m²). Alimente à la fois le plan 2D et la maquette 3D.
+ * Plan de la maison. Coordonnées en unités du plan ; 1 unité = SCALE mètre. Alimente à la fois le plan 2D et la maquette 3D.
  */
 export const SCALE = 0.03124;
 export type RoomId = 'sensory' | 'crisis' | 'kitchen' | 'pottery' | 'computer' | 'fine' | 'comm' | 'admin' | 'circ' | 'out';
@@ -9,22 +8,22 @@ export const ROOM_ORDER: RoomId[] = ['sensory', 'crisis', 'kitchen', 'pottery', 
 type Pt = [number, number];
 const box = (x0: number, y0: number, x1: number, y1: number): Pt[] => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
 
-/** Couleurs de zonage de l'axonométrie originale (figure 3.10). */
-export const ROOMS: Record<RoomId, { color: string; area: number; anchor: Pt; polys: Pt[][]; photos: string[] }> = {
-  sensory: { color: '#FCB6D4', area: 19.08, anchor: [402, 95], photos: ['sens-jour', 'sens-lumieres'],
+/** Une couleur par pièce. */
+export const ROOMS: Record<RoomId, { color: string; anchor: Pt; polys: Pt[][]; photos: string[] }> = {
+  sensory: { color: '#FCB6D4', anchor: [402, 95], photos: ['sens-jour', 'sens-lumieres'],
     polys: [[[342, 18], [460, 18], [460, 59], [478, 59], [478, 156], [410, 156], [410, 177], [342, 177]]] },
-  crisis: { color: '#CEC9C4', area: 6.12, anchor: [74, 130], photos: ['crise-1', 'crise-2'], polys: [box(19, 101, 128, 159)] },
-  kitchen: { color: '#FCD0B0', area: 26.0, anchor: [84, 268], photos: ['cuisine'], polys: [box(19, 163, 148, 372)] },
-  pottery: { color: '#FFF59A', area: 10.81, anchor: [541, 107], photos: ['poterie'], polys: [box(482, 59, 600, 156)] },
-  computer: { color: '#FFF59A', area: 10.34, anchor: [658, 107], photos: ['ordi'], polys: [box(603, 59, 713, 156)] },
-  fine: { color: '#FFF59A', area: 14.29, anchor: [765, 135], photos: ['motricite'], polys: [box(717, 59, 814, 211)] },
-  comm: { color: '#FFF59A', area: 9.86, anchor: [198, 317], photos: ['comm'], polys: [box(151, 262, 244, 372)] },
-  admin: { color: '#3D74AE', area: 9.86, anchor: [295, 317], photos: ['admin'], polys: [box(249, 262, 341, 372)] },
-  circ: { color: '#B9EFCF', area: 45.34, anchor: [222, 215], photos: ['couloir', 'passage', 'casiers', 'hall'], polys: [
+  crisis: { color: '#CEC9C4', anchor: [74, 130], photos: ['crise-1', 'crise-2'], polys: [box(19, 101, 128, 159)] },
+  kitchen: { color: '#FCD0B0', anchor: [84, 268], photos: ['cuisine'], polys: [box(19, 163, 148, 372)] },
+  pottery: { color: '#FFF59A', anchor: [541, 107], photos: ['poterie'], polys: [box(482, 59, 600, 156)] },
+  computer: { color: '#FFF59A', anchor: [658, 107], photos: ['ordi'], polys: [box(603, 59, 713, 156)] },
+  fine: { color: '#FFF59A', anchor: [765, 135], photos: ['motricite'], polys: [box(717, 59, 814, 211)] },
+  comm: { color: '#FFF59A', anchor: [198, 317], photos: ['comm'], polys: [box(151, 262, 244, 372)] },
+  admin: { color: '#3D74AE', anchor: [295, 317], photos: ['admin'], polys: [box(249, 262, 341, 372)] },
+  circ: { color: '#B9EFCF', anchor: [222, 215], photos: ['couloir', 'passage', 'casiers', 'hall'], polys: [
     [[132, 101], [171, 101], [171, 127], [212, 127], [212, 169], [260, 169], [260, 208], [280, 208], [280, 221], [341, 221], [341, 259], [148, 259], [148, 163], [132, 163]],
     [[291, 125], [338, 125], [338, 181], [413, 181], [413, 160], [713, 160], [713, 211], [291, 211]],
     box(351, 221, 519, 262)] },
-  out: { color: '#C3DDF6', area: 14.14, anchor: [95, 73], photos: ['balcon'], polys: [box(19, 53, 171, 92), box(278, 11, 332, 50), box(622, 20, 697, 50), box(13, 382, 180, 406)] },
+  out: { color: '#C3DDF6', anchor: [95, 73], photos: ['balcon'], polys: [box(19, 53, 171, 92), box(278, 11, 332, 50), box(622, 20, 697, 50), box(13, 382, 180, 406)] },
 };
 /** Pièces d'eau : présentes sur le plan, sans fiche. */
 export const WET: Pt[][] = [box(181, 59, 212, 124), box(222, 59, 287, 159), box(291, 59, 338, 121)];

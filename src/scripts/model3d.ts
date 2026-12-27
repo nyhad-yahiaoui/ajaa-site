@@ -28,12 +28,10 @@ export async function createModel(host: HTMLElement, names: Record<RoomId, strin
   for (const [a, b, c, d, k] of WALLS) { const h = H[k], o = new THREE.Mesh(new THREE.BoxGeometry((c - a) * SCALE, k === 'g' ? 0.55 : h, (d - b) * SCALE), k === 'w' ? wallM : k === 'g' ? glassM : railM); o.position.set(X((a + c) / 2), k === 'g' ? 0.95 : h / 2, Z((b + d) / 2)); o.castShadow = k !== 'g'; o.receiveShadow = true; scene.add(o); walls.push(o); if (k === 'g') { const s = new THREE.Mesh(new THREE.BoxGeometry((c - a) * SCALE, 0.68, (d - b) * SCALE), wallM); s.position.set(o.position.x, 0.34, o.position.z); s.castShadow = true; scene.add(s); } }
   const col = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 1.25, 20), wallM); col.position.set(X(175), 0.62, Z(216)); col.castShadow = true; scene.add(col);
 
-  // Dari se promène de pièce en pièce
-const dari = new THREE.Group(); scene.add(dari);
-  { // Une silhouette plate, comme les personnages en carton des maquettes : le même dessin que Dari sur le site
-    const src = document.querySelector('#dari')!.cloneNode(true) as SVGElement; src.querySelectorAll('.d-closed,.d-joy,.d-brows,.d-phones,.d-mouths>:not(.m-happy)').forEach((e) => e.remove()); src.querySelectorAll('.d-top').forEach((e) => e.setAttribute('fill', '#FFD27A')); src.querySelectorAll('[style]').forEach((e) => { e.removeAttribute('style'); e.removeAttribute('transform'); }); src.removeAttribute('style'); src.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); src.setAttribute('width', '600'); src.setAttribute('height', '696');
-    const img = new Image(); img.onload = () => { const c = document.createElement('canvas'); c.width = 600; c.height = 696; c.getContext('2d')!.drawImage(img, 0, 0, 600, 696); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, alphaTest: 0.4, toneMapped: false })); sp.center.set(0.5, 0.02); sp.scale.set(2.2, 2.55, 1); dari.add(sp); dirt(); }; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(src.outerHTML);
-    const sh = new THREE.Mesh(new THREE.CircleGeometry(0.55, 32), new THREE.MeshBasicMaterial({ color: '#1A2A5E', transparent: true, opacity: 0.22 })); sh.rotation.x = -Math.PI / 2; sh.position.y = 0.04; dari.add(sh); }
+  // Une silhouette indique la pièce choisie
+  const me = new THREE.Group(); scene.add(me);
+  { const m = mat('#141C38', { roughness: 0.7 }), body = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 1.2, 32), m), top = new THREE.Mesh(new THREE.SphereGeometry(0.42, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), m), head = new THREE.Mesh(new THREE.SphereGeometry(0.43, 32, 24), m);
+    body.position.y = 0.6; top.position.y = 1.2; head.position.y = 2.2; for (const o of [body, top, head]) { o.castShadow = true; me.add(o); } }
 
   const tag = document.createElement('div'); tag.className = 'tag3'; host.append(tag);
   const ctl = new OrbitControls(cam, renderer.domElement); Object.assign(ctl, { enableZoom: false, enablePan: false, enableDamping: !isCalm(), dampingFactor: 0.08, minPolarAngle: 0.25, maxPolarAngle: 1.2, rotateSpeed: 0.7 }); renderer.domElement.style.touchAction = 'pan-y';
@@ -42,7 +40,7 @@ const dari = new THREE.Group(); scene.add(dari);
   const size = () => { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h); const span = Math.max(27.2, 15.5 * (w / h)) / 2; cam.left = -span; cam.right = span; cam.top = span * (h / w) + 0.9; cam.bottom = -span * (h / w) + 0.9; cam.updateProjectionMatrix(); dirt(); };
   new ResizeObserver(size).observe(host); size();
   const label = () => { const [x, y] = ROOMS[cur].anchor; v.set(X(x), 3.1, Z(y)).project(cam); const w = host.clientWidth, h = host.clientHeight, half = tag.offsetWidth / 2 + 8; tag.style.transform = `translate(${Math.min(w - half, Math.max(half, ((v.x + 1) / 2) * w))}px,${Math.max(100, ((1 - v.y) / 2) * h)}px)`; };
-  const loop = () => { requestAnimationFrame(loop); if (paused || !visible) return; ctl.update(); if (!dirty) return; dirty = false; dari.rotation.y = Math.atan2(cam.position.x - ctl.target.x, cam.position.z - ctl.target.z); renderer.render(scene, cam); label(); }; loop();
+  const loop = () => { requestAnimationFrame(loop); if (paused || !visible) return; ctl.update(); if (!dirty) return; dirty = false; renderer.render(scene, cam); label(); }; loop();
   new IntersectionObserver((e) => { visible = e[0].isIntersecting; dirt(); }).observe(host);
 
   const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); let down = [0, 0];
@@ -55,8 +53,8 @@ const dari = new THREE.Group(); scene.add(dari);
   const api: ModelApi = {
     select(r, now) {
       cur = r; tag.textContent = names[r]; paint(); const [x, y] = ROOMS[r].anchor, tx = X(x) + (r === 'crisis' ? 0.7 : 0), tz = Z(y) + 0.35;
-      gsap.killTweensOf(dari.position); const t = d(now ? 0 : 0.9);
-      if (!t) dari.position.set(tx, 0, tz); else { gsap.to(dari.position, { x: tx, z: tz, duration: t, ease: 'power2.inOut', onUpdate: dirt }); gsap.to(dari.position, { keyframes: { y: [0, 2.3, 0] }, duration: t, ease: 'sine.inOut' }); }
+      gsap.killTweensOf(me.position); const t = d(now ? 0 : 0.9);
+      if (!t) me.position.set(tx, 0, tz); else { gsap.to(me.position, { x: tx, z: tz, duration: t, ease: 'power2.inOut', onUpdate: dirt }); gsap.to(me.position, { keyframes: { y: [0, 2.3, 0] }, duration: t, ease: 'sine.inOut' }); }
       if (z > 1) gsap.to(ctl.target, { x: tx, z: tz, duration: t, onUpdate: dirt }); dirt();
     },
     zoom(k) { z = k === 'reset' ? 1 : Math.min(3, Math.max(0.8, z * (k === 'in' ? 1.35 : 1 / 1.35))); const [x, y] = ROOMS[cur].anchor, near = z > 1; gsap.to(cam, { zoom: z, duration: d(0.6), onUpdate: () => { cam.updateProjectionMatrix(); dirt(); } }); gsap.to(ctl.target, { x: near ? X(x) : 0, y: 0, z: near ? Z(y) : 0, duration: d(0.6), onUpdate: dirt }); if (k === 'reset') gsap.to(cam.position, { x: -5.5, y: 19, z: 20, duration: d(0.8), onUpdate: dirt }); },

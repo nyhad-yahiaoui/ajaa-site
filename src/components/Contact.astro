@@ -1,10 +1,9 @@
 ---
-import Seam from './Seam.astro'; import Logo from './Logo.astro'; import Dari from './Dari.astro'; import type { Dict } from '../i18n'; import { SITE, tel } from '../data/site';
+import Logo from './Logo.astro'; import type { Dict } from '../i18n'; import { SITE, tel } from '../data/site';
 interface Props { t: Dict } const { t } = Astro.props; const c = t.contact; const f = c.form;
 const subs = [f.subjects.info, f.subjects.support, f.subjects.visit, ...Object.values(t.support.ways).map((w) => w.subject)];
 ---
-<section class="room r-sky" id="contact" data-room="contact">
-  <Seam at="40%" />
+<section class="sec" id="contact" data-room="contact">
   <div class="wrap con">
     <div class="con-form"><h2>{c.title}</h2><p class="lead">{c.lead}</p>
       <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="form" novalidate>
@@ -24,6 +23,6 @@ const subs = [f.subjects.info, f.subjects.support, f.subjects.visit, ...Object.v
       <h3>{c.write}</h3><p><a href={`mailto:${SITE.email}`} dir="ltr">{SITE.email}</a></p><p><a href={SITE.facebook} target="_blank" rel="noopener">{c.follow}</a></p>
     </address>
   </div>
-  <div class="finale" id="finale"><div class="fin-stage"><Dari id="fin-dari" class="fin-dari" mood="happy" /><Logo soft id="fin-logo" label="AJAA" /></div><p class="fin-l">{c.closing.map((l) => <span>{l}</span>)}</p><button type="button" class="btn" id="fin-again">{c.again}</button></div>
 </section>
-<footer class="foot"><div class="wrap"><p class="f-name">{t.official}</p><p>{t.tagline.join(' ')}</p><p class="small">{t.footer.arch}</p><a class="btn-line" href="#home">{t.footer.top}</a></div></footer>
+<footer class="end" id="end" data-room="end"><canvas id="crowd2" aria-hidden="true"></canvas><div class="wrap"><p class="fin-l">{c.closing.map((l) => <span>{l}</span>)}</p>
+  <div class="foot"><Logo /><p dir="ltr" lang="fr">{t.official}</p><a href="#home">{t.footer.top}</a></div></div></footer>

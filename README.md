@@ -9,7 +9,7 @@ Node 22 ou plus récent.
 - `npm install`
 - `npm run dev` : site en local avec rechargement
 - `npm run build` : version finale dans `dist/`
-- `npm test` : 18 tests dans un vrai navigateur (la première fois : `npx playwright install chromium`)
+- `npm test` : 20 tests dans un vrai navigateur (la première fois : `npx playwright install chromium`)
 - `npm run check` : vérification des types
 - `npm run apercu` : trois pages autonomes dans `apercu/`, à ouvrir d’un double-clic ou à envoyer
 
@@ -20,7 +20,7 @@ Node 22 ou plus récent.
 | Téléphones, e-mail, Facebook, adresse du site | `src/data/site.ts` |
 | Les textes | `src/i18n/fr.ts`, `ar.ts`, `en.ts` (mêmes clés dans les trois) |
 | Les activités et leurs photos | `src/data/activities.ts` |
-| Les pièces, surfaces, couleurs du plan | `src/data/plan.ts` |
+| Les pièces et couleurs du plan | `src/data/plan.ts` |
 | Les chiffres du recensement | `src/data/census.ts` |
 | Les couleurs et la typographie | début de `src/styles/global.css` |
 | Les photos | `public/img/` (WebP), dimensions dans `src/data/images.json` |
@@ -45,15 +45,13 @@ Le site ne publie aucun visage ni nom de personne accompagnée : seulement des m
 
 Bleu : les personnes autistes. Orange : les membres du bureau. Vert : les intervenants. La maison : l'AJAA. Ces trois couleurs ne servent à rien d'autre ; les graphiques, par exemple, sont violets.
 
-## Dari, la mascotte
+## Les silhouettes
 
-`داري`, « ma maison ». Une petite maison qui est aussi une pièce de puzzle : tenon sur le toit, encoche pour la porte. Dessin en aplats dans `src/components/Dari.astro`. Les humeurs et les poses sont dans `src/styles/global.css`, les gestes dans `src/scripts/dari.ts`. Dans la maquette 3D, Dari est une silhouette plate faite du même dessin.
-
-L'humeur se change avec l'attribut `data-mood` : `calm`, `happy`, `joy`, `oh`, `curious`, `quiet`, `phones`, `stress`. La couleur du tenon vient de `--knob`.
+La foule colorée reprend les personnages des calendriers. En haut de page elle se resserre en 23 personnes, puis forme le logo : `src/scripts/crowd.ts` (nombre de personnes : `PEOPLE`). Partout ailleurs, une silhouette est un simple élément `.fg` dans `src/styles/global.css` : `--h` règle sa taille, `--c` sa couleur.
 
 ## Accessibilité
 
-Le « Mode calme » coupe les animations et reste mémorisé ; le réglage « réduire les animations » du système est respecté. L'ouverture ne joue qu'une fois par visite et peut être passée. Tout est utilisable au clavier.
+Le « Mode calme » coupe les animations et reste mémorisé ; le réglage « réduire les animations » du système est respecté. Tout est utilisable au clavier.
 
 ## Mise en ligne (Netlify)
 
@@ -66,4 +64,4 @@ Sans Netlify Forms (en local ou chez un autre hébergeur), le formulaire propose
 
 ## Sources
 
-Mémoire d'architecture sur la salle sensorielle de l'AJAA (plans, axonométries, photos), dépliants de La Cellule et de La Maison, calendrier 2027, recensement de l'ANAA (bureau de Béjaïa, novembre 2025), présentation de Lila Ouali (ANAA, avril 2026).
+Dépliants de La Cellule et de La Maison, calendriers 2027, photos et plan de la maison, recensement de l'ANAA (bureau de Béjaïa, novembre 2025), présentation de Lila Ouali (ANAA, avril 2026).

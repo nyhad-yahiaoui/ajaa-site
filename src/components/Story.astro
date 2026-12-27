@@ -1,18 +1,20 @@
 ---
-import Seam from './Seam.astro'; import type { Dict } from '../i18n'; interface Props { t: Dict } const { t } = Astro.props; const s = t.story;
+import type { Dict } from '../i18n'; interface Props { t: Dict } const { t } = Astro.props; const s = t.story;
+/** Les silhouettes de l'histoire : hauteur à chaque étape (0 = pas encore là). Deux pères et leurs fils, des familles qui les rejoignent, des enfants qui grandissent. */
+const F: [string, number[]][] = [
+  ['#86D3A8', [0, 7.4, 7.4, 7.2, 7.2, 7.2]], ['#F6B13F', [0, 4, 4.6, 7.9, 8, 8]], ['#DD72BA', [0, 0, 7, 6.8, 6.8, 6.8]],
+  ['#8B86CC', [8.6, 8.6, 8.6, 8.2, 8.2, 8.2]], ['#F37D66', [3.6, 3.8, 4.8, 8.8, 9, 9]],
+  ['#74B8E8', [8, 8, 8, 7.8, 7.8, 7.8]], ['#EE6FAE', [3.2, 3.4, 4.4, 8.3, 8.5, 8.5]],
+  ['#97D66F', [0, 7.8, 7.8, 7.6, 7.6, 7.6]], ['#7ACFB8', [0, 3.6, 4.4, 7.6, 7.8, 7.8]], ['#9A86CB', [0, 0, 4, 7.2, 7.4, 7.4]], ['#F29D6B', [0, 0, 0, 0, 0, 8.4]],
+];
 ---
-<section class="room r-butter" id="story" data-room="story">
-  <Seam at="14%" />
-  <div class="wrap story-head"><h2>{s.title}</h2><p class="lead">{s.lead}</p></div>
-  <div class="tl" id="tl"><ol class="tl-track">{s.timeline.map((e, i) => <li class={`tl-c c${i}`}><p class="tl-d">{e.date}</p><h3>{e.title}</h3><p>{e.text}</p></li>)}</ol></div>
-  <div class="wrap">
-    <h2 class="h-mid">{s.missionTitle}</h2>
-    <dl class="mission">{s.mission.map((m) => <div><dt>{m.word}</dt><dd>{m.text}</dd></div>)}</dl>
-    <div class="who">
-      <div class="who-main"><h3>{s.who.title}</h3><p>{s.who.text}</p></div>
-      <div class="who-goals"><h3>{s.goals.title}</h3><ul class="ticks">{s.goals.items.map((g) => <li>{g}</li>)}</ul></div>
-      <div class="who-vals"><h3>{s.values.title}</h3><ul class="vals">{s.values.items.map((v) => <li>{v}</li>)}</ul></div>
-    </div>
-    <blockquote class="big-q"><p>{s.quote}</p></blockquote>
+<section class="sec story" id="story" data-room="story">
+  <div class="wrap hd"><h2>{s.title}</h2><p class="lead">{s.lead}</p></div>
+  <div class="wrap tl" id="tl" data-n="0">
+    <div class="tl-stage" aria-hidden="true"><div class="tl-home"></div><div class="figs">{F.map(([c, h]) => <i class="fg" data-h={h.join(',')} style={`--h:${h[0]};--c:${c}`}></i>)}</div></div>
+    <ol class="tl-list">{s.timeline.map((e, i) => <li class:list={[i === 0 && 'on']}><p class="tl-d">{e.date}</p><h3>{e.title}</h3><p>{e.text}</p></li>)}</ol>
   </div>
+  <div class="wrap mission"><h2>{s.missionTitle}</h2><dl>{s.mission.map((m) => <div><dt>{m.word}</dt><dd>{m.text}</dd></div>)}</dl></div>
+  <div class="wrap who"><div><h3>{s.who.title}</h3><p>{s.who.text}</p></div><div><h3>{s.goals.title}</h3><ul>{s.goals.items.map((g) => <li>{g}</li>)}</ul></div><div><h3>{s.values.title}</h3><ul>{s.values.items.map((v) => <li>{v}</li>)}</ul></div></div>
+  <blockquote class="wrap say"><p>{s.quote}</p></blockquote>
 </section>

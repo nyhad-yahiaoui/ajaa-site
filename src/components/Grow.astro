@@ -1,18 +1,11 @@
 ---
-/** « Aidez-nous à grandir » : commander les calendriers PDF. La plante gagne une branche par calendrier choisi. */
-import Pic from './Pic.astro'; import Dari from './Dari.astro'; import type { Dict } from '../i18n'; import { CALENDRIERS } from '../data/calendars';
+/** « Aidez-nous à grandir » : commander les calendriers PDF. Les silhouettes grandissent à chaque calendrier choisi. */
+import Pic from './Pic.astro'; import type { Dict } from '../i18n'; import { CALENDRIERS } from '../data/calendars';
 interface Props { t: Dict } const { t } = Astro.props; const g = t.support.grow; const lang = t.meta.lang as 'fr' | 'ar' | 'en';
 ---
 <div class="wrap grow" id="grow" data-n="0" data-subject={g.subject} data-msg={g.message}>
   <div class="grow-hd"><h2>{g.title}</h2><p class="lead">{g.lead}</p></div>
-  <div class="grow-art" aria-hidden="true">
-    <svg viewBox="0 0 320 420"><g class="plant"><path class="stem" d="M160 330C156 270 168 220 160 150 156 112 162 84 160 60" pathLength="1" />
-      <g class="br b1"><path d="M160 282c-40 6-66-12-74-46 38-4 66 12 74 46z" /><path d="M161 262c30 2 52-12 60-38-32-4-54 10-60 38z" /><circle cx="86" cy="232" r="17" fill="#F9A8BC" /></g>
-      <g class="br b2"><path d="M163 206c38 4 64-14 72-48-38-4-66 14-72 48z" /><path d="M162 188c-28 0-48-14-54-38 30-2 50 12 54 38z" /><circle cx="236" cy="152" r="17" fill="#9CC8F5" /></g>
-      <g class="br b3"><path d="M160 118c-30 0-50-14-58-40 32-2 52 12 58 40z" /><path d="M160 104c28-2 46-16 52-40-30 0-48 14-52 40z" /><circle cx="160" cy="46" r="24" fill="#FFD27A" /></g></g>
-      <path d="M96 330h128l-13 66a20 20 0 0 1-20 16h-62a20 20 0 0 1-20-16z" fill="#7E67C9" /><rect x="84" y="314" width="152" height="30" rx="13" fill="#9A83DE" /></svg>
-    <Dari class="grow-dari" mood="curious" id="grow-dari" />
-  </div>
+  <div class="grow-art figs" aria-hidden="true"><i class="fg" style="--c:#74B8E8"></i><i class="fg" style="--c:#F6B13F"></i><i class="fg" style="--c:#EE6FAE"></i></div>
   <ul class="cals" aria-label={g.pick}>{CALENDRIERS.map((c) => <li><button type="button" class="calb" data-cal={c.nom[lang]} aria-pressed="false">
     <span class:list={["sheetc", c.paysage && "wide"]}><i class="rings" aria-hidden="true"></i>{c.couverture ? <Pic name={c.couverture} alt="" sizes="260px" /> : <span class="nocover">{g.noCover}</span>}</span>
     <strong>{c.nom[lang]}</strong><span class="price">{c.prix ? `${c.prix} ${g.currency}` : g.noPrice}</span><span class="tick">{g.chosen}</span></button></li>)}</ul>

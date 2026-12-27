@@ -1,0 +1,15 @@
+---
+/** L'ouverture : une foule, puis 23 personnes, puis la maison. Dessinée dans un canevas, conduite par le défilement. En mode calme, une version fixe la remplace. */
+import Logo from './Logo.astro'; import type { Dict } from '../i18n';
+interface Props { t: Dict } const { t } = Astro.props; const h = t.hero; const G = ['blue', 'orange', 'green'] as const;
+---
+<section class="opening" id="home" data-room="home">
+  <div class="pin">
+    <canvas id="crowd" aria-hidden="true"></canvas>
+    <div class="cap c0"><h1>{t.tagline[0].replace(/\.$/, '')}</h1><p>{h.intro}</p><a class="go" href="#story">{h.cta}</a></div>
+    <div class="cap c1 mv"><h2>{h.people.title}</h2><p>{h.people.text}</p></div>
+    <div class="cap c2 mv"><h2>{h.together}</h2></div>
+    <ul class="trio mv" data-on="blue">{G.map((k) => <li data-g={k}><button type="button" data-piece={k} aria-pressed={k === 'blue' ? 'true' : 'false'}>{h.pieces[k].name}</button><p>{h.pieces[k].text}</p></li>)}</ul>
+  </div>
+  <div class="still"><div class="still-l"><h2>{h.together}</h2><Logo label="AJAA" /></div><dl>{G.map((k) => <div data-g={k}><dt>{h.pieces[k].name}</dt><dd>{h.pieces[k].text}</dd></div>)}</dl></div>
+</section>
