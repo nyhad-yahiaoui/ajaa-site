@@ -8,8 +8,8 @@ const fill = (s: string) => s.replaceAll('{n}', String(TODAY.wait.n)).replace('{
 <Base lang={lang} page="home">
   <section class="tale" id="tale">
     <div class="stage"><div class="hero">
-      <div class="hero-tx"><h1>{h.h1.map((l) => <span>{l}</span>)}</h1></div>
-      <p class="hero-l">{h.intro}</p>
+      <div class="hero-tx"><h1>{h.h1.map((l) => <><span>{l}</span>{' '}</>)}</h1></div>
+      <div class="hero-l"><p>{h.intro}</p><p>{h.logo}</p></div>
       <div class="hero-r"><Btn href={go('maison')}>{h.cta}</Btn><a class="ln" href={go('soutenir')}>{x.nav.soutenir}</a></div>
       <svg class="house" viewBox={LOGO_VIEWBOX} role="img" aria-label={t.hero.pieces.house.name}>{(['green', 'orange', 'blue'] as const).map((k) => <g class="mv" data-k={k}><g class={`in in-${k}`}><path d={LOGO_PATHS[k]} fill={LOGO_COLORS[k]} /></g></g>)}</svg>
       <p class="hero-s" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6" /></svg>{h.scroll}</p></div>

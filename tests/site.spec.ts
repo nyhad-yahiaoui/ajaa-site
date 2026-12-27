@@ -25,6 +25,7 @@ test('Tous les liens internes mènent quelque part', async ({ page, request }) =
 for (const [w, h] of [[1440, 900], [1280, 640], [820, 1180], [390, 844], [320, 640]]) test(`Aucun débordement latéral à ${w} × ${h}`, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' }); await page.setViewportSize({ width: w, height: h }); for (const u of ALL.filter((x) => !x.startsWith('/en'))) { await page.goto(u); expect(await over(page), u).toBeLessThanOrEqual(0); }
 });
+test('L’accueil dit d’abord qui nous sommes', async ({ page }) => { for (const [u, n] of [['/', 'Association Jeunes et Adultes Autistes'], ['/en/', 'Association for Autistic Young People and Adults'], ['/ar/', 'جمعية شباب وكبار التوحديين']]) { await page.goto(u); await expect(page.getByRole('heading', { level: 1, name: n })).toBeVisible(); await expect(page.locator('.hero-l p')).toHaveCount(2); } });
 test('Ouverture : une seule fois, sans bloquer la page', async ({ page }) => {
   await page.goto('/'); await expect(page.locator('html')).toHaveClass(/intro/); await expect(page.locator('.hero .btn')).toBeEnabled(); await page.waitForTimeout(2300); await expect(page.locator('h1')).toBeInViewport();
   const m = await page.locator('.in-blue').evaluate((e) => getComputedStyle(e).transform); expect(m === 'none' || m === 'matrix(1, 0, 0, 1, 0, 0)').toBe(true); await page.reload(); await expect(page.locator('html')).not.toHaveClass(/intro/);
