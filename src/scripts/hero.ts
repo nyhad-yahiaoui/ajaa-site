@@ -5,6 +5,8 @@ gsap.registerPlugin(Draggable);
 type Key = 'blue' | 'orange' | 'green' | 'house';
 const OUT = { blue: { x: 0, y: -46 }, orange: { x: 46, y: 20 }, green: { x: -46, y: 20 } } as const;
 
+/** La barre du haut n'est jamais confiée à GSAP : il figerait sa position si l'on a déjà défilé pendant l'ouverture. */
+const navShown = () => { $('.nav').style.removeProperty('opacity'); };
 export function initHero() {
   const hero = $('#home'), house = $('#house'), box = $('#meaning'), found = $('#found');
   const P = { blue: $('.pc-blue', house), orange: $('.pc-orange', house), green: $('.pc-green', house) };
@@ -36,10 +38,10 @@ export function initHero() {
     const W = innerWidth, mob = W < 900, u = 830 / house.getBoundingClientRect().width; // unités du SVG par pixel
     const b = house.getBoundingClientRect(), cx = (W / 2 - (b.left + b.width / 2)) * u, eyes = $$('.pc-eyes', house), lids = $$('.pc-lids', house);
     const sx = (mob ? 0.34 : 0.33) * W * u, sy = innerHeight * u;
-    gsap.set('.hero-text,.keys,.hint,.nav,.hero-aja', { clearProps: 'opacity' });
+    gsap.set('.hero-text,.keys,.hint,.hero-mascot', { clearProps: 'opacity' }); navShown();
     tl = gsap.timeline({ onComplete: end });
     tl.set(eyes, { opacity: 1 }, 0).set('.skip-intro', { display: 'inline-flex' }, 0)
-      .set([$('.hero-text'), $('.keys'), $('.hint'), $('.nav'), $('.hero-aja')], { opacity: 0 }, 0)
+      .set([$('.hero-text'), $('.keys'), $('.hint'), $('.hero-mascot')], { opacity: 0 }, 0).call(() => { $('.nav').style.opacity = '0'; }, [], 0)
       .fromTo(P.blue, { x: cx - sx * 0.1, y: -sy * 0.95, rotation: -24, scale: 0.9 }, { y: -sy * 0.06, x: cx * 0.8, rotation: 9, duration: 1.1, ease: 'power3.out' }, 0) // curieuse : arrive de haut et regarde autour
       .fromTo(P.green, { x: cx - sx * 1.9, y: sy * 0.12, rotation: 0, scale: 0.92 }, { x: cx * 0.8 - sx * 0.55, y: sy * 0.1, duration: 1.5, ease: 'power2.out' }, 0.15) // posée : glisse sans se presser
       .fromTo(P.orange, { x: cx + sx * 1.9, y: sy * 0.1, rotation: 0, scale: 0.92 }, { x: cx * 0.8 + sx * 0.55, y: sy * 0.06, duration: 1.1, ease: 'power1.out' }, 0.35) // énergique : rebondit
@@ -52,11 +54,11 @@ export function initHero() {
       .addLabel('click', 3.7).to(house, { scaleY: 0.93, scaleX: 1.04, transformOrigin: '50% 100%', duration: 0.1 }, 'click').to(house, { scaleY: 1, scaleX: 1, duration: 0.9, ease: 'elastic.out(1.1,.38)' }, 'click+=.1')
       .to(eyes, { opacity: 0, duration: 0.3 }, 'click+=.3').from('.sun', { y: 200, duration: 1.3, ease: 'power3.out' }, 'click-=.4')
       .call(() => root.classList.remove('intro'), undefined, 'click+=.35')
-      .to([$('.hero-text'), $('.nav')], { opacity: 1, duration: 0.6 }, 'click+=.45').from('.tag-l', { yPercent: 50, stagger: 0.14, duration: 0.8, ease: 'power3.out' }, 'click+=.45').to(['.keys', '.hint'], { opacity: 1, duration: 0.5 }, 'click+=.9').fromTo('.hero-aja', { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.8, ease: 'back.out(1.8)' }, 'click+=.9');
+      .to($('.hero-text'), { opacity: 1, duration: 0.6 }, 'click+=.45').call(navShown, [], 'click+=.45').from('.tag-l', { yPercent: 50, stagger: 0.14, duration: 0.8, ease: 'power3.out' }, 'click+=.45').to(['.keys', '.hint'], { opacity: 1, duration: 0.5 }, 'click+=.9').fromTo('.hero-mascot', { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.8, ease: 'back.out(1.8)' }, 'click+=.9');
   }
   function end() {
     root.classList.remove('intro'); store.set('ajaa-intro', '1', 'session'); $('.skip-intro').style.display = 'none';
-    gsap.set($$('.pc-eyes,.pc-pupil', house), { clearProps: 'all' }); gsap.set(['.hero-text', '.keys', '.hint', '.nav', '.hero-aja', '.tag-l', '.sun', house], { clearProps: 'all' }); gsap.set(all, { x: 0, y: 0, rotation: 0, scale: 1 });
+    gsap.set($$('.pc-eyes,.pc-pupil', house), { clearProps: 'all' }); gsap.set(['.hero-text', '.keys', '.hint', '.hero-mascot', '.tag-l', '.sun', house], { clearProps: 'all' }); navShown(); gsap.set(all, { x: 0, y: 0, rotation: 0, scale: 1 });
   }
   $('.skip-intro').addEventListener('click', () => { tl?.progress(1); $<HTMLElement>('.hero-act .btn').focus({ preventScroll: true }); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && tl?.isActive()) tl.progress(1); });

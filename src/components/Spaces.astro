@@ -1,13 +1,13 @@
 ---
-import Seam from './Seam.astro'; import Aja from './Aja.astro'; import Pic from './Pic.astro'; import type { Dict } from '../i18n';
-import axo from '../data/axo.json'; import { ROOMS, ROOM_ORDER, WALLS, WET } from '../data/plan'; import { SHOW_PLACEHOLDERS } from '../data/site';
+import Seam from './Seam.astro'; import Mascot from './Mascot.astro'; import Pic from './Pic.astro'; import type { Dict } from '../i18n';
+import axo from '../data/axo.json'; import { ROOMS, ROOM_ORDER, WALLS, WET } from '../data/plan'; import { START, toAxo } from '../data/walk'; import { SHOW_PLACEHOLDERS } from '../data/site';
 interface Props { t: Dict } const { t } = Astro.props; const s = t.spaces;
 const pts = (p: readonly (readonly number[])[]) => p.map((q) => q.join(',')).join(' ');
+const [wx, wy] = toAxo(START);
 const hot = axo as unknown as Record<string, number[][][]>;
 ---
 <section class="room r-navy" id="spaces" data-room="spaces">
   <Seam at="72%" />
-  <div class="peek" aria-hidden="true"><span class="hand">{t.aja.here}</span><Aja pose="coucou" /></div>
   <div class="wrap"><div class="hd"><h2>{s.title}</h2><p class="lead">{s.lead}</p></div></div>
   <div class="wrap expo" id="expo" data-mode="axo">
     <div class="stage">
@@ -15,12 +15,13 @@ const hot = axo as unknown as Record<string, number[][][]>;
       <div class="view v-model"><div id="model"></div><p class="v-msg" data-fail={s.noWebgl}>{s.loading}</p>
         <div class="zoom"><button type="button" data-z="in" class="btn-round" aria-label={s.zoomIn}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></button><button type="button" data-z="out" class="btn-round" aria-label={s.zoomOut}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg></button><button type="button" data-z="reset" class="zoom-all">{s.reset}</button></div>
       </div>
-      <div class="view v-axo"><svg viewBox="0 0 1232 602" role="group" aria-label={t.photos.axo}><image href="/img/axo.webp" width="1232" height="602" />{ROOM_ORDER.map((r) => <g class="hot" data-room-id={r} role="button" tabindex="0" aria-label={s.rooms[r].name}>{hot[r].map((p) => <polygon points={pts(p)} />)}</g>)}</svg></div>
+      <div class="view v-axo"><svg viewBox="0 0 1232 602" role="group" aria-label={t.photos.axo}><image href="/img/axo.webp" width="1232" height="602" />{ROOM_ORDER.map((r) => <g class="hot" data-room-id={r} role="button" tabindex="0" aria-label={s.rooms[r].name}>{hot[r].map((p) => <polygon points={pts(p)} />)}</g>)}<g class="walker" data-view="axo" transform={`translate(${wx} ${wy})`} aria-hidden="true"><ellipse rx="17" ry="6" /><g class="walker-in"><Mascot pose="marche" box={[-26, -58, 52, 60]} /></g></g></svg></div>
       <div class="view v-plan"><svg viewBox="-6 -4 842 424" role="group" aria-label={s.modes.plan}>
         {WET.map((p) => <polygon points={pts(p)} class="wet" />)}
         {ROOM_ORDER.map((r) => <g class="hot" data-room-id={r} role="button" tabindex="0" aria-label={s.rooms[r].name}>{ROOMS[r].polys.map((p) => <polygon points={pts(p)} style={`fill:${ROOMS[r].color}`} />)}</g>)}
         {WALLS.map(([a, b, c, d, k]) => <rect class={`wl ${k}`} x={a} y={b} width={c - a} height={d - b} />)}
         <circle class="wl w" cx="175" cy="216" r="7" />
+        <g class="walker" data-view="plan" transform={`translate(${START[0]} ${START[1]})`} aria-hidden="true"><ellipse rx="17" ry="6" /><g class="walker-in"><Mascot pose="marche" box={[-19, -42, 38, 44]} /></g></g>
       </svg></div>
       <p class="mode-hint">{(['model', 'axo', 'plan'] as const).map((m) => <span data-for={m}>{s.modeHint[m]}</span>)}</p>
     </div>

@@ -55,7 +55,7 @@ export function initCensus() {
 export function initSupport() {
   const drop = $('#drop'), svg = $('#sup-svg'), W = $$('[data-way]');
   W.forEach((b) => b.addEventListener('click', () => { W.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); drop.style.fill = b.style.getPropertyValue('--bg'); drop.style.opacity = '1'; const s = $<HTMLSelectElement>('#f-subject'); s.value = b.dataset.subject!;
-    const done = () => { svg.classList.add('full'); $('.sup-state').textContent = UI.placed; emit('placed'); }; $('.cal').hidden = b.dataset.way !== 'calendar';
+    const done = () => { svg.classList.add('full'); $('.sup-state').textContent = UI.placed; emit('placed'); }; $('.cal').hidden = b.dataset.way !== 'calendar'; $<HTMLAnchorElement>('#sup-cta').href = b.dataset.way === 'calendar' && document.querySelector('#grow') ? '#grow' : '#contact';
     if (isCalm()) { gsap.set(drop, { x: 0, y: 0, scale: 1, rotation: 0 }); return done(); }
     const f = $('svg', b).getBoundingClientRect(), t = svg.getBoundingClientRect(), u = 420 / t.width / 1.5; svg.classList.remove('full');
     gsap.fromTo(drop, { x: (f.left - t.left - t.width * 0.42) * u, y: (f.top - t.top - t.height * 0.66) * u, scale: 0.4, rotation: rtl ? 60 : -60 }, { x: 0, y: 0, scale: 1, rotation: 0, duration: 0.95, ease: 'power3.inOut', onComplete: () => { done(); gsap.fromTo(svg, { scaleY: 0.96 }, { scaleY: 1, transformOrigin: '50% 100%', duration: 0.7, ease: 'elastic.out(1,.4)' }); } }); }));
@@ -74,6 +74,6 @@ export function initForm() {
 export function initGrow() {
   const g = document.querySelector<HTMLElement>('#grow'); if (!g) return; // section absente tant que la vente n'est pas ouverte
   const B = $$('.calb', g), go = $<HTMLButtonElement>('#grow-order'), out = $('.grow-state', g), G = UI.grow;
-  B.forEach((b) => b.addEventListener('click', () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); const n = B.filter((x) => x.getAttribute('aria-pressed') === 'true').length; g.dataset.n = String(n); go.disabled = !n; out.textContent = [G.none, G.one, G.two, G.three][Math.min(n, 3)]; }));
+  B.forEach((b) => b.addEventListener('click', () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); const n = B.filter((x) => x.getAttribute('aria-pressed') === 'true').length; g.dataset.n = String(n); go.disabled = !n; out.textContent = [G.none, G.one, G.two, G.three][Math.min(n, 3)]; emit('grown', n); }));
   go.addEventListener('click', () => { const pick = B.filter((x) => x.getAttribute('aria-pressed') === 'true').map((x) => '- ' + x.dataset.cal).join('\n'); const m = $<HTMLTextAreaElement>('#f-message'); $<HTMLSelectElement>('#f-subject').value = g.dataset.subject!; const kept = m.dataset.order && m.value.startsWith(m.dataset.order) ? m.value.slice(m.dataset.order.length) : m.value ? '\n\n' + m.value : '\n'; const order = `${g.dataset.msg}\n${pick}`; m.value = order + kept; m.dataset.order = order; $('#form').scrollIntoView({ block: 'center', behavior: isCalm() ? 'auto' : 'smooth' }); $('#f-name').focus({ preventScroll: true }); });
 }

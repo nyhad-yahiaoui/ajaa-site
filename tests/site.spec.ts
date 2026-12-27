@@ -51,9 +51,16 @@ test('le site parle de la maison, sans architecture', async ({ page }) => {
 test('aujourd’hui : une pièce par personne, dans les trois langues', async ({ page }) => {
   for (const p of ['/', '/ar/', '/en/']) { await page.goto(p); const n = page.locator('.td-board'); for (const [i, c] of [28, 28, 37].entries()) await expect(n.nth(i).locator('path')).toHaveCount(c); await expect(page.locator('#today h2')).toContainText('56'); for (const x of ['15', '37']) await expect(page.locator('#today .lead')).toContainText(x); expect(await page.locator('main').textContent()).not.toMatch(/\{\w+\}/); }
 });
-test('Aja répond, dans les trois langues', async ({ page }) => {
-  for (const p of ['/', '/ar/', '/en/']) { await page.goto(p); const m = page.locator('#aja'); await m.scrollIntoViewIfNeeded(); await expect(m.locator('.aja')).toHaveAttribute('data-pose', 'lire');
-    for (const k of ['bonjour', 'ensemble', 'question', 'joie', 'merci']) { const b = m.locator(`[data-say=${k}]`); await b.click(); await expect(m.locator('.aja')).toHaveAttribute('data-pose', k); await expect(m.locator('.meet-say')).toHaveText((await b.textContent())!); } }
+test('la barre du haut revient, même si l’on descend pendant l’ouverture', async ({ page }) => {
+  await page.goto('/'); for (let i = 0; i < 5; i++) { await page.mouse.wheel(0, 400); await page.waitForTimeout(80); } await expect(page.locator('.calm-btn')).not.toBeInViewport(); await page.waitForTimeout(6000);
+  await page.mouse.wheel(0, -120); await expect(page.locator('.calm-btn')).toBeInViewport({ ratio: 1 }); await expect(page.locator('.nav')).toHaveCSS('opacity', '1');
+});
+for (const [m, tol] of [['axo', 60], ['plan', 40]] as const) test(`la mascotte marche jusqu’à la pièce choisie (${m})`, async ({ page }) => {
+  await page.goto('/'); expect(await page.evaluate(() => document.body.innerText)).not.toMatch(/\bAja\b/); await page.locator('#expo').scrollIntoViewIfNeeded();
+  await page.locator(`.modes [data-mode=${m}]`).click(); const w = page.locator(`.v-${m} .walker`); await expect(w).toBeVisible(); const h = (await w.boundingBox())!.height; expect(h).toBeGreaterThan(14); expect(h).toBeLessThan(70);
+  for (const r of ['kitchen', 'fine']) { await page.locator(`[data-pick=${r}]`).click(); await expect.poll(() => page.evaluate(([m, r]) => { const c = (e: Element) => { const b = e.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; }; const a = c(document.querySelector(`.v-${m} .walker ellipse`)!), b = c(document.querySelector(`.v-${m} [data-room-id=${r}]`)!); return Math.hypot(a[0] - b[0], a[1] - b[1]); }, [m, r]), { timeout: 9000 }).toBeLessThan(tol); }
+  await expect(async () => { await page.mouse.wheel(0, -60); await expect(page.locator('.nav')).not.toHaveClass(/\bup\b/, { timeout: 400 }); await page.waitForTimeout(400); await expect(page.locator('.calm-btn')).toBeInViewport({ timeout: 400 }); }).toPass({ timeout: 6000 }); // la barre du haut revient quand on remonte
+  await page.locator('.calm-btn').click(); const t = await w.getAttribute('transform'); await page.waitForTimeout(2500); expect(await w.getAttribute('transform')).toBe(t);
 });
 test('avant / après règle toute la pièce', async ({ page }) => {
   await page.goto('/'); await page.locator('[data-all="1"]').click(); await expect(page.locator('#adapt')).toHaveAttribute('data-n', '4'); await expect(page.locator('[data-all="1"]')).toHaveAttribute('aria-pressed', 'true');
@@ -102,8 +109,8 @@ test('mode calme : mémorisé, sans animation', async ({ page }) => {
 test('réglage système « moins d’animations » respecté', async ({ browser }) => {
   const c = await browser.newContext({ reducedMotion: 'reduce', baseURL: 'http://localhost:4321' }); const page = await c.newPage(); await page.goto('/'); await expect(page.locator('.hero-text')).toBeVisible(); await expect(page.locator('html')).not.toHaveClass(/intro/); await c.close();
 });
-test('calendriers : fermés au public, ou commande complète', async ({ page }) => {
-  await quiet(page); await page.goto('/#support'); const g = page.locator('#grow'); if (!process.env.BOUTIQUE) { await expect(g).toHaveCount(0); return; }
+test('calendriers : commande complète', async ({ page }) => {
+  await quiet(page); await page.goto('/#support'); const g = page.locator('#grow'); await expect(page.locator('.calb img')).toHaveCount(3);
   const go = page.locator('#grow-order'); await expect(go).toBeDisabled(); const b = page.locator('.calb'); await b.nth(0).click(); await b.nth(2).click(); await expect(g).toHaveAttribute('data-n', '2'); await go.click();
   await expect(page.locator('#f-subject')).toHaveValue('Calendrier 2027'); await expect(page.locator('#f-message')).toHaveValue(/- Calendrier mural A4\n- Calendrier de bureau A5/); await expect(page.locator('#f-name')).toBeFocused();
   await b.nth(0).click(); await go.click(); await expect(page.locator('#f-message')).not.toHaveValue(/mural A4/);

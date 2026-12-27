@@ -3,7 +3,7 @@ export interface Calendrier { id: string; nom: { fr: string; ar: string; en: str
 export const CALENDRIERS: Calendrier[] = [
   { id: 'mural', nom: { fr: 'Calendrier mural A4', ar: 'رزنامة حائطية A4', en: 'A4 wall calendar' }, prix: null, couverture: 'calendrier' },
   { id: 'planning', nom: { fr: 'Planning A3', ar: 'مخطّط سنوي A3', en: 'A3 year planner' }, prix: null, couverture: 'planning', paysage: true },
-  { id: 'bureau', nom: { fr: 'Calendrier de bureau A5', ar: 'رزنامة مكتب A5', en: 'A5 desk calendar' }, prix: null, couverture: null },
+  { id: 'bureau', nom: { fr: 'Calendrier de bureau A5', ar: 'رزنامة مكتب A5', en: 'A5 desk calendar' }, prix: null, couverture: 'bureau', paysage: true },
 ];
-/** Mettre à true pour ouvrir la vente au public. En attendant, BOUTIQUE=1 npm run dev permet de voir la section. */
-export const VENTE_OUVERTE = false || import.meta.env.BOUTIQUE === '1';
+/** Mettre à false pour retirer la section du site. */
+export const VENTE_OUVERTE: boolean = true;

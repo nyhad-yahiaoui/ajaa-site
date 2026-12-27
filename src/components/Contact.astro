@@ -1,5 +1,5 @@
 ---
-import Seam from './Seam.astro'; import Logo from './Logo.astro'; import Aja from './Aja.astro'; import type { Dict } from '../i18n'; import { SITE, tel } from '../data/site';
+import Seam from './Seam.astro'; import Logo from './Logo.astro'; import Mascot from './Mascot.astro'; import type { Dict } from '../i18n'; import { SITE, tel } from '../data/site';
 interface Props { t: Dict } const { t } = Astro.props; const c = t.contact; const f = c.form;
 const subs = [f.subjects.info, f.subjects.support, f.subjects.visit, ...Object.values(t.support.ways).map((w) => w.subject)];
 ---
@@ -15,7 +15,7 @@ const subs = [f.subjects.info, f.subjects.support, f.subjects.visit, ...Object.v
         <div class="fd"><label for="f-subject">{f.subject}</label><select id="f-subject" name="subject">{subs.map((s) => <option>{s}</option>)}</select></div>
         <div class="fd full"><label for="f-message">{f.message}</label><textarea id="f-message" name="message" rows="5" required aria-describedby="e-message"></textarea><p class="err" id="e-message"></p></div>
         <div class="full send"><button class="btn" type="submit">{f.send}</button><p class="small">{f.privacy}</p></div>
-        <div class="full form-end"><Aja pose="merci" /><div class="form-msg" role="status"></div></div>
+        <div class="full form-end"><Mascot pose="merci" /><div class="form-msg" role="status"></div></div>
       </form></div>
     <address class="con-info">
       <h3>{c.where}</h3><p><strong>{t.spaces.maison.name}</strong><br />{t.spaces.maison.address}</p><p><strong>{t.spaces.cellule.name}</strong><br />{t.spaces.cellule.address}</p><p><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SITE.mapQuery)}`} target="_blank" rel="noopener">{c.map}</a></p>
@@ -24,6 +24,6 @@ const subs = [f.subjects.info, f.subjects.support, f.subjects.visit, ...Object.v
       <h3>{c.write}</h3><p><a href={`mailto:${SITE.email}`} dir="ltr">{SITE.email}</a></p><p><a href={SITE.facebook} target="_blank" rel="noopener">{c.follow}</a></p>
     </address>
   </div>
-  <div class="finale" id="finale"><div class="fin-stage"><Logo soft id="fin-logo" label="AJAA" /></div><p class="fin-l">{c.closing.map((l) => <span>{l}</span>)}</p><button type="button" class="btn" id="fin-again">{c.again}</button><Aja pose="dormir" class="fin-aja" /></div>
+  <div class="finale" id="finale"><div class="fin-stage"><Logo soft id="fin-logo" label="AJAA" /></div><p class="fin-l">{c.closing.map((l) => <span>{l}</span>)}</p><button type="button" class="btn" id="fin-again">{c.again}</button><Mascot pose="dormir" class="fin-mascot" /></div>
 </section>
 <footer class="foot"><div class="wrap"><p class="f-name">{t.official}</p><p>{t.tagline.join(' ')}</p><a class="btn-line" href="#home">{t.footer.top}</a></div></footer>

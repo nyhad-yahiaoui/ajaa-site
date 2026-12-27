@@ -1,11 +1,11 @@
 ---
-import Seam from './Seam.astro'; import Aja from './Aja.astro'; import Person from './Person.astro'; import type { Dict } from '../i18n';
+import Seam from './Seam.astro'; import Mascot from './Mascot.astro'; import Person from './Person.astro'; import type { Dict } from '../i18n';
 interface Props { t: Dict } const { t } = Astro.props; const a = t.autism; const S = ['sight', 'sound', 'smell', 'touch', 'balance', 'body'] as const; const R = ['light', 'noise', 'clutter', 'refuge'] as const;
 ---
 <section class="room r-lav" id="autism" data-room="autism">
   <Seam at="80%" />
   <div class="wrap"><div class="hd"><h2>{a.title}</h2><p class="lead">{a.lead}</p></div>
-    <div class="learn" aria-hidden="true"><Aja pose="apprendre" /><span class="hand">{t.aja.learn}</span></div>
+    <div class="learn" aria-hidden="true"><Mascot pose="apprendre" /><span class="hand">{t.mascot.learn}</span></div>
     <ul class="parts">{a.parts.map((p) => <li><h3>{p.t}</h3><p>{p.d}</p></li>)}</ul><p class="small">{a.source}</p>
     <div class="senses-hd"><h3 class="h-mid">{a.sensesTitle}</h3><p>{a.sensesText}</p></div>
     <div class="mix" id="mix">

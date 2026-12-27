@@ -1,5 +1,5 @@
 ---
-import Logo from './Logo.astro'; import Aja from './Aja.astro';
+import Logo from './Logo.astro'; import Mascot from './Mascot.astro';
 import type { Dict } from '../i18n'; interface Props { t: Dict } const { t } = Astro.props;
 // Béjaïa en gradins : trois rangées de façades sur la colline, toujours identiques d'un rendu à l'autre
 const rnd = (n: number) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
@@ -21,7 +21,7 @@ const keys = ['blue', 'orange', 'green', 'house'] as const;
       <div class="meaning" id="meaning" aria-live="polite"><p class="m-text">{t.hero.intro}</p></div>
       <div class="hero-act"><a class="btn" href="#story">{t.hero.cta}</a><button class="btn-line replay" type="button">{t.hero.replay}</button></div>
     </div>
-    <button type="button" class="hero-aja" aria-label={`${t.aja.name} : ${t.aja.hello}`}><span class="hand">{t.aja.hello}</span><Aja pose="bonjour" /></button>
+    <button type="button" class="hero-mascot" aria-label={t.mascot.hello}><span class="hand">{t.mascot.hello}</span><Mascot pose="bonjour" /></button>
     <div class="hero-house">
       <div class="house-box"><Logo id="house" soft eyes label={`AJAA. ${t.hero.pieces.house.name}`} /></div>
       <ul class="keys">{keys.map((k) => <li><button type="button" class={`key key-${k}`} data-key={k} aria-pressed="false"><i aria-hidden="true"></i>{t.hero.pieces[k].name}</button></li>)}</ul>

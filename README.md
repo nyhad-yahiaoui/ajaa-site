@@ -34,7 +34,7 @@ Les informations absentes des sources sont affichées dans un cadre en pointill�
 
 ### Vente des calendriers : « Aidez-nous à grandir »
 
-La section est prête mais fermée. Pour la voir : `BOUTIQUE=1 npm run dev`. Pour l'ouvrir : compléter noms, prix et couvertures dans `src/data/calendars.ts`, puis y passer `VENTE_OUVERTE` à `true`.
+La section est ouverte. Les commandes arrivent par le formulaire de contact. Noms, prix (en dinars) et couvertures : `src/data/calendars.ts` ; tant qu'un prix vaut `null`, le site affiche « Prix sur demande ». Pour retirer la section, y passer `VENTE_OUVERTE` à `false`.
 
 La commande arrive comme un message du formulaire de contact. L'association répond avec les coordonnées de paiement, puis envoie le PDF par e-mail. **Ne déposez jamais les PDF dans `public/`** : tout le monde pourrait les télécharger sans payer.
 
@@ -52,7 +52,7 @@ Le logo s'ouvre et se referme dans `src/scripts/hero.ts`. Dans « Aujourd'hui »
 
 ## La mascotte
 
-Aja, « la petite maison qui nous rassemble », est une maison en pièce de puzzle, toute bleue, dessinée en SVG dans `src/components/Aja.astro`. Neuf attitudes se choisissent par `data-pose` ; `src/scripts/aja.ts` anime ses gestes et son regard ; son nom et ses phrases sont dans `src/i18n/*.ts` (`aja`).
+Une petite maison en pièce de puzzle, toute bleue et sans nom, dessinée dans `src/components/Mascot.astro` (attitudes : `data-pose`). Dans « Notre maison », elle marche d'une pièce à l'autre en passant par les portes, au même endroit dans la maquette, le dessin et le plan : trajets dans `src/data/walk.ts`, déplacement dans `src/scripts/walker.ts`. En mode calme, elle ne bouge plus.
 
 ## Accessibilité
 

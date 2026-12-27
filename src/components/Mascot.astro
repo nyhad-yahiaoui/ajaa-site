@@ -1,10 +1,10 @@
 ---
-/** La mascotte : une maison en pièce de puzzle, toute bleue. L'attitude se pilote par data-pose (styles dans global.css, gestes dans scripts/aja.ts). */
-interface Props { pose: 'bonjour' | 'ensemble' | 'question' | 'joie' | 'merci' | 'lire' | 'apprendre' | 'coucou' | 'dormir'; alt?: string; class?: string } const { pose, alt, class: c } = Astro.props;
+/** La mascotte : une maison en pièce de puzzle, toute bleue. L'attitude se pilote par data-pose (styles dans global.css, gestes dans scripts/mascot.ts). */
+interface Props { pose: 'bonjour' | 'ensemble' | 'question' | 'joie' | 'merci' | 'lire' | 'apprendre' | 'dormir' | 'marche'; alt?: string; class?: string; /** Dans un autre dessin SVG : x, y, largeur, hauteur. */ box?: [number, number, number, number] } const { pose, alt, class: c, box } = Astro.props;
 const B = '#5B8FF2', D = '#3D70DB', L = '#9CC0FF', N = '#17264F';
 ---
-<svg class:list={['aja', c]} data-pose={pose} viewBox="0 0 200 232" role={alt ? 'img' : undefined} aria-label={alt} aria-hidden={alt ? undefined : 'true'}>
-  <g class="a-legs" stroke={D} stroke-width="13" stroke-linecap="round" fill="none"><path d="M76 188v26h-9" /><path d="M124 188v26h9" /></g>
+<svg class:list={['mascot', c]} data-pose={pose} x={box?.[0]} y={box?.[1]} width={box?.[2]} height={box?.[3]} viewBox="0 0 200 232" role={alt ? 'img' : undefined} aria-label={alt} aria-hidden={alt ? undefined : 'true'}>
+  <g class="a-legs" stroke={D} stroke-width="13" stroke-linecap="round" fill="none"><path class="a-leg" d="M76 188v26h-9" /><path class="a-leg" d="M124 188v26h9" /></g>
   <g class="a-all">
     <g stroke={D} stroke-width="13" stroke-linecap="round" fill="none"><path class="a-l" d="M38 140c-15 3-21 14-20 28" /><path class="a-r" d="M162 140c15 3 21 14 20 28" /><path class="a-lu" d="M38 144C22 140 14 126 12 108" /><path class="a-ru" d="M162 144c16-4 24-18 26-36" /></g>
     <path d="M88 62c4-7 3-12-2-17a20 20 0 1 1 28 0c-5 5-6 10-2 17v8H88z" fill={B} />

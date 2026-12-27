@@ -2,10 +2,11 @@ import { animate } from 'motion';
 import { ROOM_ORDER, type RoomId } from '../data/plan';
 import { $, $$, isCalm, on } from './util';
 import { openPhoto } from './sheet';
+import { initWalker, walkTo } from './walker';
 import type { ModelApi } from './model3d';
 
 export function initSpaces() {
-  const expo = $('#expo'); let cur: RoomId = 'sensory', model: ModelApi | null = null, loading = false;
+  const expo = $('#expo'); let cur: RoomId = 'sensory', model: ModelApi | null = null, loading = false, started = false;
   const names = Object.fromEntries($$('[data-pick]').map((b) => [b.dataset.pick, b.textContent!.trim()])) as Record<RoomId, string>;
   function select(r: RoomId) {
     const changed = r !== cur; cur = r;
@@ -15,7 +16,7 @@ export function initSpaces() {
     $$('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== r; });
     const b = $(`[data-pick=${r}]`), list = b.closest('ul')!; if (list.scrollWidth > list.clientWidth) { const d = b.getBoundingClientRect().left - list.getBoundingClientRect().left - 20; list.scrollBy({ left: d, behavior: isCalm() ? 'auto' : 'smooth' }); }
     if (changed && !isCalm()) animate($(`[data-panel=${r}]`), { opacity: [0.3, 1], y: [14, 0] }, { type: 'spring', stiffness: 320, damping: 28 });
-    model?.select(r);
+    model?.select(r); if (changed || started) walkTo(r);
   }
   $$('[data-pick]').forEach((b) => b.addEventListener('click', () => select(b.dataset.pick as RoomId)));
   $$<SVGGElement>('.hot').forEach((h) => { const f = () => select(h.dataset.roomId as RoomId); h.addEventListener('click', f); h.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }); });
@@ -31,7 +32,7 @@ export function initSpaces() {
   }
   $$('.modes button').forEach((b) => b.addEventListener('click', () => mode(b.dataset.mode!)));
   $$('[data-z]').forEach((b) => b.addEventListener('click', () => model?.zoom(b.dataset.z as 'in')));
-  select('sensory');
+  select('sensory'); started = true; initWalker($('.stage', expo));
   // La maquette ne se charge qu'à l'approche de la section
   new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); if (expo.dataset.mode === 'axo') mode('model'); } }, { rootMargin: '700px' }).observe(expo);
 
