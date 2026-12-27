@@ -99,7 +99,7 @@ html[dir=rtl] .official{text-align:right}
 .dari[data-mood=joy] :is(.d-joy,.m-happy),.dari[data-mood=quiet] .d-closed,.dari:is([data-mood=phones],[data-mood=stress]) .d-phones{opacity:1}
 .dari:is([data-mood=joy],[data-mood=quiet]) .d-eyes{opacity:0}
 .d-all{animation:breathe 4.500s ease-in-out infinite;transform-origin:100px 200px}@keyframes breathe{50%{transform:scale(1.012,.982)}}
-.comp{position:fixed;z-index:35;bottom:.7rem;inset-inline-end:.8rem;display:flex;align-items:flex-end;gap:.2rem;pointer-events:none}.comp[hidden]{display:none}.comp.away{visibility:hidden}
+.comp{position:fixed;z-index:35;bottom:.7rem;inset-inline-end:.8rem;display:flex;align-items:flex-end;gap:.2rem;pointer-events:none}.comp[hidden]{display:none}.comp.away,.comp.away .bubble{visibility:hidden}
 .comp-btn{width:clamp(76px,8vw,112px);pointer-events:auto;border-radius:24px}
 .bubble{position:relative;margin-bottom:4.4rem;max-width:min(16.500rem,58vw);background:var(--paper);color:var(--ink);border-radius:20px;border-end-end-radius:4px;padding:.8rem 2.6rem .8rem 1rem;font-size:.98rem;line-height:1.5;pointer-events:auto;box-shadow:0 14px 34px -16px #17264fa0;visibility:hidden;opacity:0}html[dir=rtl] .bubble{padding:.8rem 1rem .8rem 2.6rem}
 .bubble.on{visibility:visible;opacity:1}.b-close{position:absolute;top:0;inset-inline-end:0;width:44px;height:44px;display:grid;place-items:center}
