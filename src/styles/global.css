@@ -1,8 +1,8 @@
 /* ---------- Fondations ---------- */
 :root{
-  --ink:#1C2A56;--ink-2:#4B567E;--paper:#F9F6EF;--white:#FFFEFB;--line:#16244F2e;
+  --ink:#1C2A56;--ink-2:#4B567E;--paper:#EDF4FC;--white:#FFFFFF;--line:#16244F2e;
   --blue:#3557A0;--orange:#F1904D;--green:#51B566;
-  --sky:#DDE8F5;--peach:#F9DFC9;--sage:#D8E8D5;--lilac:#E2D9F3;--sand:#EFE8DA;
+  --sky:#D2E2F6;--peach:#F9DFC9;--sage:#D8E8D5;--lilac:#E2D9F3;--sand:#FBFDFF;
   --serif:'Young Serif','El Messiri Variable',Georgia,serif;--sans:'Atkinson Hyperlegible Next Variable','IBM Plex Sans Arabic',system-ui,sans-serif;
   --s1:.5rem;--s2:.75rem;--s3:1.25rem;--s4:2rem;--s5:3.25rem;--s6:5.25rem;--s7:clamp(5.25rem,10vw,9rem);
   --t1:clamp(2.6rem,1.3rem + 4.6vw,5.25rem);--t2:clamp(2.1rem,1.35rem + 2.6vw,3.75rem);--t3:clamp(1.45rem,1.2rem + .9vw,1.9rem);--big:clamp(1.2rem,1.08rem + .5vw,1.45rem);
@@ -217,8 +217,8 @@ address{grid-column:9/13;font-style:normal;border-top:1.500px solid var(--ink);p
 /* ---------- La plante grandit d'une branche par calendrier choisi ---------- */
 .stem{fill:none;stroke:#5FB394;stroke-width:11;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:.86;transition:stroke-dashoffset .9s var(--out)}
 .br{scale:0;transition:scale .7s cubic-bezier(.3,1.5,.5,1) .25s;fill:#7CC9AC}.b1{transform-origin:160px 280px}.b2{transform-origin:162px 206px}.b3{transform-origin:160px 118px}
-#grow[data-n="1"] .stem{stroke-dashoffset:.62}#grow[data-n="2"] .stem{stroke-dashoffset:.34}#grow[data-n="3"] .stem{stroke-dashoffset:0}
-#grow:not([data-n="0"]) .b1,#grow:is([data-n="2"],[data-n="3"]) .b2,#grow[data-n="3"] .b3{scale:1}
+.pousse[data-n="1"] .stem{stroke-dashoffset:.62}.pousse[data-n="2"] .stem{stroke-dashoffset:.34}.pousse[data-n="3"] .stem{stroke-dashoffset:0}
+.pousse:not([data-n="0"]) .b1,.pousse:is([data-n="2"],[data-n="3"]) .b2,.pousse[data-n="3"] .b3{scale:1}
 .grow-art{position:relative;width:100%;max-width:21rem;align-self:end}.grow-art>svg{display:block;width:88%;overflow:visible}.grow-guide{position:absolute;bottom:0;inset-inline-end:0;width:5.500rem}.grow-guide svg{width:100%;height:auto}
 @media (min-width:1001px){.cals{grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);column-gap:var(--s5)}.cals>*{grid-column:2}.cals-hd{grid-column:1/-1!important}.grow-art{grid-column:1!important;grid-row:2/5;position:sticky;top:calc(var(--top) + 2rem);align-self:start}}
 @media (max-width:1000px){.grow-art{max-width:15rem;margin-inline:auto}}
@@ -229,3 +229,5 @@ address{grid-column:9/13;font-style:normal;border-top:1.500px solid var(--ink);p
 .skit{display:block;width:100%;height:auto;overflow:visible}.skit .world>path,.skit .world>g:not(.m)>path,.skit .world>g:not(.m)>circle{stroke:#16244F;stroke-width:3.200;stroke-linecap:round;stroke-linejoin:round}.skit [stroke=none],.skit [stroke=none] *{stroke:none!important}.skit [stroke="#4E9A4B"]{stroke:#4E9A4B!important;stroke-width:6!important}
 .skit.sm{max-width:18rem}html[dir=rtl] :is(.sk-school,.sk-pace){scale:-1 1}.story-l .skit{margin-top:var(--s4);max-width:26rem}.who .skit{margin-top:var(--s4)}.kin .skit{grid-column:8/13;align-self:center}
 @media (max-width:860px){.kin .skit{grid-column:1/-1;max-width:26rem}}
+.sent-art{width:11rem}.sent-art .guide{width:9.500rem}.sent-art>svg{display:block;width:100%;height:auto;overflow:visible}.sent[data-kind=order] .sent-art{width:9rem}.sent[data-kind=donate] .sent-art{width:15rem}.sent ul{margin-block:.3rem .9rem;font-weight:650}.sent ol{margin-bottom:1rem;padding-inline-start:1.200rem;list-style:decimal}.sent li+li{margin-top:.3rem}
+@media (max-width:620px){.sent[data-kind=donate] .sent-art{width:13rem}}
