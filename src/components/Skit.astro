@@ -1,0 +1,68 @@
+---
+/** Petites scènes jouées par le guide : chacune raconte le texte qu'elle accompagne. Le dessin fixe est l'image finale de la scène ; src/scripts/skits.ts la met en mouvement, sauf en mode calme. */
+import Mascot from './Mascot.astro';
+export type SkitId = 'school' | 'parents' | 'pace' | 'door' | 'calm' | 'volunteer' | 'join' | 'donate' | 'partner';
+interface Props { id: SkitId; class?: string } const { id, class: c } = Astro.props;
+const small = ['volunteer', 'join', 'donate', 'partner'].includes(id);
+const box: Record<string, string> = { pace: '0 0 480 330', calm: '0 0 420 330', door: '0 0 480 340' };
+/** Une personne : un corps de pièce et sa tête en tenon. */
+const who = (x: number, y: number, h: number) => { const w = h * 0.52, r = h * 0.15, b = y - h * 0.66; return `M${x - w / 2} ${y}V${b + 8}q0-8 8-8H${x - r * 0.62}q3-5-1-9a${r} ${r} 0 1 1 ${r * 1.24 + 2} 0q-4 4-1 9H${x + w / 2 - 8}q8 0 8 8V${y}z`; };
+const O = '#F6B98A', G = '#A9D8B4';
+---
+<svg class:list={['skit', `sk-${id}`, small && 'sm', c]} data-skit={id} viewBox={box[id] ?? (small ? '0 0 260 170' : '0 0 480 300')} aria-hidden="true"><g class="world">
+{id === 'school' && <>
+  <path class="ln-g" d="M28 252V126h108v126z" fill="#E7DCC6" /><path d="M18 128h128l-14-26H32z" fill="#C98F6B" /><path d="M82 102V66M82 68l28 9-28 9z" fill="#F2DA98" />
+  <g class="win-s" fill="#8A97BD"><path d="M42 146h22v26H42zM100 146h22v26h-22zM42 188h22v26H42zM100 188h22v26h-22z" /></g><path d="M70 252v-46h24v46z" fill="#8A5A3C" />
+  <path d="M352 252v-92l52-44 52 44v92z" fill="#D6C8F0" /><path class="lit" d="M366 172h24v26h-24zM418 172h24v26h-24z" fill="#FFE58A" /><path class="lit" d="M388 252v-40h32v40z" fill="#FFE58A" />
+  <path d="M8 252h212v11c13-7 22 1 22 9s-9 16-22 9v13H8z" fill="#EFE3CC" />
+  <g class="gap"><path d="M220 252h92v42h-92v-13c13 7 22-1 22-9s-9-16-22-9z" fill="#9FC0F3" /></g><path d="M312 252h160v42H312z" fill="#EFE3CC" />
+  <g class="m"><Mascot pose="walk" box={[268, 158, 82, 96]} /></g><g class="ask" opacity="0"><path d="M246 128c-1-14 22-14 20 1-1 8-10 8-10 16M256 156v1" fill="none" stroke-width="5" /></g>
+</>}
+{id === 'parents' && <>
+  <path d="M20 262h440" fill="none" /><g class="floor"><path d="M140 262h200v14H140z" fill="#EFE3CC" /></g>
+  <g class="wl"><path d="M146 262V148h16v114z" fill="#D6C8F0" /></g><g class="wr"><path d="M318 262V148h16v114z" fill="#D6C8F0" /></g>
+  <g class="roof"><path d="M124 150l116-92 116 92h-26l-90-70-90 70z" fill="#C98F6B" /></g>
+  <g class="heart"><path d="M240 132c-22-14-20-34-8-34 5 0 8 5 8 8 0-3 3-8 8-8 12 0 14 20-8 34z" fill="#F3A5B5" /></g>
+  <g class="m"><Mascot pose="wave" box={[194, 154, 94, 110]} /></g>
+  <g class="pa"><path d={who(88, 262, 118)} fill={O} /><path class="arm" d="M116 206q18-8 30-26" fill="none" /></g><g class="pb"><path d={who(392, 262, 128)} fill={O} /><path class="arm" d="M362 202q-16-8-28-26" fill="none" /></g>
+</>}
+{id === 'pace' && <>
+  <path d="M20 98h380" fill="none" stroke-dasharray="1 11" /><path d="M20 202h380" fill="none" stroke-dasharray="1 11" /><path d="M20 306h380" fill="none" stroke-dasharray="1 11" />
+  <path d="M136 202c0-10 8-14 34-14s34 4 34 14z" fill="#CFC3EE" />
+  {[98, 202, 306].map((y, i) => <g class={`fl f${i}`}><path d={`M428 ${y}V${y - 64}`} fill="none" /><path d={`M428 ${y - 64}l36 12-36 12z`} fill={['#F2DA98', '#F3CBC0', '#C9E2CB'][i]} /></g>)}
+  {[98, 202, 306].map((y, i) => <g class={`m m${i}`}><Mascot pose={i === 1 ? 'wave' : 'walk'} box={[346, y - 78, 68, 80]} /></g>)}
+</>}
+{id === 'door' && <>
+  <path d="M20 296h440" fill="none" /><path d="M176 296V112h128v184z" fill="#FFF3C4" /><path d="M160 296V96h160v200h-16V112H176v184z" fill="#FFFEFB" />
+  <g class="m"><Mascot pose="wave" box={[194, 180, 98, 116]} /></g>
+  <g class="leaf"><path d="M304 112l44 18v184l-44-18z" fill="#8FB4F0" /><circle cx="338" cy="222" r="5" fill="#16244F" /></g>
+  <g class="shut" opacity="0"><path d="M176 112h128v184H176z" fill="#8FB4F0" /><circle cx="194" cy="210" r="5" fill="#16244F" /></g>
+  <g class="roof2"><path d="M54 98L240 18l186 80z" fill="#FFFEFB" /></g>
+  <g class="pa"><path d={who(104, 296, 138)} fill="#FFD9B8" /><path d="M72 218q-16-56 2-116M136 218q14-56-2-116" fill="none" /></g>
+  <g class="pb"><path d={who(406, 296, 128)} fill="#FFD9B8" /><path d="M374 238q-14-2-28-12" fill="none" /></g>
+</>}
+{id === 'calm' && <>
+  <path d="M40 40l170 30v170L40 296z" fill="#C7CDDA" /><path d="M380 40L210 70v170l170 56z" fill="#D8DDE7" /><path d="M210 240l170 56H40z" fill="#B4BCCD" /><path d="M96 50v228M153 60v199M267 60v199M324 50v228M40 168l170-13 170 13" fill="none" stroke-width="1.6" opacity=".5" />
+  <g class="breath"><circle cx="210" cy="186" r="84" fill="#FFFEFB" opacity=".55" stroke="none" /></g>
+  <g class="noise" opacity="0"><path d="M130 92l12 16 10-18 12 20M262 84l10 18 12-18 10 20M112 158l14 8-10 12 16 8M306 152l-14 10 12 10-16 10M196 72l6 14 10-14 6 14" fill="none" stroke-width="4" /></g>
+  <g class="m"><Mascot pose="calm" box={[152, 122, 116, 136]} /></g><path d="M128 262c0-22 18-30 82-30s82 8 82 30-18 30-82 30-82-8-82-30z" fill="#7F6BB5" />
+</>}
+{id === 'volunteer' && <>
+  <path d="M10 156h240" fill="none" /><path d="M172 156l-6-30h48l-6 30z" fill="#C98F6B" />
+  <g class="grow-p"><path d="M190 126V66" fill="none" stroke="#4E9A4B" stroke-width="6" /><path d="M190 104c-20 0-28-12-28-20 18 0 28 8 28 20zM190 94c18 0 26-10 26-18-16 0-26 6-26 18z" fill="#A5D39B" /><circle cx="190" cy="56" r="15" fill="#F7B1C0" /><circle cx="190" cy="56" r="5" fill="#FFE58A" /></g>
+  <g class="m"><Mascot pose="walk" box={[34, 62, 82, 96]} /></g><g class="can"><path d="M112 82h32v28h-32z" fill="#9CC3EA" /><path d="M144 90l20-12M112 88c-14-2-14 18 0 16" fill="none" /></g><g class="drops" fill="#5E9BDC" stroke="none" opacity="0"><circle cx="170" cy="92" r="3.500" /><circle cx="178" cy="102" r="3.500" /><circle cx="172" cy="112" r="3.500" /></g>
+</>}
+{id === 'join' && <>
+  <path d="M10 156h240" fill="none" /><g class="m"><Mascot pose="walk" box={[20, 70, 74, 87]} /></g><g class="m2"><path d={who(206, 156, 92)} fill={G} /><path class="arm" d="M184 110q-10-8-12-20" fill="none" /></g><g class="ball"><circle cx="126" cy="36" r="13" fill="#F2DA98" /><path d="M114 32q12 8 24 0M126 23v26" fill="none" stroke-width="2" /></g>
+</>}
+{id === 'donate' && <>
+  <path d="M10 156h240" fill="none" /><path d="M136 156V84l50-40 50 40v72z" fill="#D6C8F0" /><path class="lit" d="M150 98h22v22h-22zM200 98h22v22h-22zM174 156v-28h24v28z" fill="#FFE58A" /><path d="M172 66h28" fill="none" stroke-width="5" />
+  <g class="coin"><circle cx="186" cy="22" r="13" fill="#F2C75C" /><path d="M186 15v14" fill="none" /></g><g class="m"><Mascot pose="wave" box={[26, 62, 82, 96]} /></g>
+</>}
+{id === 'partner' && <>
+  <path d="M10 156h240" fill="none" />
+  <g class="ml"><path d="M78 156V92h52v20c14-8 24 1 24 12s-10 20-24 12v20z" fill="#9FC0F3" /></g><g class="mr"><path d="M182 156V92h-52v20c14-8 24 1 24 12s-10 20-24 12v20z" fill="#F2DA98" /></g>
+  <g class="spark" fill="none"><path d="M130 78V62M108 82l-8-13M152 82l8-13" /></g>
+  <g class="m"><Mascot pose="walk" box={[6, 76, 70, 82]} /></g><g class="m2"><path d={who(214, 156, 88)} fill={O} /><path d="M193 112l-12 6" fill="none" /></g>
+</>}
+</g></svg>

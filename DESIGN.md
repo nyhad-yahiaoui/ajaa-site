@@ -32,3 +32,5 @@ Sept pages : Accueil, L'association, La maison, La communauté, Comprendre l'aut
 - **La maison** s'ouvre sur le dessin où le guide se promène ; la maquette 3D (chargée seulement si on la demande) et le plan montrent les mêmes pièces, avec le guide au même endroit.
 - **Les activités** sont dix tuiles illustrées. Chacune s'ouvre sur ses propres photos (`src/data/activities.ts`).
 - **La plante** de « Aidez-nous à grandir » gagne une branche par calendrier choisi par le visiteur. Elle ne compte pas les ventes réelles.
+- **Couleurs** : le bleu, l'orange et le vert sont un ton plus doux que ceux du logo d'origine (#204493, #F07F31, #38AC50), à la demande de l'association, et identiques dans le logo du site et sur les pages. Les imprimés gardent les couleurs d'origine.
+- **Les scènes du guide** (`Skit.astro`, `src/scripts/skits.ts`) remplacent les photos à côté des textes. Elles ne jouent que lorsqu'elles sont visibles et s'arrêtent en mode calme. Les photos d'activités n'apparaissent que dans leur catégorie.
