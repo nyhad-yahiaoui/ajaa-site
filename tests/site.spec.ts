@@ -80,7 +80,7 @@ test('Chaque activité s’ouvre sur ses propres photos', async ({ page }) => {
   await page.goto('/maison/'); for (const b of await page.locator('[data-open]').all()) { const id = await b.getAttribute('data-open'); await b.click(); await expect(page.locator('#box h3')).toBeVisible(); const n = await page.locator('#box img').evaluateAll(async (l) => { for (const i of l as HTMLImageElement[]) { i.loading = 'eager'; await i.decode(); } return l.length; }); if (id !== 'care') expect(n, id!).toBeGreaterThan(0); await page.locator('.box-x').click(); await expect(page.locator('#box')).toBeHidden(); }
 });
 test('Les scènes du guide jouent à l’écran et s’arrêtent en mode calme', async ({ page }) => {
-  for (const [p, n] of [['', 1], ['association/', 2], ['maison/', 1], ['communaute/', 1], ['soutenir/', 4]] as const) { await page.goto('/' + p); await expect(page.locator('[data-skit]'), p).toHaveCount(n); }
+  for (const [p, n] of [['', 1], ['association/', 2], ['maison/', 1], ['communaute/', 1], ['comprendre/', 4], ['soutenir/', 4]] as const) { await page.goto('/' + p); await expect(page.locator('[data-skit]'), p).toHaveCount(n); }
   await page.goto('/soutenir/'); const k = page.locator('[data-skit=volunteer]'); await k.scrollIntoViewIfNeeded(); await expect(k).toHaveAttribute('data-state', 'play'); await page.waitForTimeout(900); await expect(k.locator('.can')).toHaveAttribute('transform', /./);
   await page.locator('.calm-btn').click(); await expect(k).toHaveAttribute('data-state', 'still'); expect(await k.locator('.world').evaluate((e) => getComputedStyle(e).opacity)).toBe('1'); expect(['', 'matrix(1,0,0,1,0,0)']).toContain((await k.locator('.grow-p').getAttribute('transform')) ?? '');
 });
@@ -113,7 +113,7 @@ test('Clavier : lien d’évitement et contour visible', async ({ page }) => { a
 test('Le logo garde ses tracés et ses proportions', async ({ page }) => { await page.goto('/'); const r = await page.locator('.brand svg, .house').evaluateAll((s) => s.map((x) => { const b = x.getBoundingClientRect(); return b.width / b.height; })); for (const q of r) expect(q).toBeCloseTo(830 / 613, 1); });
 for (const [w, h] of [[390, 664], [820, 1180], [1440, 800]]) test(`En défilant, aucun dessin ne passe sur un texte (${w} × ${h})`, async ({ page }) => {
   await page.setViewportSize({ width: w, height: h });
-  for (const u of ['/', '/ar/', '/association/', '/ar/association/', '/maison/', '/communaute/', '/soutenir/', '/ar/soutenir/']) {
+  for (const u of ['/', '/ar/', '/association/', '/ar/association/', '/comprendre/', '/ar/comprendre/', '/maison/', '/communaute/', '/soutenir/', '/ar/soutenir/']) {
     await page.goto(u);
     const hits = await page.evaluate(async () => {
       const art = [...document.querySelectorAll('[data-skit], .grow-art')], txt = [...document.querySelectorAll('main :is(h1,h2,h3,p,li,a,button)')], out = new Set<string>();
@@ -135,3 +135,4 @@ test('Le merci suit la demande : commande, don ou message', async ({ page }) => 
   }
 });
 test('Le siège figure parmi les adresses', async ({ page }) => { for (const [u, a] of [['/contact/', 'Stade scolaire Naceria'], ['/en/contact/', 'Stade scolaire Naceria'], ['/ar/contact/', 'الناصرية']]) { await page.goto(u); await expect(page.locator('#siege')).toContainText(a); await expect(page.locator('#siege a')).toHaveAttribute('href', /Naceria/); } });
+test('Comprendre l’autisme : quatre blocs alignés', async ({ page }) => { for (const w of [1440, 1100]) for (const u of ['/comprendre/', '/ar/comprendre/', '/en/comprendre/']) { await page.setViewportSize({ width: w, height: 900 }); await page.goto(u); const b = await page.locator('.facets dl > div').evaluateAll((d) => d.map((x) => { const r = x.getBoundingClientRect(), t = x.querySelector('dd')!.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.width), Math.round(t.top)]; })); expect(b).toHaveLength(4); for (const x of b) expect(x, u).toEqual(b[0]); } });

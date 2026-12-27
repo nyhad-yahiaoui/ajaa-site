@@ -1,9 +1,9 @@
 ---
 /** Petites scènes jouées par le guide : chacune raconte le texte qu'elle accompagne. Le dessin fixe est l'image finale de la scène ; src/scripts/skits.ts la met en mouvement, sauf en mode calme. */
 import Mascot from './Mascot.astro';
-export type SkitId = 'school' | 'parents' | 'pace' | 'door' | 'calm' | 'volunteer' | 'join' | 'donate' | 'partner';
+export type SkitId = 'school' | 'parents' | 'pace' | 'door' | 'calm' | 'volunteer' | 'join' | 'donate' | 'partner' | 'talk' | 'repeat' | 'feel' | 'support';
 interface Props { id: SkitId; class?: string } const { id, class: c } = Astro.props;
-const small = ['volunteer', 'join', 'donate', 'partner'].includes(id);
+const small = ['volunteer', 'join', 'donate', 'partner', 'talk', 'repeat', 'feel', 'support'].includes(id);
 const box: Record<string, string> = { pace: '0 0 480 330', calm: '0 0 420 330', door: '0 0 480 340' };
 /** Une personne : un corps de pièce et sa tête en tenon. */
 const who = (x: number, y: number, h: number) => { const w = h * 0.52, r = h * 0.15, b = y - h * 0.66; return `M${x - w / 2} ${y}V${b + 8}q0-8 8-8H${x - r * 0.62}q3-5-1-9a${r} ${r} 0 1 1 ${r * 1.24 + 2} 0q-4 4-1 9H${x + w / 2 - 8}q8 0 8 8V${y}z`; };
@@ -64,5 +64,26 @@ const O = '#F6B98A', G = '#A9D8B4';
   <g class="ml"><path d="M78 156V92h52v20c14-8 24 1 24 12s-10 20-24 12v20z" fill="#9FC0F3" /></g><g class="mr"><path d="M182 156V92h-52v20c14-8 24 1 24 12s-10 20-24 12v20z" fill="#F2DA98" /></g>
   <g class="spark" fill="none"><path d="M130 78V62M108 82l-8-13M152 82l8-13" /></g>
   <g class="m"><Mascot pose="walk" box={[6, 76, 70, 82]} /></g><g class="m2"><path d={who(214, 156, 88)} fill={O} /><path d="M193 112l-12 6" fill="none" /></g>
+</>}
+{id === 'talk' && <>
+  <path d="M10 156h240" fill="none" /><g class="m"><Mascot pose="wave" box={[22, 74, 72, 84]} /></g><g class="m2"><path d={who(214, 156, 88)} fill={G} /></g>
+  <g class="say"><path d="M70 12h82q8 0 8 8v34q0 8-8 8H92l-14 13 2-13H70q-8 0-8-8V20q0-8 8-8z" fill="#FFFFFF" /></g>
+  <g class="words" opacity="0" fill="none"><path d="M74 26h74M74 37h64M74 48h44" /></g><g class="dot" opacity="0" fill="none"><path d="M100 37h22" /></g>
+  <g class="pic"><path d="M111 53c-20-12-18-29-7-29 4 0 7 4 7 7 0-3 3-7 7-7 11 0 13 17-7 29z" fill="#F3A5B5" /></g>
+</>}
+{id === 'repeat' && <>
+  <path d="M10 156h240" fill="none" /><g class="m"><Mascot pose="walk" box={[20, 74, 72, 84]} /></g>
+  <g class="piano"><path d="M112 156v-24h16v24zM224 156v-24h16v24z" fill="#C98F6B" /><path d="M100 132V96q0-8 8-8h132q8 0 8 8v36z" fill="#C98F6B" /></g>
+  <g class="k0"><path d="M108 104h33v18h-33z" fill="#FFFFFF" /></g><g class="k1"><path d="M141 104h33v18h-33z" fill="#FFFFFF" /></g><g class="k2"><path d="M174 104h33v18h-33z" fill="#FFFFFF" /></g><g class="k3"><path d="M207 104h33v18h-33z" fill="#FFFFFF" /></g><g class="blacks"><path d="M136 104h10v9h-10zM169 104h10v9h-10zM202 104h10v9h-10z" fill="#16244F" /></g>
+  {[[124, '#9FC0F3', 74], [157, '#F2C75C', 58], [190, '#F3A5B5', 42]].map(([x, f, y], i) => <g class={`n${i}`}><path d={`M${+x + 7} ${y}v-26l12 5`} fill="none" /><circle cx={x} cy={y} r="8" fill={String(f)} /></g>)}
+</>}
+{id === 'feel' && <>
+  <path d="M10 156h240" fill="none" /><g class="m"><Mascot pose="walk" box={[24, 74, 72, 84]} /></g>
+  <g class="bell"><path d="M196 102c0-26 8-38 22-38s22 12 22 38l6 10h-56z" fill="#F2C75C" /><path d="M218 64v-9M211 116q7 9 14 0" fill="none" /></g>
+  <g class="w0" fill="none"><path d="M184 74q-10 16 0 32" /></g><g class="w1" fill="none"><path d="M168 64q-16 26 0 52" /></g><g class="w2" fill="none"><path d="M150 54q-22 36 0 72" /></g><g class="w3" fill="none"><path d="M132 44q-28 46 0 92" /></g>
+</>}
+{id === 'support' && <>
+  <path d="M10 156h70v-22h56v-22h56V90h58" fill="none" /><g class="flag" fill="none"><path d="M236 90V46" /><path d="M236 46l-24 9 24 9z" fill="#F2DA98" /></g>
+  <g class="m"><Mascot pose="walk" box={[134, 34, 68, 80]} /></g><g class="m2"><path d={who(108, 134, 78)} fill={G} /><path class="arm" d="M126 92q10-2 18-10" fill="none" /></g>
 </>}
 </g></svg>

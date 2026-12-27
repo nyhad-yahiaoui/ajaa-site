@@ -1,7 +1,8 @@
 ---
-import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import Next from '../../components/Next.astro'; import Btn from '../../components/Btn.astro'; import Room from '../../components/Room.astro';
+import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import Next from '../../components/Next.astro'; import Btn from '../../components/Btn.astro'; import Room from '../../components/Room.astro'; import Skit from '../../components/Skit.astro';
 import { DICT, langPaths, type Lang } from '../../i18n'; import { CENSUS } from '../../data/census';
 export const getStaticPaths = langPaths; const { lang } = Astro.props as { lang: Lang }; const t = DICT[lang]; const a = t.autism, c = t.census;
+const FACETS = ['talk', 'repeat', 'feel', 'support'] as const;
 const S = ['sight', 'sound', 'smell', 'touch', 'balance', 'body'] as const; const V = [82, 90, 40, 65, 25, 50]; const R = ['light', 'noise', 'clutter', 'refuge'] as const;
 const say = (k: (typeof S)[number], v: number) => (v < 34 ? a.senses[k].low : v > 66 ? a.senses[k].high : a.senses[k].mid);
 const pc = (n: number) => (lang === 'fr' ? String(n).replace('.', ',') + '\u00a0%' : n + '%'); const tabs = ['age', 'level', 'town', 'sex'] as const;
@@ -10,7 +11,7 @@ const ui = { senses: a.senses, states: a.roomStates };
 ---
 <Base lang={lang} page="comprendre">
   <Head title={a.title} lead={a.lead} />
-  <section class="wrap facets"><dl>{a.parts.map((p) => <div><dt>{p.t}</dt><dd>{p.d}</dd></div>)}</dl><p class="note">{a.source}</p></section>
+  <section class="wrap facets"><dl>{a.parts.map((p, i) => <div><dt><Skit id={FACETS[i]} />{p.t}</dt><dd>{p.d}</dd></div>)}</dl><p class="note">{a.source}</p></section>
   <section class="field f-lilac"><div class="wrap senses">
     <div class="sen-hd"><h2>{a.sensesTitle}</h2><p class="big">{a.sensesText}</p></div>
     <div class="sen-v"><svg viewBox="-300 -190 600 380" role="img" aria-label={a.shapeLabel}><g class="rings"><circle r="150" /><circle r="100" /><circle r="50" /></g><path id="blob" /><g id="dots"></g><g id="sl"></g></svg></div>
