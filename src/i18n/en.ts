@@ -46,7 +46,7 @@ const en: Dict = {
   },
   spaces: {
     title: 'Come in, make yourself at home',
-    lead: "Two apartments in Tala Merkha that became one house. Choose a room and come in.",   reset: 'Whole house', loading: 'The model is on its way',
+    lead: "Two apartments in Tala Merkha that became one house. Choose a room and come in.",   reset: 'Whole house', modes: { model: 'Model', axo: 'Drawing', plan: 'Plan' }, modeHint: { model: 'Drag to turn, touch a room to enter it.', axo: 'The house seen from above. Touch a room.', plan: 'Every room at a glance. Touch a room.' }, noWebgl: "The model cannot be shown here. The drawing and the plan show the same rooms.", zoomIn: 'Zoom in', zoomOut: 'Zoom out', seePhoto: 'Enlarge the photo', loading: 'The model is on its way',
     pick: 'Choose a room', prev: 'Previous room', next: 'Next room', uses: 'People come here to',
     rooms: {
       sensory: { name: 'Sensory room', purpose: 'Exploring through the senses', text: 'Mats of varied textures to explore by touch. People come to look for sensations, or to meet them again gently.', uses: ['Do multisensory activities', 'Explore by touch'] },

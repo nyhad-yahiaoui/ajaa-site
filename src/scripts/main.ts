@@ -23,13 +23,14 @@ if (page === 'home') {
   B.forEach((b) => { b.addEventListener('click', () => show(b)); b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(b); }); });
 }
 if (page === 'maison') {
+  import('./box').then((m) => { m.initBox(); $$('[data-open]').forEach((b) => b.addEventListener('click', () => m.openActivity(b.dataset.open!))); });
   const L = $$('[data-light]'); L.forEach((b) => b.addEventListener('click', () => { press(L, b); $('#light').classList.toggle('night', b.dataset.light === '1'); }));
-  const F = $$('[data-filter]'); F.forEach((b) => b.addEventListener('click', () => { press(F, b); const f = b.dataset.filter!; $$('.act-l > li').forEach((l) => { l.hidden = f !== 'all' && !l.dataset.programs!.split(' ').includes(f); }); }));
+  const F = $$('[data-filter]'); F.forEach((b) => b.addEventListener('click', () => { press(F, b); const f = b.dataset.filter!; $$('.mosaic > li').forEach((l) => { l.hidden = f !== 'all' && !l.dataset.programs!.split(' ').includes(f); }); }));
 }
 if (page === 'comprendre') import('./senses').then((m) => m.initSenses());
 if (document.querySelector('#grow')) {
   const T = json('ui-grow'), B = $$('.calb'), go = $<HTMLButtonElement>('#grow-order'), out = $('.grow-state'); const chosen = () => B.filter((b) => b.getAttribute('aria-pressed') === 'true');
-  const sync = () => { const n = chosen().length; go.disabled = !n; out.textContent = T[Math.min(n, 3)]; }; sync(); B.forEach((b) => b.addEventListener('click', () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); sync(); }));
+  const sync = () => { const n = chosen().length; go.disabled = !n; out.textContent = T[Math.min(n, 3)]; $('#grow').dataset.n = String(Math.min(n, 3)); }; sync(); B.forEach((b) => b.addEventListener('click', () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); sync(); }));
   go.addEventListener('click', () => { location.href = go.dataset.href + chosen().map((b) => b.dataset.id).join('+'); });
 }
 if (page === 'contact') import('./contact').then((m) => m.initContact());
