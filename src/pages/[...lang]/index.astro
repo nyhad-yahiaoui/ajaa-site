@@ -14,7 +14,7 @@ import Companion from '../../components/Companion.astro';
 import { DICT, type Lang } from '../../i18n';
 export const getStaticPaths = () => [{ params: { lang: undefined }, props: { lang: 'fr' } }, { params: { lang: 'ar' }, props: { lang: 'ar' } }, { params: { lang: 'en' }, props: { lang: 'en' } }];
 const { lang } = Astro.props as { lang: Lang }; const t = DICT[lang];
-const ui = { dari: t.dari, found: t.hero.found, calmOn: t.nav.calmOn, calmOff: t.nav.calmOff, meanings: t.hero.pieces, senses: t.autism.senses, roomStates: t.autism.roomStates, form: t.contact.form, placed: t.support.placed, empty: t.support.empty, close: t.nav.close, email: 'aja.autiste.bejaia@gmail.com' };
+const ui = { dari: t.dari, found: t.hero.found, calmOn: t.nav.calmOn, calmOff: t.nav.calmOff, meanings: t.hero.pieces, senses: t.autism.senses, roomStates: t.autism.roomStates, form: t.contact.form, placed: t.support.placed, grow: t.support.grow, empty: t.support.empty, close: t.nav.close, email: 'aja.autiste.bejaia@gmail.com' };
 ---
 <Base lang={lang}>
   <Nav lang={lang} t={t} />

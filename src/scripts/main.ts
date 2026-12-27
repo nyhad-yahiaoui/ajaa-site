@@ -4,7 +4,7 @@ import { initDari } from './dari';
 import { initFinale, initHero } from './hero';
 import { initSpaces } from './spaces';
 import { initSheet } from './sheet';
-import { initActivities, initAdapt, initCensus, initCommunity, initForm, initMix, initParallax, initSupport, initTimeline } from './sections';
+import { initActivities, initAdapt, initCensus, initCommunity, initForm, initGrow, initMix, initParallax, initSupport, initTimeline } from './sections';
 
 let undo: (() => void)[] = [];
 const motionOn = () => { undo = [initTimeline(), initParallax()]; };
@@ -24,7 +24,7 @@ function initPlaces() {
   const read = () => { ticking = false; const m = innerHeight * 0.5; let hit: HTMLElement | null = null; for (const e of els) { const b = e.getBoundingClientRect(); if (b.top <= m && b.bottom > m) hit = e; } if (!hit) return; const p = hit.dataset.group ?? hit.dataset.room!; if (p === last) return; last = p; const sec = hit.closest<HTMLElement>('section')!.id; document.body.dataset.place = sec; $$('.menu a[href^="#"]').forEach((a) => (a.getAttribute('href') === '#' + (sec === 'census' ? 'autism' : sec) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))); emit('place', p); };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(read); } }, { passive: true }); read();
 }
-initNav(); initDari(); initHero(); initSheet(); initSpaces(); initActivities(); initCommunity(); initMix(); initAdapt(); initCensus(); initSupport(); initForm(); initFinale();
+initNav(); initDari(); initHero(); initSheet(); initSpaces(); initActivities(); initCommunity(); initMix(); initAdapt(); initCensus(); initSupport(); initGrow(); initForm(); initFinale();
 if (isCalm()) $('#tl').classList.add('stack'); else motionOn();
 initPlaces();
 document.fonts?.ready.then(() => { ScrollTrigger.refresh(); if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' as ScrollBehavior }); });

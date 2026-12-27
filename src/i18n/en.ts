@@ -146,7 +146,9 @@ const en: Dict = {
     ways: {
       volunteer: { name: 'Volunteer', text: 'Give time, a skill, a presence.', subject: 'Volunteering' }, join: { name: 'Join an activity', text: 'Share a workshop, an outing, a passion.', subject: 'Joining an activity' }, donate: { name: 'Donate', text: 'The association lives mainly on parents’ contributions and occasional donations. Every gift helps.', subject: 'Donation' }, calendar: { name: 'Give the 2027 calendar', text: 'All profits fund activities and projects.', subject: '2027 calendar' }, partner: { name: 'Become a partner', text: "Company, school, institution, association: let's build something together.", subject: 'Partnership' },
     },
-    pick: 'Choose', cta: 'Talk to us about it', placed: 'The house is complete. Thank you.', empty: 'Your place', todo: 'To complete: bank or postal account details for donations, calendar price and points of sale.',
+    pick: 'Choose', cta: 'Talk to us about it', placed: 'The house is complete. Thank you.', empty: 'Your place',
+    grow: { title: 'Help us grow', lead: "AJAA's 2027 calendar comes in three PDF versions. Profits fund activities and projects.", pick: 'Choose one or more calendars', noCover: 'Cover to come', noPrice: 'Price to complete', currency: 'DZD', chosen: 'Chosen', steps: ['Choose your calendars and send your order.', 'We reply with the payment details.', 'Once payment is received, the PDF arrives by email.'], order: 'Order', none: 'Choose at least one calendar.', one: 'One calendar chosen. It is sprouting.', two: 'Two calendars chosen. Another branch.', three: 'All three calendars. Everything is in bloom.', subject: '2027 calendar', message: 'Hello, I would like to order the 2027 calendar as a PDF:' },
+    todo: 'To complete: bank or postal account details for donations, calendar price and points of sale.',
   },
   contact: {
     title: 'The door is open', lead: 'A question, a visit, an idea? Write to us.',

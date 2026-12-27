@@ -31,6 +31,12 @@ Si une clé manque dans une langue, `npm run check` le signale.
 
 Les informations absentes des sources sont affichées dans un cadre en pointillés : membres du bureau, coordonnées de don, prix et points de vente du calendrier. Remplacez le texte dans les trois fichiers `src/i18n/`, ou masquez tous les encadrés avec `SHOW_PLACEHOLDERS = false` dans `src/data/site.ts`.
 
+### Vente des calendriers : « Aidez-nous à grandir »
+
+La section est prête mais fermée. Pour la voir : `BOUTIQUE=1 npm run dev`. Pour l'ouvrir : compléter noms, prix et couvertures dans `src/data/calendars.ts`, puis y passer `VENTE_OUVERTE` à `true`.
+
+La commande arrive comme un message du formulaire de contact. L'association répond avec les coordonnées de paiement, puis envoie le PDF par e-mail. **Ne déposez jamais les PDF dans `public/`** : tout le monde pourrait les télécharger sans payer.
+
 ## Photos et vie privée
 
 Le site ne publie aucun visage ni nom de personne accompagnée : seulement des mains, des gestes, des lieux. Avant d'ajouter une photo où quelqu'un est reconnaissable, obtenez l'accord écrit de la personne (et de son représentant légal si nécessaire) et gardez-en la trace : photo, personne, date, usages autorisés, date de retrait éventuelle. N'enregistrez pas ce registre dans le dépôt du site.

@@ -69,3 +69,9 @@ export function initForm() {
     catch { const p = document.createElement('p'), a = document.createElement('a'); p.textContent = T.fail; a.className = 'btn'; a.textContent = T.mail; a.href = `mailto:${UI.email}?subject=${encodeURIComponent(F('subject').value)}&body=${encodeURIComponent(`${F('message').value}\n\n${F('name').value}\n${F('email').value}\n${F('phone').value}`)}`; msg.replaceChildren(p, a); }
     b.disabled = false; b.textContent = T.send; });
 }
+export function initGrow() {
+  const g = document.querySelector<HTMLElement>('#grow'); if (!g) return; // section absente tant que la vente n'est pas ouverte
+  const B = $$('.calb', g), go = $<HTMLButtonElement>('#grow-order'), out = $('.grow-state', g), G = UI.grow, d = $('#grow-dari');
+  B.forEach((b) => b.addEventListener('click', () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); const n = B.filter((x) => x.getAttribute('aria-pressed') === 'true').length; g.dataset.n = String(n); go.disabled = !n; out.textContent = [G.none, G.one, G.two, G.three][Math.min(n, 3)]; setMood(d, (['curious', 'happy', 'happy', 'joy'] as const)[Math.min(n, 3)]); }));
+  go.addEventListener('click', () => { const pick = B.filter((x) => x.getAttribute('aria-pressed') === 'true').map((x) => '- ' + x.dataset.cal).join('\n'); const m = $<HTMLTextAreaElement>('#f-message'); $<HTMLSelectElement>('#f-subject').value = g.dataset.subject!; const kept = m.dataset.order && m.value.startsWith(m.dataset.order) ? m.value.slice(m.dataset.order.length) : m.value ? '\n\n' + m.value : '\n'; const order = `${g.dataset.msg}\n${pick}`; m.value = order + kept; m.dataset.order = order; $('#form').scrollIntoView({ block: 'center', behavior: isCalm() ? 'auto' : 'smooth' }); $('#f-name').focus({ preventScroll: true }); });
+}

@@ -174,6 +174,7 @@ const fr = {
       partner: { name: 'Devenir partenaire', text: 'Entreprise, école, institution, association : construisons quelque chose ensemble.', subject: 'Partenariat' },
     },
     pick: 'Choisir', cta: 'En parler avec nous', placed: 'La maison est complète. Merci.', empty: 'Votre place',
+    grow: { title: 'Aidez-nous à grandir', lead: "Le calendrier 2027 de l'AJAA existe en trois versions PDF. Les bénéfices financent les activités et les projets.", pick: 'Choisir un ou plusieurs calendriers', noCover: 'Couverture à venir', noPrice: 'Prix à compléter', currency: 'DA', chosen: 'Choisi', steps: ['Choisissez vos calendriers et envoyez votre commande.', 'Nous vous répondons avec les coordonnées de paiement.', 'Une fois le paiement reçu, le PDF arrive par e-mail.'], order: 'Commander', none: 'Choisissez au moins un calendrier.', one: 'Un calendrier choisi. Ça pousse.', two: 'Deux calendriers choisis. Encore une branche.', three: 'Les trois calendriers. Tout est en fleur.', subject: 'Calendrier 2027', message: 'Bonjour, je souhaite commander le calendrier 2027 en PDF :' },
     todo: 'À compléter : coordonnées bancaires ou CCP pour les dons, prix et points de vente du calendrier.',
   },
   contact: {

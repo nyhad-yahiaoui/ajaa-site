@@ -55,7 +55,7 @@ export function initDari() {
     timer = window.setTimeout(hide, ms + t.length * 35);
   };
   // Dari n'est jamais à deux endroits à la fois
-  const away = new Set<Element>(); const io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? away.add(e.target) : away.delete(e.target))); comp.classList.toggle('away', away.size > 0); }, { threshold: 0.35 }); io.observe($('.adapt-room')); io.observe($('.fin-stage'));
+  const away = new Set<Element>(); const io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? away.add(e.target) : away.delete(e.target))); comp.classList.toggle('away', away.size > 0); }, { threshold: 0.35 }); io.observe($('.adapt-room')); io.observe($('.fin-stage')); const grow = document.querySelector('.grow-art'); if (grow) io.observe(grow);
   let sy = 0; addEventListener('scroll', () => { if (!bubble.classList.contains('on')) { sy = scrollY; return; } if (Math.abs(scrollY - sy) > innerHeight * 0.55) { sy = scrollY; hide(); } }, { passive: true });
   $('.b-close', bubble).addEventListener('click', () => { muted = true; clearTimeout(timer); hide(); $<HTMLButtonElement>('.comp-btn').focus({ preventScroll: true }); });
 
