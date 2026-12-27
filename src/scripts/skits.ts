@@ -57,6 +57,27 @@ const PLAY: Record<string, (t: TL, q: Q) => void> = {
     const L = [...q('.ml'), ...q('.m')], R = [...q('.mr'), ...q('.m2')]; t.set(L, { x: -34 }, 0).set(R, { x: 34 }, 0).set(q('.spark'), { opacity: 0, scale: 0.4, transformOrigin: '50% 100%' }, 0);
     walk(t, q('.m')[0], 0, 1.8, 0.8); t.to(q('.ml'), { x: 0, duration: 1.8, ease: 'sine.inOut' }, 0.8).to(R, { x: 0, duration: 1.8, ease: 'sine.inOut' }, 0.8).to(q('.spark'), { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(3)' }, 2.6); jump(t, q('.m')[0], 2.9, 8); jump(t, q('.m2')[0], 3, 8);
   },
+  talk(t, q) {
+    t.set([...q('.say'), ...q('.pic')], { opacity: 0 }, 0).to(q('.say'), { opacity: 1, duration: 0.3 }, 0.7).to(q('.words'), { opacity: 1, duration: 0.3 }, 0.9).to(q('.words'), { opacity: 0, duration: 0.3 }, 2.7);
+    t.to(q('.dot'), { opacity: 1, duration: 0.3 }, 3).to(q('.dot'), { opacity: 0, duration: 0.3 }, 4.4).to(q('.pic'), { opacity: 1, duration: 0.3 }, 4.7).fromTo(q('.pic'), { scale: 0.5, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.5, ease: 'back.out(2)', immediateRender: false }, 4.7); jump(t, q('.m2')[0], 5.3, 8);
+  },
+  repeat(t, q) {
+    t.set([0, 1, 2].flatMap((i) => q(`.n${i}`)), { opacity: 0, y: 26 }, 0);
+    for (let r = 0; r < 3; r++) for (let i = 0; i < 3; i++) { const a = 0.7 + r * 2.1 + i * 0.5; t.to(q(`.k${i}`), { y: 5, duration: 0.12, repeat: 1, yoyo: true }, a).to(q(`.n${i}`), { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, a); if (r < 2) t.to(q(`.n${i}`), { opacity: 0, duration: 0.3 }, a + 1.25).set(q(`.n${i}`), { y: 26 }, a + 1.58); }
+    jump(t, q('.m')[0], 6.7, 6);
+  },
+  feel(t, q) {
+    const W = [0, 1, 2, 3].map((i) => q(`.w${i}`)[0]), [m] = q('.m'), ring = (a: number) => t.to(q('.bell'), { rotation: 7, svgOrigin: '218 58', duration: 0.12, repeat: 7, yoyo: true, ease: 'sine.inOut' }, a); t.set(W, { opacity: 0 }, 0);
+    ring(0.8); t.to(W[0], { opacity: 0.35, duration: 0.3 }, 0.9).to(W[0], { opacity: 0, duration: 0.4 }, 2);
+    ring(3); W.forEach((w, i) => t.to(w, { opacity: 1, duration: 0.2 }, 3.1 + i * 0.16)); t.to(m, { x: -10, scaleY: 0.92, transformOrigin: '50% 100%', duration: 0.4, ease: 'power2.out' }, 3.5).to(m, { x: 0, scaleY: 1, duration: 0.8, ease: 'sine.inOut' }, 5.2);
+  },
+  support(t, q) {
+    const [m] = q('.m'), [p] = q('.m2'), arm = q('.arm'); t.set(m, { x: -112, y: 44 }, 0).set(p, { x: -62, y: 22 }, 0).set(arm, { opacity: 0 }, 0);
+    t.set(m, { x: -56, y: 44 }, 0).set(p, { x: -72, y: 22 }, 0).to(arm, { opacity: 1, duration: 0.3 }, 0.9);
+    t.to(m, { y: 10, duration: 0.4, ease: 'power2.out' }, 1.4).to(m, { x: -40, duration: 0.7, ease: 'none' }, 1.4).to(m, { y: 22, duration: 0.3, ease: 'power2.in' }, 1.8).to(arm, { opacity: 0, duration: 0.3 }, 1.5);
+    t.to(m, { x: 0, duration: 0.9, ease: 'sine.inOut' }, 2.6).to(m, { y: -12, duration: 0.45, ease: 'power2.out' }, 2.6).to(m, { y: 0, duration: 0.45, ease: 'power2.in' }, 3.05);
+    t.to(p, { x: 0, duration: 1, ease: 'sine.inOut' }, 3.9).to(p, { y: 0, duration: 0.5, ease: 'power2.out' }, 3.9).to(arm, { opacity: 1, duration: 0.3 }, 5); jump(t, m, 5.3, 6);
+  },
 };
 const jumpOne = (t: TL, el: Element, at: number) => t.to(el, { y: -9, duration: 0.16, repeat: 1, yoyo: true, ease: 'power2.out' }, at - 0.1);
 
