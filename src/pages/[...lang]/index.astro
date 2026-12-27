@@ -14,7 +14,7 @@ import { DICT, type Lang } from '../../i18n';
 import { SITE } from '../../data/site';
 export const getStaticPaths = () => [{ params: { lang: undefined }, props: { lang: 'fr' } }, { params: { lang: 'ar' }, props: { lang: 'ar' } }, { params: { lang: 'en' }, props: { lang: 'en' } }];
 const { lang } = Astro.props as { lang: Lang }; const t = DICT[lang];
-const ui = { found: t.hero.found, calmOn: t.nav.calmOn, calmOff: t.nav.calmOff, meanings: t.hero.pieces, senses: t.autism.senses, roomStates: t.autism.roomStates, form: t.contact.form, placed: t.support.placed, grow: t.support.grow, empty: t.support.empty, close: t.nav.close, email: SITE.email };
+const ui = { found: t.hero.found, calmOn: t.nav.calmOn, calmOff: t.nav.calmOff, meanings: t.hero.pieces, senses: t.autism.senses, roomStates: t.autism.roomStates, form: t.contact.form, placed: t.support.placed, grow: t.support.grow, empty: t.support.empty, close: t.nav.close, email: SITE.formEmail };
 ---
 <Base lang={lang}>
   <Nav lang={lang} t={t} />

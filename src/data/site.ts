@@ -4,7 +4,9 @@ export const SITE = {
   url: (import.meta.env.URL as string | undefined) || 'https://ajaa-autistes.com',
   name: 'Association des Jeunes et Adultes Autistes',
   short: 'AJAA',
-  email: 'ajaabejaia.contact@gmail.com',
+  email: 'aja.autiste.bejaia@gmail.com',
+  /** Reçoit les questions du formulaire (jamais affichée) : lien de secours si l'envoi échoue. Les alertes se règlent dans Netlify. */
+  formEmail: 'ajaabejaia.contact@gmail.com',
   facebook: 'https://www.facebook.com/AjaaBejaia',
   website: 'https://ajaa-autistes.com',
   whatsapp: '+213 794 07 14 68',
