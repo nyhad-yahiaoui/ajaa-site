@@ -24,6 +24,6 @@ const subs = [f.subjects.info, f.subjects.support, f.subjects.visit, ...Object.v
       <h3>{c.write}</h3><p><a href={`mailto:${SITE.email}`} dir="ltr">{SITE.email}</a></p><p><a href={SITE.facebook} target="_blank" rel="noopener">{c.follow}</a></p>
     </address>
   </div>
-  <div class="finale" id="finale"><div class="fin-stage"><Dari id="fin-dari" class="fin-dari" mood="happy" /><Logo id="fin-logo" label="AJAA" /></div><p class="fin-l">{c.closing.map((l) => <span>{l}</span>)}</p><button type="button" class="btn" id="fin-again">{c.again}</button></div>
+  <div class="finale" id="finale"><div class="fin-stage"><Dari id="fin-dari" class="fin-dari" mood="happy" /><Logo soft id="fin-logo" label="AJAA" /></div><p class="fin-l">{c.closing.map((l) => <span>{l}</span>)}</p><button type="button" class="btn" id="fin-again">{c.again}</button></div>
 </section>
 <footer class="foot"><div class="wrap"><p class="f-name">{t.official}</p><p>{t.tagline.join(' ')}</p><p class="small">{t.footer.arch}</p><a class="btn-line" href="#home">{t.footer.top}</a></div></footer>

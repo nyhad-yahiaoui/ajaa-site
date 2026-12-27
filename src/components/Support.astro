@@ -1,7 +1,7 @@
 ---
 import Seam from './Seam.astro'; import Pic from './Pic.astro'; import type { Dict } from '../i18n'; import { SHOW_PLACEHOLDERS } from '../data/site'; import { VENTE_OUVERTE } from '../data/calendars'; import Grow from './Grow.astro';
 interface Props { t: Dict } const { t } = Astro.props; const s = t.support; const W = ['volunteer', 'join', 'donate', 'calendar', 'partner'] as const;
-const C = { volunteer: '#F9A8BC', join: '#FFD27A', donate: '#CFC2F5', calendar: '#9CC8F5', partner: '#F2BE9C' };
+const C = { volunteer: '#FBC4D2', join: '#FFE0A3', donate: '#DDD3F8', calendar: '#BBD8F8', partner: '#F8D3BB' };
 const P = 'M8 0h26c6 0 8-5 5-10a17 17 0 1 1 22 0c-3 5-1 10 5 10h26a8 8 0 0 1 8 8v26c0 6-5 8-10 5a17 17 0 1 0 0 22c5-3 10-1 10 5v26a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8z';
 ---
 <section class="room r-mint" id="support" data-room="support">

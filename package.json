@@ -1,14 +1,15 @@
 {
   "name": "ajaa-site",
   "version": "1.0.0",
-  "description": "Site de l'Association des Jeunes et Adultes Autistes (AJAA), B\u00e9ja\u00efa",
+  "description": "Site de l'Association des Jeunes et Adultes Autistes (AJAA), Béjaïa",
   "scripts": {
     "dev": "astro dev",
     "check": "astro check",
     "build": "astro build",
     "preview": "astro preview --port 4321",
     "test": "playwright test",
-    "apercu": "astro build && node scripts/apercu.mjs"
+    "apercu": "astro build && node scripts/apercu.mjs",
+    "mascotte": "node scripts/mascotte.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

@@ -47,9 +47,11 @@ Bleu : les personnes autistes. Orange : les membres du bureau. Vert : les interv
 
 ## Dari, la mascotte
 
-`داري`, « ma maison ». Dessin dans `src/components/Dari.astro`, comportement dans `src/scripts/dari.ts`. L'humeur se change avec l'attribut `data-mood` : `calm`, `happy`, `joy`, `oh`, `curious`, `quiet`, `phones`, `stress`.
+`داري`, « ma maison ». Dari est en 3D : un corps humain et une tête en pièce de puzzle. Le modèle, les couleurs et les poses sont dans `src/scripts/mascot.ts`, l'animation dans `mascot-live.ts`, le comportement dans `dari.ts`.
 
-Dari est en SVG et GSAP. Pour passer à Rive : créer dans l'éditeur Rive une machine à états avec ces huit humeurs, installer `@rive-app/canvas`, remplacer le SVG de `Dari.astro` par un `<canvas>` et relier `setMood()` aux entrées de la machine. Le reste du site n'a pas à changer.
+L'humeur se change avec l'attribut `data-mood` : `calm`, `happy`, `joy`, `oh`, `curious`, `quiet`, `phones`, `stress`.
+
+En mode calme, sans WebGL ou en économie de données, une image fixe remplace la 3D. Après toute modification du modèle, régénérer ces images : `npm run mascotte`.
 
 ## Accessibilité
 

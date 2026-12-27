@@ -4,6 +4,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import gsap from 'gsap';
 import { ROOMS, ROOM_ORDER, SCALE, WALLS, WET, type RoomId } from '../data/plan';
 import { isCalm } from './util';
+import { buildMascot } from './mascot';
 export interface ModelApi { select(r: RoomId, now?: boolean): void; zoom(k: 'in' | 'out' | 'reset'): void; pause(p: boolean): void }
 const CX = 416, CY = 210; const X = (x: number) => (x - CX) * SCALE, Z = (y: number) => (y - CY) * SCALE;
 
@@ -29,8 +30,7 @@ export async function createModel(host: HTMLElement, names: Record<RoomId, strin
   const col = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 1.25, 20), wallM); col.position.set(X(175), 0.62, Z(216)); col.castShadow = true; scene.add(col);
 
   // Dari se promène de pièce en pièce
-  const dari = new THREE.Group(); { const s = new THREE.Shape(); s.moveTo(-0.42, 0); s.lineTo(0.42, 0); s.lineTo(0.42, 0.6); s.lineTo(0, 0.95); s.lineTo(-0.42, 0.6); const g = new THREE.ExtrudeGeometry(s, { depth: 0.36, bevelEnabled: true, bevelSize: 0.09, bevelThickness: 0.09, bevelSegments: 5 }); g.translate(0, 0.16, -0.18); const b = new THREE.Mesh(g, mat('#A78DF0')); b.castShadow = true; dari.add(b);
-    const kn = new THREE.Mesh(new THREE.SphereGeometry(0.17, 20, 14), mat('#FFC861')); kn.position.y = 1.32; dari.add(kn); for (const x of [-0.18, 0.18]) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.135, 18, 14), mat('#ffffff')); e.position.set(x, 0.66, 0.27); e.scale.z = 0.5; const p = new THREE.Mesh(new THREE.SphereGeometry(0.075, 14, 10), mat('#17264F', { roughness: 0.3 })); p.position.set(x, 0.66, 0.34); p.scale.z = 0.5; dari.add(e, p); const f = new THREE.Mesh(new THREE.SphereGeometry(0.1, 12, 8), mat('#8D74D6')); f.position.set(x * 1.1, 0.06, 0.1); dari.add(f); } dari.scale.setScalar(1.5); scene.add(dari); }
+  const rig = buildMascot(), dari = new THREE.Group(); rig.root.scale.setScalar(0.82); dari.add(rig.root); scene.add(dari);
 
   const tag = document.createElement('div'); tag.className = 'tag3'; host.append(tag);
   const ctl = new OrbitControls(cam, renderer.domElement); Object.assign(ctl, { enableZoom: false, enablePan: false, enableDamping: !isCalm(), dampingFactor: 0.08, minPolarAngle: 0.25, maxPolarAngle: 1.2, rotateSpeed: 0.7 }); renderer.domElement.style.touchAction = 'pan-y';
@@ -38,7 +38,7 @@ export async function createModel(host: HTMLElement, names: Record<RoomId, strin
   ctl.addEventListener('change', dirt);
   const size = () => { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h); const span = Math.max(27.2, 15.5 * (w / h)) / 2; cam.left = -span; cam.right = span; cam.top = span * (h / w) + 0.9; cam.bottom = -span * (h / w) + 0.9; cam.updateProjectionMatrix(); dirt(); };
   new ResizeObserver(size).observe(host); size();
-  const label = () => { const [x, y] = ROOMS[cur].anchor; v.set(X(x), 2.7, Z(y)).project(cam); const w = host.clientWidth, h = host.clientHeight, half = tag.offsetWidth / 2 + 8; tag.style.transform = `translate(${Math.min(w - half, Math.max(half, ((v.x + 1) / 2) * w))}px,${Math.max(100, ((1 - v.y) / 2) * h)}px)`; };
+  const label = () => { const [x, y] = ROOMS[cur].anchor; v.set(X(x), 3.1, Z(y)).project(cam); const w = host.clientWidth, h = host.clientHeight, half = tag.offsetWidth / 2 + 8; tag.style.transform = `translate(${Math.min(w - half, Math.max(half, ((v.x + 1) / 2) * w))}px,${Math.max(100, ((1 - v.y) / 2) * h)}px)`; };
   const loop = () => { requestAnimationFrame(loop); if (paused || !visible) return; ctl.update(); if (!dirty) return; dirty = false; dari.rotation.y = Math.atan2(cam.position.x - ctl.target.x, cam.position.z - ctl.target.z); renderer.render(scene, cam); label(); }; loop();
   new IntersectionObserver((e) => { visible = e[0].isIntersecting; dirt(); }).observe(host);
 

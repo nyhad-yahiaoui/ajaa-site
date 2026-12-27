@@ -20,7 +20,7 @@ export function initHero() {
     box.dataset.k = k; box.replaceChildren(Object.assign(document.createElement('h2'), { textContent: UI.meanings[k].name }), Object.assign(document.createElement('p'), { textContent: UI.meanings[k].text }));
     const d = isCalm() ? 0 : 0.75;
     for (const n of ['blue', 'orange', 'green'] as const) gsap.to(P[n], { ...(n === k ? OUT[n] : { x: 0, y: 0 }), rotation: 0, scale: 1, duration: d, ease: 'elastic.out(1,.6)', overwrite: true });
-    dari.style.setProperty('--knob', { blue: '#5C8CF0', orange: '#F07F31', green: '#38AC50', house: '#FFD27A' }[k]);
+    dari.style.setProperty('--knob', { blue: '#9DB8F0', orange: '#FFC09A', green: '#9ADBB4', house: '#FFD88F' }[k]);
     if (k !== 'house') seen.add(k); $$('.key').forEach((b) => b.classList.toggle('seen', seen.has(b.dataset.key!)));
     if (k === 'house' && !isCalm()) gsap.fromTo(house, { scale: 0.94 }, { scale: 1, duration: 0.9, ease: 'elastic.out(1,.45)' });
     if (seen.size) found.textContent = UI.found[seen.size - 1];
