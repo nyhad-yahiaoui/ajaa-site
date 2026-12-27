@@ -26,3 +26,9 @@ Une maison, trois pièces, une même famille. Le logo donne une règle plutôt q
 | Curieux | Accueil, qui raconte tout en cinq temps |
 
 Sept pages : Accueil, L'association, La maison, La communauté, Comprendre l'autisme, Nous soutenir, Contact.
+
+## La maison, les activités et la plante
+
+- **La maison** s'ouvre sur le dessin où le guide se promène ; la maquette 3D (chargée seulement si on la demande) et le plan montrent les mêmes pièces, avec le guide au même endroit.
+- **Les activités** sont dix tuiles illustrées. Chacune s'ouvre sur ses propres photos (`src/data/activities.ts`).
+- **La plante** de « Aidez-nous à grandir » gagne une branche par calendrier choisi par le visiteur. Elle ne compte pas les ventes réelles.

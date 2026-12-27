@@ -46,7 +46,7 @@ const fr = {
   },
   spaces: {
     title: 'Entrez, faites comme chez vous',
-    lead: "Deux appartements de Tala Merkha, devenus une seule maison. Choisissez une pièce et entrez.",   reset: "Vue d'ensemble", loading: 'La maquette arrive',
+    lead: "Deux appartements de Tala Merkha, devenus une seule maison. Choisissez une pièce et entrez.",   reset: "Vue d'ensemble", modes: { model: 'Maquette', axo: 'Dessin', plan: 'Plan' }, modeHint: { model: 'Faites glisser pour tourner, touchez une pièce pour y entrer.', axo: 'La maison vue d’en haut. Touchez une pièce.', plan: 'Toutes les pièces d’un seul coup d’œil. Touchez une pièce.' }, noWebgl: "La maquette ne peut pas s’afficher ici. Le dessin et le plan montrent les mêmes pièces.", zoomIn: 'Agrandir', zoomOut: 'Réduire', seePhoto: 'Agrandir la photo', loading: 'La maquette arrive',
     pick: 'Choisir une pièce', prev: 'Pièce précédente', next: 'Pièce suivante', uses: 'On y vient pour',
     rooms: {
       sensory: { name: 'Salle sensorielle', purpose: 'Explorer par les sens', text: 'Des tapis aux textures variées, à explorer par le toucher. On vient y chercher des sensations, ou les retrouver en douceur.', uses: ['Activités multisensorielles', 'Exploration tactile'] },
