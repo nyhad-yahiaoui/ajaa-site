@@ -2,6 +2,7 @@
   "name": "ajaa-site",
   "version": "1.0.0",
   "description": "Site de l'Association Jeunes et Adultes Autistes (AJAA), Béjaïa",
+  "license": "MIT",
   "scripts": {
     "dev": "astro dev",
     "check": "astro check",

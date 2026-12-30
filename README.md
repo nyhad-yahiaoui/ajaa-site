@@ -1,76 +1,111 @@
-# AJAA, la maison numérique
+# AJAA, the digital home
 
-Site de l'**Association Jeunes et Adultes Autistes (AJAA)**, Béjaïa. Français (par défaut), arabe (RTL) et anglais.
+![Association Jeunes et Adultes Autistes, with its three-piece puzzle house logo](public/og.png)
 
-## Démarrer
+The website of the **Association Jeunes et Adultes Autistes (AJAA)**, which supports autistic young people and adults in Béjaïa, Algeria.
 
-Node 22 ou plus récent.
+**Live site: [ajaa-bejaia.netlify.app](https://ajaa-bejaia.netlify.app)**, in French, Arabic and English.
 
-- `npm install`
-- `npm run dev` : site en local avec rechargement
-- `npm run build` : version finale dans `dist/`
-- `npm test` : tous les tests dans un vrai navigateur (la première fois : `npx playwright install chromium`)
-- `npm run check` : vérification des types
-- `npm run apercu` : tout le site dans un seul fichier, `apercu/AJAA-apercu.html`, à ouvrir d’un double-clic ou à envoyer
+> **En français.** Ce dépôt contient le site de l'AJAA, à Béjaïa. Pour modifier les textes, les photos ou les coordonnées, suivez le [guide de mise à jour](docs/GUIDE.fr.md).
 
-## Modifier le contenu
+## Purpose
 
-| Je veux changer… | Fichier |
+The site gives AJAA a clear, calm place online for the people it matters to:
+
+- **Autistic people** can see the house room by room before they come.
+- **Families** learn what the association does, where it is and how to ask for support.
+- **Professionals** find an introduction to autism and local figures.
+- **Volunteers, donors and partners** see how they can help and write to the association directly.
+
+Its story starts with the logo, a house made of three puzzle pieces: blue for autistic people, orange for the board members, green for the professionals who work with them.
+
+## Features
+
+- **Explore the house.** An interactive drawing, a 3D model and a floor plan show the same rooms, and a small mascot walks to the room you choose. If the browser can't show 3D, the drawing still works.
+- **Activities by category.** Ten categories, each opening on its own photos.
+- **Understand autism.** Short texts with animated mascot scenes, a sensory profile to draw, a room whose light, noise and clutter you can adjust, and census figures for Béjaïa.
+- **Help us grow.** Visitors choose AJAA calendars, and a plant grows with each choice. The order goes through the contact form; no payment is taken on the site.
+- **Contact form.** It opens with the right subject already chosen, checks the entries, and thanks people according to what they sent. If sending fails, it offers the same message by email.
+- **Three languages.** French by default, Arabic laid out from right to left, and English.
+
+### Accessibility
+
+- A **calm mode** stops the animations and is remembered. The system's "reduce motion" setting is respected too.
+- The site works with the keyboard, with a skip link and visible focus.
+- The content can be read without JavaScript.
+- The main text uses Atkinson Hyperlegible Next, a typeface designed for legibility.
+- The layout adapts to phones, tablets and computers.
+
+## Technologies
+
+| Tool | Used for |
 |---|---|
-| Téléphones, e-mail, Facebook, adresse du site | `src/data/site.ts` |
-| Les textes | `src/i18n/fr.ts`, `ar.ts`, `en.ts` (mêmes clés dans les trois) |
-| Les activités et leurs photos | `src/data/activities.ts` |
-| Les pièces de la maison / leur couleur | `src/data/plan.ts` / `src/data/rooms.ts` |
-| Les chiffres de l'association (personnes accompagnées, liste d'attente, équipe) | `src/data/today.ts` |
-| Les chiffres du recensement | `src/data/census.ts` |
-| Les couleurs et la typographie | début de `src/styles/global.css` |
-| Les photos | `public/img/` (WebP), dimensions dans `src/data/images.json` |
+| [Astro](https://astro.build) 7 | Static pages, built in three languages |
+| [TypeScript](https://www.typescriptlang.org) | Interactions and content data |
+| Plain CSS | Design system and responsive layout, no CSS framework |
+| [GSAP](https://gsap.com) | Scroll storytelling and mascot scenes |
+| [three.js](https://threejs.org) | 3D model of the house, loaded only when someone asks for it |
+| SVG | Logo, mascot and house drawing |
+| [Fontsource](https://fontsource.org) | Self-hosted fonts |
+| [Playwright](https://playwright.dev) | Tests in a real browser |
+| [Netlify](https://www.netlify.com) | Hosting and form messages |
 
-Si une clé manque dans une langue, `npm run check` le signale.
+There is no database and no server to maintain.
 
-### Encadrés « À compléter »
+## Getting started
 
-Les informations absentes des sources sont signalées par un trait sur le côté : membres du bureau, coordonnées de don, prix et points de vente du calendrier. Remplacez le texte dans les trois fichiers `src/i18n/`, ou masquez tous les encadrés avec `SHOW_PLACEHOLDERS = false` dans `src/data/site.ts`.
+You need [Node.js](https://nodejs.org) 22 or later.
 
-### Vente des calendriers : « Aidez-nous à grandir »
+```bash
+git clone https://github.com/nyhad-yahiaoui/ajaa-site.git
+cd ajaa-site
+npm install
+npm run dev
+```
 
-La section est ouverte. Les commandes arrivent par le formulaire de contact. Noms, prix (en dinars) et couvertures : `src/data/calendars.ts` ; tant qu'un prix vaut `null`, le site affiche « Prix sur demande ». Pour retirer la section, y passer `VENTE_OUVERTE` à `false`.
+| Command | What it does |
+|---|---|
+| `npm run dev` | Runs the site locally and reloads on changes |
+| `npm run build` | Builds the final site in `dist/` |
+| `npm run preview` | Serves the built site at `localhost:4321` |
+| `npm run check` | Checks types and missing translations |
+| `npm test` | Runs the browser tests (first time: `npx playwright install chromium`) |
+| `npm run apercu` | Puts the whole site in one HTML file, handy for sharing a preview |
 
-La commande arrive comme un message du formulaire de contact. L'association répond avec les coordonnées de paiement, puis envoie le PDF par e-mail. **Ne déposez jamais les PDF dans `public/`** : tout le monde pourrait les télécharger sans payer.
+## Project structure
 
-## Photos et vie privée
+```text
+src/
+  pages/[...lang]/   the seven pages, shared by the three languages
+  components/        header, house, activities, mascot and its scenes
+  i18n/              texts in French, Arabic and English
+  data/              contact details, activities, calendars, figures
+  scripts/           browser interactions
+  styles/            design system
+public/img/          photos
+tests/               browser tests
+docs/GUIDE.fr.md     how to update the content (in French)
+DESIGN.md            design decisions (in French)
+```
 
-Le site montre surtout des mains, des gestes et des lieux, et ne nomme aucune personne accompagnée. Trois photos de groupe montrent des visages (`groupe-neige`, `groupe-gradins`, `groupe-plage`, utilisées par « Sortir » dans `src/data/activities.ts`) : elles demandent l'accord de chaque personne visible, et des parents pour les mineurs. Pour en retirer une, enlevez son nom de ce fichier. Avant d'ajouter une photo où quelqu'un est reconnaissable, obtenez l'accord écrit de la personne (et de son représentant légal si nécessaire) et gardez-en la trace : photo, personne, date, usages autorisés, date de retrait éventuelle. N'enregistrez pas ce registre dans le dépôt du site.
+## Deployment
 
-## Organisation
+The site is hosted on Netlify, and `netlify.toml` holds the build settings. To receive the messages, turn on form detection in Netlify, deploy again, then add an email notification for the `contact` form.
 
-Sept pages, dans chaque langue : accueil, `association`, `maison`, `communaute`, `comprendre`, `soutenir`, `contact` (`src/pages/[...lang]/`). Les choix de design (typographie, couleurs, grille, mouvement) sont expliqués dans `DESIGN.md`.
+## Contributing
 
-## Couleurs
+Issues and suggestions are welcome, especially about accessibility and translations. Before proposing a change, run `npm run check` and `npm test`. Never add a photo of a recognisable person without their written agreement.
 
-Bleu : les personnes autistes. Orange : les membres du bureau. Vert : les intervenants. La maison : l'AJAA. Ces trois couleurs ne servent à rien d'autre.
+## Licence
 
-## Les pièces de puzzle
+The **code** is open source under the [MIT licence](LICENSE): you may use, change and share it, as long as you keep the copyright notice.
 
-L'accueil raconte le logo pendant le défilement : `src/scripts/tale.ts`. Les tenons et les boutons reprennent les tracés du logo (`src/data/logo.ts`). Dans les chiffres, une pièce représente une personne ; les places en attente sont en pointillés.
+The **photos, name, logo, mascot, calendars, house plan and texts are not included**. All rights are reserved, as explained in [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
 
-## Le guide
+Main third-party packages keep their own licences:
 
-Une petite maison en pièce de puzzle, dessinée dans `src/components/Mascot.astro`. Elle apparaît à trois endroits seulement : dans la maison, après l'envoi d'un message et sur la page introuvable. Trajets : `src/data/walk.ts` ; déplacement : `src/scripts/walker.ts`. En mode calme, elle ne bouge plus.
-
-## Accessibilité
-
-Le « Mode calme » coupe les animations et reste mémorisé ; le réglage « réduire les animations » du système est respecté. L'ouverture ne joue qu'une fois par visite et ne bloque jamais la page. Tout est utilisable au clavier.
-
-## Mise en ligne (Netlify)
-
-1. Netlify > *Add new site* > importer le dépôt. `netlify.toml` contient déjà les réglages.
-2. *Forms* > activer la détection des formulaires, puis redéployer. Le formulaire s'appelle `contact`.
-3. *Forms > Notifications* > ajouter l'adresse qui recevra les messages.
-4. L'adresse du site (liens de partage, plan du site) suit automatiquement celle définie dans Netlify.
-
-Sans Netlify Forms (en local ou chez un autre hébergeur), le formulaire propose d'envoyer le même message par e-mail. Aucune base de données n'est nécessaire.
-
-## Sources
-
-Dépliants de La Cellule et de La Maison, calendriers 2027, photos et plan de la maison, recensement de l'ANAA (bureau de Béjaïa, novembre 2025), présentation de Lila Ouali (ANAA, avril 2026).
+| Package | Licence |
+|---|---|
+| Astro, three.js | MIT |
+| Atkinson Hyperlegible Next, El Messiri, IBM Plex Sans Arabic, Young Serif | SIL Open Font License 1.1 |
+| GSAP | [GSAP standard "no charge" licence](https://gsap.com/standard-license), which is free to use but not open source |
